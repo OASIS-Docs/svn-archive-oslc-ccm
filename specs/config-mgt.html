@@ -3,6 +3,8 @@
 <head>
 <meta charset='utf-8'>
 <title>OSLC Configuration Management</title>
+<link rel="stylesheet" type="text/css" href="table-styles.css">
+<link rel="stylesheet" type="text/css" href="definition-styles.css">
 <script src='http://sspeiche.github.io/respec/builds/oasis/respec-oasis-common.js' async class='remove'></script>
 <script class='remove'>
   var respecConfig = {
@@ -64,8 +66,6 @@
       // !!!! IMPORTANT !!!! MAKE THE ABOVE BLINK IN YOUR HEAD
   };
 </script>
-<link rel="stylesheet" type="text/css" href="table-styles.css">
-<link rel="stylesheet" type="text/css" href="definition-styles.css">
 </head>
 <body>
 <section id='abstract'>
@@ -88,27 +88,27 @@
 </section>
 <section id='terminology' class='informative'>
   <h2>Terminology</h2>
-  <dl>
-    <dt><strong>Version</strong></dt>
+  <dl class="spaced">
+    <dt>Version</dt>
     <dd>A referenceable state of a resource. Each version can be referenced with a distinct URI.</dd>
-    <dt><strong>Revision</strong></dt>
+    <dt>Revision</dt>
     <dd>A version of a resource that is designed to replace an earlier version, such as an edited version of a source file, or a modified requirement.</dd>
-    <dt><strong>Variant</strong></dt>
+    <dt>Variant</dt>
     <dd>A version of a resource that is identified by a specific set of characteristics that distinguish it from other versions of that resource, where each variant can exist at the same time as those other versions of the resource.</dd>
-    <dt><strong>Component</strong></dt>
+    <dt>Component</dt>
     <dd>A unit of organization consisting of a reusable set of engineering resources. Some components correspond to units of configurability (see below).</dd>
-    <dt><strong>Configuration</strong></dt>
+    <dt>Configuration</dt>
     <dd>A set of versions of some resources. Configurations commonly identify one version of each resource in a component. The resources can be unchanging (from a baseline) or open to change (in development). In some systems, configurations can be hierarchical, so that they contain other configurations.</dd>
-    <dt><strong>Global Configuration</strong></dt>
+    <dt>Global Configuration</dt>
     <dd>A configuration that identifies a set of configurations contributed by multiple tools or configuration management providers, allowing you to define all the relevant resources for a system. Using global configurations, you can establish a configuration context across multiple tools, even when each tool stores its resources in otherwise unrelated configurations and respositories.</dd>
-    <dt><strong>Contribution</strong></dt>
+    <dt>Contribution</dt>
     <dd>A configuration that is a member of the set of configurations making up a global configuration. When a configuration is contributed to a global configuration, the set of versions of resource in that configuration are logically added to the set of versions in that global configuration.</dd>
-    <dt><strong>Branch</strong></dt>
+    <dt>Branch</dt>
     <dd>(verb) to create a configuration for parallel or insulated development.<br>
       (noun) the result of parallel or insulated development after branching - that is, a sequence of baselines, usually with a stream at the end of the branch.</dd>
-    <dt><strong>Baseline</strong></dt>
+    <dt>Baseline</dt>
     <dd>An immutable configuration of one or more components that corresponds to some meaningful state of its resources. Baselines are useful for recording deliverables, enabling a team to work with a known configuration, or as an initial state for some new stream of work.</dd>
-    <dt><strong>[Work] stream</strong></dt>
+    <dt>[Work] stream</dt>
     <dd>A modifiable configuration of resources. For example, team members deliver to a stream when they want to make their changes visible to other team members.</dd>
   </dl>
 </section>
@@ -116,7 +116,7 @@
   <h2>Namespaces</h2>
   <p>In addition to the namespace URIs and namespace prefixes oslc, rdf, dcterms and foaf defined in the OSLC Core specification, OSLC Configuration Management defines the namespace URI of <code>http://open-services.net/ns/config#</code> with a namespace prefix of oslc_config.</p>
   <p>This specification also uses these namespace prefix definitions:</p>
-  <table>
+  <table class="ruled">
     <tr>
       <td><code>prov:</code></td>
       <td><code>http://www.w3.org/ns/prov#</code></td>
@@ -178,7 +178,7 @@
   <p>Classes - Configuration, Component, VersionedResource</p>
   <p>Properties - immutable, versionId, component</p>
   <h2>Shapes</h2>
-  <table>
+  <table class="ruled">
     <tr>
       <th colspan="6">OSLC Core properties used by all Configuration Management resources</th>
     </tr>
@@ -327,7 +327,7 @@
   </table>
   <h3>Configuration Item</h3>
   <p>Resources of any type may appear as configuration items - resource that appear as members of configurations or change sets. Configuration items MAY have any of the common properties shown above, and MAY have any other properties. Configuration items that represent versions of a concept resource MUST have an <code>rdf:type</code> triple whose subject is the version resource URI and who object is <code>oslc_config:VersionedResource</code>, and a single <code>dcterms:isVersionOf</code> triple whose subject is the version resource and whose object is the concept resource.  Configuration items that are versioned resources have the following  additional properties, using the concept resource URI as the subject:</p>
-  <table>
+  <table class="ruled">
     <tr>
       <th colspan="6">Properties of a Configuration Item</th>
     </tr>
@@ -350,7 +350,7 @@
   </table>
   <h3>Configuration</h3>
   <p>A configuration is a Linked Data Platform Container resource with the common properties, plus the following:</p>
-  <table>
+  <table class="ruled">
     <tr>
       <th colspan="6">Properties of a Configuration </th>
     </tr>
@@ -414,7 +414,7 @@
   <h3>Component<br>
   </h3>
   <p>A component is a Linked Data Platform Container identifying a set of resources that are configured together as a unit.  The granularity of a component varies between providers, but typically it contains the set of resources of some type being used in some project, or a subdivision of such a set. A component has the common properties, plus the following:</p>
-  <table>
+  <table class="ruled">
     <tr>
       <th colspan="6">Properties of a Component</th>
     </tr>
@@ -447,7 +447,7 @@
   <p>Typically, components themselves are not nested - that is, typically none of the members of an <code>oslc_config:Component</code> container are themselves of type <code>oslc_config:Component</code>; any required structure and hierarchy is realized through configurations, or through the structures within the configuration items themselves (e.g., versioned folders or directories). TBD: can we make this a MUST to simplify client processing? Similarly, can we exclude subconfigurations from appearing in this flattened list of configuration items?</p>
   <h3>VersionedResource</h3>
   <p>This type is used as a marker for any versioned resource. There are two mandatory properties for a versioned resource:</p>
-  <table>
+  <table class="ruled">
     <tr>
       <th colspan="6">Properties of a VersionedResource</th>
     </tr>

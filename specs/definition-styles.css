@@ -1,12 +1,12 @@
 @charset "UTF-8";
 /* CSS Document */
-<style type="text/css">
-dt {
+dl.spaced dt {
 	margin-top: 12px;
 	margin-bottom: 4px;
+	font-weight: bold;
+
 }
-dd {
+dl.spaced dd {
 	margin-top: 4px;
 	margin-bottom: 4px;
 }
-</style>
