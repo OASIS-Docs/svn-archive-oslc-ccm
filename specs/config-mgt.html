@@ -79,7 +79,7 @@
   </ul>
   <p>The specification allows but does not mandate creation and updating of configurations local to a tool or domain.</p>
   <p>The specification allows but does not mandate capabilities for creation, deletion, and other management of versions of resources other than configurations themselves.</p>
-  <p>While the scope of this workgroup does not include all of ITIL or IT Service Management, a configuration as defined by this workgroup shall be able to contain or reference a set of Configuration Items (CIs) and their specific versions, and hence participate in the Identification, Control, and Monitoring activities of ITIL.</p>
+  <p>While the scope of this specification does not include all of ITIL or IT Service Management, a configuration as defined by this specification shall be able to contain or reference a set of Configuration Items (CIs) and their specific versions, and hence participate in the Identification, Control, and Monitoring activities of ITIL.</p>
 </section>
 <section id='sotd'>Editor's working draft.</section>
 <section id="notation">
@@ -100,7 +100,7 @@
     <dt>Configuration</dt>
     <dd>A set of versions of some resources. Configurations commonly identify one version of each resource in a component. The resources can be unchanging (from a baseline) or open to change (in development). In some systems, configurations can be hierarchical, so that they contain other configurations.</dd>
     <dt>Global Configuration</dt>
-    <dd>A configuration that identifies a set of configurations contributed by multiple tools or configuration management providers, allowing you to define all the relevant resources for a system. Using global configurations, you can establish a configuration context across multiple tools, even when each tool stores its resources in otherwise unrelated configurations and respositories.</dd>
+    <dd>A configuration that identifies a set of configurations contributed by multiple tools or configuration management providers, allowing you to define all the relevant resources for a system. Using global configurations, you can establish a configuration context across multiple tools, even when each tool stores its resources in otherwise unrelated configurations and repositories.</dd>
     <dt>Contribution</dt>
     <dd>A configuration that is a member of the set of configurations making up a global configuration. When a configuration is contributed to a global configuration, the set of versions of resource in that configuration are logically added to the set of versions in that global configuration.</dd>
     <dt>Branch</dt>
@@ -114,7 +114,7 @@
 </section>
 <section id='namespaces'>
   <h2>Namespaces</h2>
-  <p>In addition to the namespace URIs and namespace prefixes oslc, rdf, dcterms and foaf defined in the OSLC Core specification, OSLC Configuration Management defines the namespace URI of <code>http://open-services.net/ns/config#</code> with a namespace prefix of oslc_config.</p>
+  <p>In addition to the namespace URIs and namespace prefixes oslc, rdf, dcterms and foaf defined in the OSLC Core specification, OSLC Configuration Management defines the namespace URI of <code>http://open-services.net/ns/config#</code> with a namespace prefix of <code>oslc_config</code>.</p>
   <p>This specification also uses these namespace prefix definitions:</p>
   <table class="ruled">
     <tr>
@@ -400,7 +400,7 @@
       <td>true</td>
       <td>Boolean</td>
       <td>n/a</td>
-      <td>Whether the set of versioned artifact states selected by this configuration can be changed.  Note that this property may not be modified directly, but there are explicit operations to create mutable configurations (streams) from immutable baselines, and vice versa. Other than this flag, configurations do not have status, workflow, or lifecycle properties; instead, we expect other resources that define such status to link to configurations.  These other resources might be Change Requests, or resources from some as-yet undefined OSLC Lifecycle or Process Domain. The title and tags of a configuration may be modified regardless of the setting of this <code>mutable</code> properry.</td>
+      <td>Whether the set of versioned artifact states selected by this configuration can be changed.  Note that this property may not be modified directly, but there are explicit operations to create mutable configurations (streams) from immutable baselines, and vice versa. Other than this flag, configurations do not have status, workflow, or lifecycle properties; instead, we expect other resources that define such status to link to configurations.  These other resources might be Change Requests, or resources from some as-yet undefined OSLC Lifecycle or Process Domain. The title and tags of a configuration may be modified regardless of the setting of this <code>mutable</code> property.</td>
     </tr>
     <tr>
       <td><code>oslc_config:action</code></td>
@@ -432,7 +432,7 @@
       <td>unspecified</td>
       <td>Resource</td>
       <td>Reference</td>
-      <td>The resource type URIs.  A component MUST have a resource type of <code>oslc_config:Component</code>. A component that has any contained configuration items MUST also have a resource type of <code>ldp:Container</code>, and MAY have other types. The members of this container are the version resources (configuration items) in this component; the container may be empty for a compoent that has no configuration items, or one that does not publish its members. Note that a GET an a component in the context of a configuration MUST return the version resource URIs of the members.</td>
+      <td>The resource type URIs.  A component MUST have a resource type of <code>oslc_config:Component</code>. A component that has any contained configuration items MUST also have a resource type of <code>ldp:Container</code>, and MAY have other types. The members of this container are the version resources (configuration items) in this component; the container may be empty for a component that has no configuration items, or one that does not publish its members. Note that a GET an a component in the context of a configuration MUST return the version resource URIs of the members.</td>
     </tr>
     <tr>
       <td>TBD - LDPC membership predicate(s)</td>
@@ -444,7 +444,7 @@
     </tr>
   </table>
   <p>A component itself MAY be a versioned resource, indicated by the RDF type oslc_config:VersionedResource.</p>
-  <p>Typically, components themselves are not nested - that is, typically none of the members of an <code>oslc_config:Component</code> container are themselves of type <code>oslc_config:Component</code>; any required structure and hierarchy is realized through configurations, or through the structures within the configuration items themselves (e.g., versioned folders or directories). TBD: can we make this a MUST to simplify client processing? Similarly, can we exclude subconfigurations from appearing in this flattened list of configuration items?</p>
+  <p>Typically, components themselves are not nested - that is, typically none of the members of an <code>oslc_config:Component</code> container are themselves of type <code>oslc_config:Component</code>; any required structure and hierarchy is realized through configurations, or through the structures within the configuration items themselves (e.g., versioned folders or directories). TBD: can we make this a MUST to simplify client processing? Similarly, can we exclude sub-configurations from appearing in this flattened list of configuration items?</p>
   <h3>VersionedResource</h3>
   <p>This type is used as a marker for any versioned resource. There are two mandatory properties for a versioned resource:</p>
   <table class="ruled">
@@ -480,14 +480,41 @@
 </section>
 <section id='context'>
   <h2>Configuration context</h2>
+  <p>Since concept resource URIs for versioned resources do not inherently identify a specific version of that resource, a client SHOULD provide a configuration context for any HTTP request.</p>
+  <p>The client is responsible for providing the correct configuration context to every request issued by that client, at least where the relevant resource might be a configuration item (a versioned resource appearing in a configuration). If a resource returned from such a request contains links, the client MUST NOT assume the server has returned version-specific or configuration-specific links, and the client MUST continue to provide the correct configuration context to fetch those related resources. Only in cases where the client knows that a resource is not versioned may the configuration context be omitted.</p>
+  <p>If a configuration contest is not provided, the server MAY provide a default configuration, or MAY fail the request.</p>
+  <p>Where a configuration context is provided in a request, but the resource does not need a context (e.g., the resource is not versioned, or explicitly identifies a specific version of a versioned resource), the server MUST ignore the context.</p>
+  <p>Where a configuration context is provided in a request, and the resource is a concept resource for a versioned resource, but the configuration context is unknown or the concept resource has no version in that configuration, the request MUST fail with a 404 status. </p>
   <p>The initial configuration context is to be established by the user and the system in an appropriate manner - possibly stored in a preference, picked up from an initial resource, selected from a dialog, etc.</p>
-  <p>While navigating between resources, resources of certain types MAY indicate that a different context is to be used when followings links from that resource. For example, if a member of the current configuration context is itself a configuration, that sub-configuration MUST be used as the context for resources contained in that sub-configuration. .</p>
+  <p>While navigating between resources, resources or links of certain types MAY indicate that a different context is to be used when following links from that resource. Any such semantics are defined by the vocabulary for such resource and link types (RDF predicates); none are defined by this specification.</p>
   <p>A client may request a specific configuration context in one of two ways.</p>
-  <p>When performing a GET on a concept URI, add an <code>X-OSLC-Configuration-Context </code>header, passing the URI of a configuration resource as the value:</p>
-  <pre>GET /resources/conceptResourceA HTTP/1.1
-X-OSLC-Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
-  <p>When performing a GET on a concept URI, add a query string <code>oslc_config.context</code> and the encoded configuration URI to the end of the request URI:</p>
-  <pre>GET /resources/conceptResourceA?oslc_config.context=&amp;3Chttp&amp;3A//example.com/configurations/myConfiguration1&amp;3E HTTP/1.1</pre>
+  <ul>
+    <li>When performing a GET on a concept URI, add an <code>Configuration-Context </code>header, passing the URI of a configuration resource as the value:
+      <blockquote>
+        <pre>GET /resources/conceptResourceA HTTP/1.1
+Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
+      </blockquote>
+    </li>
+    <li>When performing a GET on a concept URI, add a query string <code>oslc_config.context</code> and the encoded configuration URI to the end of the request URI:
+      <blockquote>
+        <pre>GET /resources/conceptResourceA?oslc_config.context=&amp;3Chttp&amp;3A//example.com/configurations/myConfiguration1&amp;3E HTTP/1.1</pre>
+      </blockquote>
+    </li>
+  </ul>
+  <h4>Configuration-Context header</h4>
+  <p>The <code>Configuration-Context</code> header field is used on any HTTP request to identify the configuration to be used to resolve concept resource references.</p>
+  <blockquote>
+    <pre>Configuration-Context = URI-reference</pre>
+  </blockquote>
+  <p>The field value consists of a single URI-reference.  When it has the form of a relative reference ([RFC3986], Section 4.2), the final value is computed by resolving it against the effective request URI ([RFC3986], Section 5).</p>
+  <p><em>TBD - are those references the right ones? Should the syntax use IRIs rather than URIs?</em></p>
+  <p>A request SHOULD contain only a single occurrence of the <code>Configuration-Context</code> header, and MUST NOT contain multiple Configuration-Context headers referencing different values. A server SHOULD treat multiple identical <code>Configuration-Context</code> headers as it would a single header, and MUST treat multiple <code>Configuration-Context</code> headers with different configuration values as an error, returning the status code 400.</p>
+  <h4>Configuration context query string</h4>
+  <p>The <code>oslc_config:context</code> query string may be added to any HTTP request to identify the configuration to be used to resolve concept resource references.</p>
+  <blockquote> <code>?oslc_config.context=</code><em>uri_ref_esc</em> </blockquote>
+  <p>The <em>uri_ref_esc</em> is an angle bracket-delimited URI reference in which &gt; and \ are \-escaped, as defined in the OSLC Core Specification (<em>TBD - add link to OSLC Core spec at OASIS</em>).</p>
+  <p>A request SHOULD contain only a single occurrence of the <code>oslc_config:context</code> query string, and MUST NOT contain multiple <code>oslc_config:context</code> query strings referencing different values. A server SHOULD treat multiple identical <code>oslc_config:context</code> query string<code>s</code> as it would a single header, and MUST treat multiple <code>oslc_config:context</code> query strings with different configuration values as an error, returning the status code 400.</p>
+  <p>If a request contains both a <code>Configuration-Context</code> header and an <code>oslc_config:context</code> query string, the <code>oslc_config:context</code> query string takes precedence, and the <code>Configuration-Context</code> header MUST be ignored.</p>
 </section>
 <section id='factories'>
   <h2>Creation Factories</h2>
@@ -495,8 +522,12 @@ X-OSLC-Configuration-Context: http://example.com/configurations/myConfiguration1
 </section>
 <section id='delegateduis'>
   <h2>Delegated UIs</h2>
-  <p>A global configuration provider MUST provide delegated user interface dialogs for creation and selection of configurations. A local configuration provider MUST provide a delegated user interface dialog for selection of configurations, and MAY also provide a delegated dialog for creation   of configurations.</p>
-  <p>Tools providing versioned resources using configuration management systems SHOULD provide delegated user interface dialogs for   selection of configuration items, and MAY provide delegated user interface dialogs for creation of configuration items.</p>
+  <p>A global configuration provider MUST provide delegated user interface dialogs for creation and selection of configurations. A local configuration provider MUST provide a delegated user interface dialog for selection of configurations, and MAY also provide a delegated dialog for creation of configurations.</p>
+  <p>Tools providing versioned resources using configuration management systems SHOULD provide delegated user interface dialogs for selection of configuration items, and MAY provide delegated user interface dialogs for creation of configuration items.</p>
+</section>
+<section id="compact">
+  <h2>Compact Rendering</h2>
+  <p>Configuration providers SHOULD implement compact rendering. If provided, such rendering MUST honor configuration contexts. Clients MUST pass any required context both on the initial request for a compact resource and on any subsequent requests to the linked resources, such as the large and small icons, etc. TBD - check details here, and add context and core links. 
 </section>
 <section id='trs'>
   <h2>Tracked Resource Sets</h2>
@@ -565,7 +596,9 @@ X-OSLC-Configuration-Context: http://example.com/configurations/myConfiguration1
 <section id='issues' class='informative'>
   <h2>Issues and other TBDs</h2>
   <ul>
-    <li>Exact details on location headers and other link headers returned from each operation and action (X-... headers must be replaced by properly registered ones)</li>
+    <li>Must apply to IANA to register <code>Configuration-Context</code> header</li>
+    <li>Does <code>oslc_config:context</code> query string need any form of registration?</li>
+    <li>Exact details on location headers and other link headers returned from each operation and action</li>
     <li>Handling of non-RDF versioned resources</li>
     <li>Updates for latest W3C LDP specification, including container types and required predicates</li>
     <li>Required support for OSLC simple query</li>
