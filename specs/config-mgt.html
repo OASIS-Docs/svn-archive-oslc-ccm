@@ -107,7 +107,7 @@
     <dd>(verb) to create a configuration for parallel or insulated development.<br>
       (noun) the result of parallel or insulated development after branching - that is, a sequence of baselines, usually with a stream at the end of the branch.</dd>
     <dt>Baseline</dt>
-    <dd>An immutable configuration of one or more components that corresponds to some meaningful state of its resources. Baselines are useful for recording deliverables, enabling a team to work with a known configuration, or as an initial state for some new stream of work.</dd>
+    <dd>An immutable configuration of one or more components that corresponds to some meaningful state of its resources. The set of configuration items in a baseline cannot be changed; the state of each of those items cannot be changed. Some of the metadata on the baseline itself may be changed, such as tags, comments, etc. Baselines are useful for recording deliverables, enabling a team to work with a known configuration, or as an initial state for some new stream of work.</dd>
     <dt>[Work] stream</dt>
     <dd>A modifiable configuration of resources. For example, team members deliver to a stream when they want to make their changes visible to other team members.</dd>
   </dl>
@@ -127,13 +127,13 @@
 <section id='resources' class='informative'>
   <h2>Concept and Version Resources</h2>
   <p>All the major &ldquo;Artifacts&rdquo; or &ldquo;Entities&rdquo; in OSLC domains are <strong><em>Concept Resources</em></strong>. Examples are defects, tasks, products, projects, users, tests cases requirements, plans and so on. Like all resources, concept resources have URLs. Except in a few technical and specialized scenarios, URLs of concept resources are used throughout the system. &ldquo;Entities&rdquo; are addressed in HTTP messages via their concept resource URLs. Links are typically established using the URL of a concept resource.</p>
-  <p>A version resource defines a particular version of the state of a concept resource. A version resource MUST have a type of <code>oslc_config:VersionedResource</code>.</p>
+  <p>A version resource defines a particular version of the state of a concept resource. A version resource MUST have a type of <code>oslc_config:VersionResource</code>.</p>
   <p>A GET on the URI of a concept resource resolves that URI to an appropriate state of (version of) that concept resource for the appropriate configuration context (see later). The returned resource may contain RDF statements about both the version resource and the concept resource; most statements should use the concept resource as the subject, because a version resource reflects the state of (properties of) the concept resource as it appeared at some time. Using the concept resource URI as the subject of RDF statements is more consistent with the handling of non-versioned resources; using the versioned resource URI as the subject of RDF statements requires more client knowledge of versioning.</p>
   <p>Since different versions reflecting different states of the concept resource may return conflicting RDF statements about the same subject, it is important for clients handling multiple versions (multiple configurations) to keep track of the relevant versions; this may be done using RDF named graphs.</p>
   <p>The <code>dcterms:isVersionOf</code> property relates the version resource itself to its concept resource; this property is mandatory for all versioned resources.</p>
   <p>As an example, <code>GET http://example.com/conceptResourceA</code> in one configuration context might return:</p>
   <pre>:conceptResourceA-version23
-	a oslc_config:VersionedResource ;
+	a oslc_config:VersionResource ;
 	dcterms:isVersionOf :conceptResourceA .
 :conceptResourceA
 	a :someType ;
@@ -142,7 +142,7 @@
 	dcterms:description &quot;Concept resource A as it appears in the state with the URI :conceptResourceA-version23&quot; .</pre>
   <p>while in a different configuration context it might return:</p>
   <pre>:conceptResourceA-version17
-	a oslc_config:VersionedResource ;
+	a oslc_config:VersionResource ;
     dcterms:isVersionOf :conceptResourceA .
 :conceptResourceA
     a :someType ;
@@ -152,7 +152,7 @@
   <p>To keep track of which version represented which state of the conflicting color statements, use of RDF named graphs is recommended, as shown here using <a href="http://www.w3.org/2010/01/Turtle/Trig">TriG</a>:</p>
   <pre>:conceptResourceA-version23 = {
 	:conceptResourceA-version23
-		a oslc_config:VersionedResource ;
+		a oslc_config:VersionResource ;
 		dcterms:isVersionOf :conceptResourceA .
 	:conceptResourceA
 		a :someType ;
@@ -163,7 +163,7 @@
    
 :conceptResourceA-version17 = {
 	:conceptResourceA-version17
-		a oslc_config:VersionedResource ;
+		a oslc_config:VersionResource ;
 		dcterms:isVersionOf :conceptResourceA .
 	:conceptResourceA
 		a :someType ;
@@ -175,8 +175,8 @@
 </section>
 <section id='vocabulary'>
   <h2>Vocabulary</h2>
-  <p>Classes - Configuration, Component, VersionedResource</p>
-  <p>Properties - immutable, versionId, component</p>
+  <p>Classes - Configuration, Component, VersionResource
+  </p><p>Properties - immutable, versionId, component</p>
   <h2>Shapes</h2>
   <table class="ruled">
     <tr>
@@ -326,7 +326,7 @@
     </tr>
   </table>
   <h3>Configuration Item</h3>
-  <p>Resources of any type may appear as configuration items - resource that appear as members of configurations or change sets. Configuration items MAY have any of the common properties shown above, and MAY have any other properties. Configuration items that represent versions of a concept resource MUST have an <code>rdf:type</code> triple whose subject is the version resource URI and who object is <code>oslc_config:VersionedResource</code>, and a single <code>dcterms:isVersionOf</code> triple whose subject is the version resource and whose object is the concept resource.  Configuration items that are versioned resources have the following  additional properties, using the concept resource URI as the subject:</p>
+  <p>Resources of any type may appear as configuration items - resource that appear as members of configurations or change sets. Configuration items MAY have any of the common properties shown above, and MAY have any other properties. Configuration items that represent versions of a concept resource MUST have an <code>rdf:type</code> triple whose subject is the version resource URI and who object is <code>oslc_config:VersionResource</code>, and a single <code>dcterms:isVersionOf</code> triple whose subject is the version resource and whose object is the concept resource.  Configuration items that are versioned resources have the following  additional properties, using the concept resource URI as the subject:</p>
   <table class="ruled">
     <tr>
       <th colspan="6">Properties of a Configuration Item</th>
@@ -384,7 +384,7 @@
       <td>false</td>
       <td>Resource</td>
       <td>Reference</td>
-      <td>The component of which this is a configuration. The component identifies the set of resources (configuration items) in the configuration.</td>
+      <td>The component of which this is a configuration. The component identifies the set of resources (configuration items) in the configuration. A GET of the component resource in the context of this configuration MUST return the same version as that identified by the <code>oslc_config:componentVersion</code> property.</td>
     </tr>
     <tr>
       <td><code>oslc_config:componentVersion</code></td>
@@ -392,7 +392,7 @@
       <td>false</td>
       <td>Resource</td>
       <td>Reference</td>
-      <td>The version used by this configuration of the oslc_config:component. This version of the component identifies the versions of the resources (configuration items) in the configuration.</td>
+      <td>The component version used by this configuration; this version resource MUST be a version of  the component identified by the <code>oslc_config:component</code> property. This version of the component identifies the versions of the resources (configuration items) in the configuration.</td>
     </tr>
     <tr>
       <td><code>oslc_config:mutable</code></td>
@@ -400,7 +400,7 @@
       <td>true</td>
       <td>Boolean</td>
       <td>n/a</td>
-      <td>Whether the set of versioned artifact states selected by this configuration can be changed.  Note that this property may not be modified directly, but there are explicit operations to create mutable configurations (streams) from immutable baselines, and vice versa. Other than this flag, configurations do not have status, workflow, or lifecycle properties; instead, we expect other resources that define such status to link to configurations.  These other resources might be Change Requests, or resources from some as-yet undefined OSLC Lifecycle or Process Domain. The title and tags of a configuration may be modified regardless of the setting of this <code>mutable</code> property.</td>
+      <td><p>Whether the set of configuration items selected by this configuration, and the states of each of those configuration items themselves,   can be changed.  Note that this property may not be modified directly, but there are explicit operations to create mutable configurations (streams) from immutable baselines, and vice versa. Other than this flag, configurations do not have status, workflow, or lifecycle properties; instead, we expect other resources that define such status to link to configurations.  These other resources might be Change Requests, or resources from some as-yet undefined OSLC Lifecycle or Process Domain. The title and tags of a configuration may be modified regardless of the setting of this <code>mutable</code> property.</p></td>
     </tr>
     <tr>
       <td><code>oslc_config:action</code></td>
@@ -443,13 +443,13 @@
       <td>The member resources (configuration items) in this component. When fetching this property in the context of a configuration of this component, versioned resource members MUST be identified by a URI specific to the version of the resource in that context.</td>
     </tr>
   </table>
-  <p>A component itself MAY be a versioned resource, indicated by the RDF type oslc_config:VersionedResource.</p>
+  <p>A component itself MAY be a versioned resource, indicated by the RDF type oslc_config:VersionResource on its versions.</p>
   <p>Typically, components themselves are not nested - that is, typically none of the members of an <code>oslc_config:Component</code> container are themselves of type <code>oslc_config:Component</code>; any required structure and hierarchy is realized through configurations, or through the structures within the configuration items themselves (e.g., versioned folders or directories). TBD: can we make this a MUST to simplify client processing? Similarly, can we exclude sub-configurations from appearing in this flattened list of configuration items?</p>
-  <h3>VersionedResource</h3>
-  <p>This type is used as a marker for any versioned resource. There are two mandatory properties for a versioned resource:</p>
+  <h3>VersionResource</h3>
+  <p>This type is used as a marker for any version resource. There are two mandatory properties for a version resource - note that the subject of both these two properties is the version resource URI, not the concept resource URI.</p>
   <table class="ruled">
     <tr>
-      <th colspan="6">Properties of a VersionedResource</th>
+      <th colspan="6">Properties of a VersionResource</th>
     </tr>
     <tr>
       <th>Prefixed Name</th>
@@ -465,7 +465,7 @@
       <td>unspecified</td>
       <td>Resource</td>
       <td>Reference</td>
-      <td>The resource type URIs.  A versioned resource MUST have a resource type of <code>oslc_config:VersionedResource</code>, and SHOULD have other types.</td>
+      <td>The resource type URIs.  A version resource MUST have a resource type of <code>oslc_config:VersionResource</code>, and SHOULD have other types.</td>
     </tr>
     <tr>
       <td>dcterms:isVersionOf</td>
@@ -535,7 +535,7 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
 </section>
 <section id='discovery'>
   <h2>Service Discovery and Registration</h2>
-  <p>TBD - how a local configuration provider finds its global configuration provider.</p>
+  <p>TBD - how a local configuration provider finds its global configuration provider. Service resources need to distinguish local and global config services.</p>
   <p>TBD - how a global configuration provider finds the possible local configuration providers that might contribute to global configurations.</p>
   <p>TBD - are multiple global configuration providers supported, and how they discover each other?</p>
   <p>TBD - is any kind of subscription and/or update notification required?</p>
