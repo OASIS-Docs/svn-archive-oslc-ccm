@@ -73,7 +73,7 @@
   <p>Capabilities include:</p>
   <ul>
     <li>Create and update cross-domain or <em>global</em> configurations</li>
-    <li>Add  configurations (global, or local to a tool or domain) as contributions to a global configuration</li>
+    <li>Add configurations (global, or local to a tool or domain) as contributions to a global configuration</li>
     <li>Identify the version of a given resource within the context of a configuration (global or local)</li>
     <li>Establish a baseline (snapshot) of a global configuration</li>
   </ul>
@@ -96,13 +96,13 @@
     <dt>Variant</dt>
     <dd>A version of a resource that is identified by a specific set of characteristics that distinguish it from other versions of that resource, where each variant can exist at the same time as those other versions of the resource.</dd>
     <dt>Component</dt>
-    <dd>A unit of organization consisting of a reusable set of engineering resources. Some components correspond to units of configurability (see below).</dd>
+    <dd>A unit of organization consisting of a set of versioned resources. Components are the units of configurability, and form reusable assets or building blocks.</dd>
     <dt>Configuration</dt>
-    <dd>A set of versions of some resources. Configurations commonly identify one version of each resource in a component. The resources can be unchanging (from a baseline) or open to change (in development). In some systems, configurations can be hierarchical, so that they contain other configurations.</dd>
+    <dd>A set of versions of resources in a component. Configurations commonly identify exactly one version of each resource in a component. The resources can be unchanging (from a baseline) or open to change (in development). In some systems, configurations can be hierarchical, so that they contain contributed configurations, identifying further sets of versions of resources in other components.</dd>
     <dt>Global Configuration</dt>
     <dd>A configuration that identifies a set of configurations contributed by multiple tools or configuration management providers, allowing you to define all the relevant resources for a system. Using global configurations, you can establish a configuration context across multiple tools, even when each tool stores its resources in otherwise unrelated configurations and repositories.</dd>
     <dt>Contribution</dt>
-    <dd>A configuration that is a member of the set of configurations making up a global configuration. When a configuration is contributed to a global configuration, the set of versions of resource in that configuration are logically added to the set of versions in that global configuration.</dd>
+    <dd>A configuration that is a member of the set of configurations making up a configuration. The set of versioned resources in a configuration is the union of the set of versioned resources in that configuration and all its contributions; contributions are ordered to resolve any conflicts between that set.</dd>
     <dt>Branch</dt>
     <dd>(verb) to create a configuration for parallel or insulated development.<br>
       (noun) the result of parallel or insulated development after branching - that is, a sequence of baselines, usually with a stream at the end of the branch.</dd>
@@ -137,6 +137,7 @@
 	dcterms:isVersionOf :conceptResourceA .
 :conceptResourceA
 	a :someType ;
+    oslc_config:versionId &quot;23&quot; ;
 	dcterms:title &quot;Concept Resource A&quot; ;
 	:color &quot;blue&quot; ;
 	dcterms:description &quot;Concept resource A as it appears in the state with the URI :conceptResourceA-version23&quot; .</pre>
@@ -146,6 +147,7 @@
     dcterms:isVersionOf :conceptResourceA .
 :conceptResourceA
     a :someType ;
+    oslc_config:versionId &quot;17&quot; ;
     dcterms:title &quot;Concept Resource A&quot; ;
     :color &quot;red&quot; ;
     dcterms:description &quot;Concept resource A as it appears in the state with the URI :conceptResourceA-version17&quot; .</pre>
@@ -156,6 +158,7 @@
 		dcterms:isVersionOf :conceptResourceA .
 	:conceptResourceA
 		a :someType ;
+       oslc_config:versionId &quot;23&quot; ;
 		dcterms:title &quot;Concept Resource A&quot; ;
 		:color &quot;blue&quot; ;
 		dcterms:description &quot;Concept resource A as it appears in the state with the URI :conceptResourceA-version23&quot; .
@@ -167,6 +170,7 @@
 		dcterms:isVersionOf :conceptResourceA .
 	:conceptResourceA
 		a :someType ;
+       oslc_config:versionId &quot;17&quot; ;
 		dcterms:title &quot;Concept Resource A&quot; ;
 		:color &quot;red&quot; ;
 		dcterms:description &quot;Concept resource A as it appears in the state with the URI :conceptResourceA-version17&quot; .
@@ -174,10 +178,11 @@
   <p>A GET on the URI of a concept resource with no configuration context MAY be resolved using a provider-specific default context, or MAY fail.</p>
 </section>
 <section id='vocabulary'>
-  <h2>Vocabulary</h2>
-  <p>Classes - Configuration, Component, VersionResource
-  </p><p>Properties - immutable, versionId, component</p>
+<h2>Vocabulary</h2>
+  <p>Classes - VersionResource, Component, Configuration, </p>
+  <p>Properties - immutable, versionId, component</p>
   <h2>Shapes</h2>
+  <div hidden="true">
   <table class="ruled">
     <tr>
       <th colspan="6">OSLC Core properties used by all Configuration Management resources</th>
@@ -207,7 +212,7 @@
       <td>unspecified</td>
       <td>Resource</td>
       <td>Either</td>
-      <td>Contributor or contributors to resource (reference: Dublin Core). It is likely that the target resource is a [ <code>foaf:Person</code> ](http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixA#foaf_Person_Resource) but that is not necessarily the case.</td>
+      <td>Contributor or contributors to resource (reference: Dublin Core). The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>, but could be any type.</td>
     </tr>
     <tr>
       <td><code>dcterms:created</code></td>
@@ -223,7 +228,7 @@
       <td>unspecified</td>
       <td>Resource</td>
       <td>Either</td>
-      <td>Creator or creators of resource (reference: Dublin Core). It is likely that the target resource is a [ <code>foaf:Person</code> ](http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixA#foaf_Person_Resource) but that is not necessarily the case.</td>
+      <td>Creator or creators of resource (reference: Dublin Core). The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>, but could be any type.</td>
     </tr>
     <tr>
       <td><code>dcterms:description</code></td>
@@ -247,12 +252,12 @@
       <td>True</td>
       <td>DateTime</td>
       <td>n/a</td>
-      <td>Timestamp of latest resource modification (reference: Dublin Core).  Each resource SHOULD have one instance of this property.</td>
+      <td>Timestamp of latest resource modification (reference: Dublin Core). Each resource SHOULD have one instance of this property.</td>
     </tr>
     <tr>
       <td><code>dcterms:subject</code></td>
       <td>zero-or-many</td>
-      <td>unspecified</td>
+      <td>False</td>
       <td>String </td>
       <td>n/a</td>
       <td>Tag or keyword for a resource. Each occurrence of a <code>dcterms:subject</code> property denotes an additional tag for the resource.</td>
@@ -282,6 +287,14 @@
       <td>The URI of a Resource Shape that describes the possible properties, occurrence, value types, allowed values and labels. This shape information is useful in displaying the subject resource as well as guiding clients in performing modifications. Instance shapes may be specific to the authenticated user associated with the request that retrieved the resource, the current state of the resource and other factors and thus should not be cached.</td>
     </tr>
     <tr>
+      <td><code>oslc:modifiedBy</code></td>
+      <td>zero-or-many</td>
+      <td>unspecified</td>
+      <td>Resource</td>
+      <td>Either</td>
+      <td>The URI of a resource describing the entity that most recently modified the subject resource. The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>, but could be any type.</td>
+    </tr>
+    <tr>
       <td><code>oslc:shortTitle</code></td>
       <td>zero-or-one</td>
       <td>unspecified </td>
@@ -296,14 +309,6 @@
       <td>String</td>
       <td>n/a</td>
       <td>Optional: a shorter and human-readable form of <code>dcterms:identifier</code> for the resource, such as a number.</td>
-    </tr>
-    <tr>
-      <td><code>oslc:modifiedBy</code></td>
-      <td>zero-or-many</td>
-      <td>unspecified</td>
-      <td>Resource</td>
-      <td>Either</td>
-      <td>The URI of a resource describing the entity that most recently modified the subject resource. The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>, but could be any type. This is modeled after <code>dcterms:creator</code>, but Dublin Core currently has no equivalent property.</td>
     </tr>
     <tr>
       <td colspan="6"><strong>W3C Provenance Properties</strong></td>
@@ -325,128 +330,11 @@
       <td>A change set or similar activity that generated this resource. It is likely that the target resource is an <code>oslc_config:ChangeSet</code> or an <code>oslc_cm:ChangeRequest</code> but that is not necessarily the case.</td>
     </tr>
   </table>
-  <h3>Configuration Item</h3>
-  <p>Resources of any type may appear as configuration items - resource that appear as members of configurations or change sets. Configuration items MAY have any of the common properties shown above, and MAY have any other properties. Configuration items that represent versions of a concept resource MUST have an <code>rdf:type</code> triple whose subject is the version resource URI and who object is <code>oslc_config:VersionResource</code>, and a single <code>dcterms:isVersionOf</code> triple whose subject is the version resource and whose object is the concept resource.  Configuration items that are versioned resources have the following  additional properties, using the concept resource URI as the subject:</p>
-  <table class="ruled">
-    <tr>
-      <th colspan="6">Properties of a Configuration Item</th>
-    </tr>
-    <tr>
-      <th>Prefixed Name</th>
-      <th>Occurs</th>
-      <th>Read-only</th>
-      <th>Value-type</th>
-      <th>Representation</th>
-      <th>Description</th>
-    </tr>
-    <tr>
-      <td><code>oslc_config:versionId</code></td>
-      <td>zero-or-one</td>
-      <td>unspecified</td>
-      <td>String</td>
-      <td>n/a</td>
-      <td>A short human-readable identifier for the version of a resource.  All versioned resources SHOULD have this property; where the property is present, this identifier MUST be unique amongst all currently existing versions of the same concept resource. </td>
-    </tr>
-  </table>
-  <h3>Configuration</h3>
-  <p>A configuration is a Linked Data Platform Container resource with the common properties, plus the following:</p>
-  <table class="ruled">
-    <tr>
-      <th colspan="6">Properties of a Configuration </th>
-    </tr>
-    <tr>
-      <th>Prefixed Name</th>
-      <th>Occurs</th>
-      <th>Read-only</th>
-      <th>Value-type</th>
-      <th>Representation</th>
-      <th>Description</th>
-    </tr>
-    <tr>
-      <td><code>rdf:type</code></td>
-      <td>one-or-many</td>
-      <td>unspecified</td>
-      <td>Resource</td>
-      <td>Reference</td>
-      <td>The resource type URIs.  A configuration MUST have a resource type of <code>oslc_config:Configuration</code>.  A configuration that has contributions or sub-configurations (contains or aggregates other configurations) MUST also have a resource type of <code>ldp:Container</code>.  The members of this container are the aggregated configurations.</td>
-    </tr>
-    <tr>
-      <td>TBD - LDPC membership predicate(s)</td>
-      <td>zero-or-many</td>
-      <td>unspecified</td>
-      <td>Resource</td>
-      <td>Reference</td>
-      <td>The member configurations of this configuration.</td>
-    </tr>
-    <tr>
-      <td><code>oslc_config:component</code></td>
-      <td>exactly-one</td>
-      <td>false</td>
-      <td>Resource</td>
-      <td>Reference</td>
-      <td>The component of which this is a configuration. The component identifies the set of resources (configuration items) in the configuration. A GET of the component resource in the context of this configuration MUST return the same version as that identified by the <code>oslc_config:componentVersion</code> property.</td>
-    </tr>
-    <tr>
-      <td><code>oslc_config:componentVersion</code></td>
-      <td>exactly-one</td>
-      <td>false</td>
-      <td>Resource</td>
-      <td>Reference</td>
-      <td>The component version used by this configuration; this version resource MUST be a version of  the component identified by the <code>oslc_config:component</code> property. This version of the component identifies the versions of the resources (configuration items) in the configuration.</td>
-    </tr>
-    <tr>
-      <td><code>oslc_config:mutable</code></td>
-      <td>exactly-one</td>
-      <td>true</td>
-      <td>Boolean</td>
-      <td>n/a</td>
-      <td><p>Whether the set of configuration items selected by this configuration, and the states of each of those configuration items themselves,   can be changed.  Note that this property may not be modified directly, but there are explicit operations to create mutable configurations (streams) from immutable baselines, and vice versa. Other than this flag, configurations do not have status, workflow, or lifecycle properties; instead, we expect other resources that define such status to link to configurations.  These other resources might be Change Requests, or resources from some as-yet undefined OSLC Lifecycle or Process Domain. The title and tags of a configuration may be modified regardless of the setting of this <code>mutable</code> property.</p></td>
-    </tr>
-    <tr>
-      <td><code>oslc_config:action</code></td>
-      <td>zero-or-many</td>
-      <td>true</td>
-      <td>Resource</td>
-      <td>Either</td>
-      <td>The referenced resources MUST be of type oslc_config:Action. This property indicates one of the available action that may be performed on this configuration.  See TBD. </td>
-    </tr>
-  </table>
-  <h3>Component<br>
-  </h3>
-  <p>A component is a Linked Data Platform Container identifying a set of resources that are configured together as a unit.  The granularity of a component varies between providers, but typically it contains the set of resources of some type being used in some project, or a subdivision of such a set. A component has the common properties, plus the following:</p>
-  <table class="ruled">
-    <tr>
-      <th colspan="6">Properties of a Component</th>
-    </tr>
-    <tr>
-      <th>Prefixed Name</th>
-      <th>Occurs</th>
-      <th>Read-only</th>
-      <th>Value-type</th>
-      <th>Representation</th>
-      <th>Description</th>
-    </tr>
-    <tr>
-      <td><code>rdf:type</code></td>
-      <td>one-or-many</td>
-      <td>unspecified</td>
-      <td>Resource</td>
-      <td>Reference</td>
-      <td>The resource type URIs.  A component MUST have a resource type of <code>oslc_config:Component</code>. A component that has any contained configuration items MUST also have a resource type of <code>ldp:Container</code>, and MAY have other types. The members of this container are the version resources (configuration items) in this component; the container may be empty for a component that has no configuration items, or one that does not publish its members. Note that a GET an a component in the context of a configuration MUST return the version resource URIs of the members.</td>
-    </tr>
-    <tr>
-      <td>TBD - LDPC membership predicate(s)</td>
-      <td>zero-or-many</td>
-      <td>unspecified</td>
-      <td>Resource</td>
-      <td>Reference</td>
-      <td>The member resources (configuration items) in this component. When fetching this property in the context of a configuration of this component, versioned resource members MUST be identified by a URI specific to the version of the resource in that context.</td>
-    </tr>
-  </table>
-  <p>A component itself MAY be a versioned resource, indicated by the RDF type oslc_config:VersionResource on its versions.</p>
-  <p>Typically, components themselves are not nested - that is, typically none of the members of an <code>oslc_config:Component</code> container are themselves of type <code>oslc_config:Component</code>; any required structure and hierarchy is realized through configurations, or through the structures within the configuration items themselves (e.g., versioned folders or directories). TBD: can we make this a MUST to simplify client processing? Similarly, can we exclude sub-configurations from appearing in this flattened list of configuration items?</p>
+  </div>
+  <h3>Configuration Item and Version Resource</h3>
+  <p>Resources of any type may appear as configuration items - resources that appear as members of configurations or change sets. Configuration items MAY have any of the common properties shown above, and MAY have any other properties. Configuration items that represent versions of a concept resource MUST have an <code>rdf:type</code> triple whose subject is the version resource URI and who object is <code>oslc_config:VersionResource</code>, and a single <code>dcterms:isVersionOf</code> triple whose subject is the version resource and whose object is the concept resource.</p>
   <h3>VersionResource</h3>
-  <p>This type is used as a marker for any version resource. There are two mandatory properties for a version resource - note that the subject of both these two properties is the version resource URI, not the concept resource URI.</p>
+  <p>This type is used as a marker for any version resource. There are two mandatory properties for a version resource that use the the version resource URI as their subject, and one recommended property that uses the concept resource URI as its subject.</p>
   <table class="ruled">
     <tr>
       <th colspan="6">Properties of a VersionResource</th>
@@ -465,18 +353,406 @@
       <td>unspecified</td>
       <td>Resource</td>
       <td>Reference</td>
-      <td>The resource type URIs.  A version resource MUST have a resource type of <code>oslc_config:VersionResource</code>, and SHOULD have other types.</td>
+      <td>The resource type URIs. The subject of this predicate MUST be the version resource URI. A version resource MUST have a resource type of <code>oslc_config:VersionResource</code>, and SHOULD have other types.</td>
     </tr>
     <tr>
-      <td>dcterms:isVersionOf</td>
+      <td><code>dcterms:isVersionOf</code></td>
       <td>exactly-one</td>
       <td>unspecified</td>
       <td>Resource</td>
       <td>Reference</td>
-      <td>The concept resource of which this resource is a version.</td>
+      <td>The concept resource of which this resource is a version. The subject of this predicate MUST be the version resource URI.</td>
+    </tr>
+    <tr>
+      <td><code>oslc_config:versionId</code></td>
+      <td>zero-or-one</td>
+      <td>unspecified</td>
+      <td>String</td>
+      <td>n/a</td>
+      <td>A short human-readable identifier for the version of a resource. All versioned resources SHOULD have this property; where the property is present, this identifier MUST be unique amongst all currently existing versions of the same concept resource. The subject of this predicate SHOULD be the concept resource URI.</td>
     </tr>
   </table>
-  <p>&nbsp;</p>
+  <h3>Component<br>
+  </h3>
+  <p>A component is a unit of organization consisting of a set of versioned resources (not a set of versions of those resources). Components are the units of configurability, and form reusable assets or building blocks. The granularity of a component varies between providers, but typically it contains the set of resources of some type being used in some product, project, or a subdivision of such a set. A component has at least the following properties:</p>
+  <table class="ruled">
+    <tr>
+      <th colspan="6">Properties of a Component</th>
+    </tr>
+    <tr>
+      <th>Prefixed Name</th>
+      <th>Occurs</th>
+      <th>Read-only</th>
+      <th>Value-type</th>
+      <th>Representation</th>
+      <th>Description</th>
+    </tr>
+    <tr>
+      <td><code>rdf:type</code></td>
+      <td>one-or-many</td>
+      <td>unspecified</td>
+      <td>Resource</td>
+      <td>Reference</td>
+      <td>The resource type URIs. A component MUST have a resource type of <code>oslc_config:Component</code>. A component MAY be a Linked Data Platform Container, containing the concept resources associated with this component.</td>
+    </tr>
+    <tr>
+      <td><code>dcterms:contributor</code></td>
+      <td>zero-or-many</td>
+      <td>unspecified</td>
+      <td>Resource</td>
+      <td>Either</td>
+      <td>Contributor or contributors to resource (reference: Dublin Core). The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>, but could be any type.</td>
+    </tr>
+    <tr>
+      <td><code>dcterms:created</code></td>
+      <td>zero-or-one </td>
+      <td>true</td>
+      <td>DateTime</td>
+      <td>n/a</td>
+      <td>Timestamp of resource creation (reference: Dublin Core)</td>
+    </tr>
+    <tr>
+      <td><code>dcterms:creator</code></td>
+      <td>zero-or-many</td>
+      <td>true</td>
+      <td>Resource</td>
+      <td>Either</td>
+      <td>Creator or creators of resource (reference: Dublin Core). The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>, but could be any type.</td>
+    </tr>
+    <tr>
+      <td><code>dcterms:description</code></td>
+      <td>zero-or-one</td>
+      <td>false</td>
+      <td>XMLLiteral</td>
+      <td>n/a</td>
+      <td>Descriptive text (reference: Dublin Core) about resource represented as rich text in XHTML content. SHOULD include only content that is valid and suitable inside an XHTML <code>&lt;div&gt;</code> element.</td>
+    </tr>
+    <tr>
+      <td><code>dcterms:identifier</code></td>
+      <td>exactly-one</td>
+      <td>true</td>
+      <td>String</td>
+      <td>n/a</td>
+      <td>A unique identifier for this component.</td>
+    </tr>
+    <tr>
+      <td><code>dcterms:modified</code></td>
+      <td>zero-or-one </td>
+      <td>true</td>
+      <td>DateTime</td>
+      <td>n/a</td>
+      <td>Timestamp of latest resource modification (reference: Dublin Core). Each resource SHOULD have one instance of this property.</td>
+    </tr>
+    <tr>
+      <td><code>dcterms:subject</code></td>
+      <td>zero-or-many</td>
+      <td>false</td>
+      <td>String </td>
+      <td>n/a</td>
+      <td>Tag or keyword for a resource. Each occurrence of a <code>dcterms:subject</code> property denotes an additional tag for the resource.</td>
+    </tr>
+    <tr>
+      <td><code>dcterms:title</code></td>
+      <td>exactly-one</td>
+      <td>false</td>
+      <td>XMLLiteral</td>
+      <td>n/a</td>
+      <td>Title (reference: Dublin Core) of the resource represented as rich text in XHTML content.</td>
+    </tr>
+    <tr>
+      <td><code>oslc:serviceProvider</code></td>
+      <td>zero-or-many</td>
+      <td>true</td>
+      <td>Resource</td>
+      <td>Reference</td>
+      <td>A link to the resource's OSLC Service Provider. There may be cases when the subject resource is available from a service provider that implements multiple domain specifications, which could result in multiple values for this property.</td>
+    </tr>
+    <tr>
+      <td><code>oslc:instanceShape</code></td>
+      <td>zero-or-one</td>
+      <td>unspecified</td>
+      <td>Resource</td>
+      <td>Reference</td>
+      <td>The URI of a Resource Shape that describes the possible properties, occurrence, value types, allowed values and labels. This shape information is useful in displaying the subject resource as well as guiding clients in performing modifications. Instance shapes may be specific to the authenticated user associated with the request that retrieved the resource, the current state of the resource and other factors and thus should not be cached.</td>
+    </tr>
+    <tr>
+      <td><code>oslc:modifiedBy</code></td>
+      <td>zero-or-many</td>
+      <td>unspecified</td>
+      <td>Resource</td>
+      <td>Either</td>
+      <td>The entity that most recently modified the subject resource. The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>, but could be any type.</td>
+    </tr>
+    <tr>
+      <td><code>oslc:shortTitle</code></td>
+      <td>zero-or-one</td>
+      <td>unspecified </td>
+      <td>XMLLiteral</td>
+      <td>n/a</td>
+      <td>Optional: a shorter form of <code>dcterms:title</code> for the resource represented as rich text in XHTML content. SHOULD include only content that is valid inside an XHTML <code>&lt;span&gt;</code> element.</td>
+    </tr>
+    <tr>
+      <td><code>oslc:shortId</code></td>
+      <td>zero-or-one</td>
+      <td>unspecified</td>
+      <td>String</td>
+      <td>n/a</td>
+      <td>Optional: a shorter and human-readable form of <code>dcterms:identifier</code> for the resource, such as a number.</td>
+    </tr>
+  </table>
+  <p>A component itself MAY be a versioned resource, indicated by the RDF type <code>oslc_config:VersionResource</code> on its versions, but need not be versioned; the semantics of versioned components are not defined by this specification.</p>
+  <p>Typically, components themselves are not nested - that is, typically none of the members of an <code>oslc_config:Component</code> container are themselves of type <code>oslc_config:Component</code>; any required structure and hierarchy is realized through configurations, or through the structures within the configuration items themselves (e.g., versioned folders or directories). TBD: can we make this a MUST to simplify client processing? Similarly, can we exclude sub-configurations from appearing in this flattened list of configuration items?</p>
+  <h3>Configuration</h3>
+  <p>A configuration identifies a set of versions of resources in a component. Configurations commonly identify exactly one version of each resource in a component. The resources can be unchanging (from a baseline) or open to change (in development). In some systems, configurations can be hierarchical, so that they contain contributed configurations, identifying further sets of versions of resources in other components. A global configuration that identifies a set of configurations contributed by multiple tools or configuration management providers, allowing you to define all the relevant resources for a system. Using global configurations, you can establish a configuration context across multiple tools, even when each tool stores its resources in otherwise unrelated configurations and repositories.</p>
+  <table class="ruled">
+    <tr>
+      <th colspan="6">Properties of a Configuration </th>
+    </tr>
+    <tr>
+      <td colspan="6"><strong>Properties specific to a configuration</strong></td>
+    </tr>
+    <tr>
+      <th>Prefixed Name</th>
+      <th>Occurs</th>
+      <th>Read-only</th>
+      <th>Value-type</th>
+      <th>Representation</th>
+      <th>Description</th>
+    </tr>
+    <tr>
+      <td><code>rdf:type</code></td>
+      <td>one-or-many</td>
+      <td>unspecified</td>
+      <td>Resource</td>
+      <td>Reference</td>
+      <td>The resource type URIs. A configuration MUST have a resource type of <code>oslc_config:Configuration</code>.</td>
+    </tr>
+    <tr>
+      <td><code>oslc_config:component</code></td>
+      <td>exactly-one</td>
+      <td>unspecified</td>
+      <td>Resource</td>
+      <td>Reference</td>
+      <td>The component of which this is a configuration. The component is an invariant relating the different configurations of the same &quot;thing&quot;.</td>
+    </tr>
+    <tr>
+      <td><code>oslc_config:contribution</code></td>
+      <td>zero-or-many</td>
+      <td>false</td>
+      <td>Contribution</td>
+      <td>Either</td>
+      <td>A contribution to this configuration. The set of resource versions identified by this configuration includes the set determined by the <code>oslc_config:selections</code> container, and each of the sets of resource versions identified by the contributed configurations.</td>
+    </tr>
+    <tr>
+      <td><code>oslc_config:selections</code></td>
+      <td>zero-or-one</td>
+      <td>false</td>
+      <td>Resource</td>
+      <td>Reference</td>
+      <td>A reference to the container identifying the versions of the resources (configuration items) in the configuration.</td>
+    </tr>
+    <tr>
+      <td><code>oslc_config:mutable</code></td>
+      <td>exactly-one</td>
+      <td>true</td>
+      <td>Boolean</td>
+      <td>n/a</td>
+      <td><p>Whether the set of configuration items selected by this configuration, and the states of each of those configuration items themselves, can be changed. Note that this property may not be modified directly, but there are explicit operations to create mutable configurations (streams) from immutable baselines, and vice versa. Other than this flag, configurations do not have status, workflow, or lifecycle properties; instead, other resources that define such status may to link to configurations. These other resources might be Change Requests, or resources from some as-yet undefined OSLC Lifecycle or Process Domain. The title and tags of a configuration may be modified regardless of the setting of this <code>mutable</code> property.</p></td>
+    </tr>
+    <tr>
+      <td><code>oslc_config:action</code></td>
+      <td>zero-or-many</td>
+      <td>true</td>
+      <td>Resource</td>
+      <td>Either</td>
+      <td>The referenced resources MUST be of type <code>oslc_config:Action</code>. This property indicates one of the available action that may be performed on this configuration. See <a href="#actions">Automation and Actions</a>. </td>
+    </tr>
+    <tr>
+      <td colspan="6"><strong>Common Properties</strong></td>
+    </tr>
+    <tr>
+      <td><code>dcterms:contributor</code></td>
+      <td>zero-or-many</td>
+      <td>unspecified</td>
+      <td>Resource</td>
+      <td>Either</td>
+      <td>Contributor or contributors to resource (reference: Dublin Core). The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>, but could be any type.</td>
+    </tr>
+    <tr>
+      <td><code>dcterms:created</code></td>
+      <td>zero-or-one </td>
+      <td>true</td>
+      <td>DateTime</td>
+      <td>n/a</td>
+      <td>Timestamp of resource creation (reference: Dublin Core)</td>
+    </tr>
+    <tr>
+      <td><code>dcterms:creator</code></td>
+      <td>zero-or-many</td>
+      <td>true</td>
+      <td>Resource</td>
+      <td>Either</td>
+      <td>Creator or creators of resource (reference: Dublin Core). The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>, but could be any type.</td>
+    </tr>
+    <tr>
+      <td><code>dcterms:description</code></td>
+      <td>zero-or-one</td>
+      <td>false</td>
+      <td>XMLLiteral</td>
+      <td>n/a</td>
+      <td>Descriptive text (reference: Dublin Core) about resource represented as rich text in XHTML content. SHOULD include only content that is valid and suitable inside an XHTML <code>&lt;div&gt;</code> element.</td>
+    </tr>
+    <tr>
+      <td><code>dcterms:identifier</code></td>
+      <td>exactly-one</td>
+      <td>true</td>
+      <td>String</td>
+      <td>n/a</td>
+      <td>A unique identifier for a resource. For versioned resources, this identifier is unique across all versions of all resources, not just unique across the concept resources. This property is assigned by the service provider when a resource is created, and is not necessarily intended for end-user display.</td>
+    </tr>
+    <tr>
+      <td><code>dcterms:modified</code></td>
+      <td>zero-or-one </td>
+      <td>true</td>
+      <td>DateTime</td>
+      <td>n/a</td>
+      <td>Timestamp of latest resource modification (reference: Dublin Core). Each resource SHOULD have one instance of this property.</td>
+    </tr>
+    <tr>
+      <td><code>dcterms:subject</code></td>
+      <td>zero-or-many</td>
+      <td>false</td>
+      <td>String </td>
+      <td>n/a</td>
+      <td>Tag or keyword for a resource. Each occurrence of a <code>dcterms:subject</code> property denotes an additional tag for the resource.</td>
+    </tr>
+    <tr>
+      <td><code>dcterms:title</code></td>
+      <td>exactly-one</td>
+      <td>false</td>
+      <td>XMLLiteral</td>
+      <td>n/a</td>
+      <td>Title (reference: Dublin Core) of the resource represented as rich text in XHTML content.</td>
+    </tr>
+    <tr>
+      <td><code>oslc:serviceProvider</code></td>
+      <td>zero-or-many</td>
+      <td>true</td>
+      <td>Resource</td>
+      <td>Reference</td>
+      <td>A link to the resource's OSLC Service Provider. There may be cases when the subject resource is available from a service provider that implements multiple domain specifications, which could result in multiple values for this property.</td>
+    </tr>
+    <tr>
+      <td><code>oslc:instanceShape</code></td>
+      <td>zero-or-one</td>
+      <td>unspecified</td>
+      <td>Resource</td>
+      <td>Reference</td>
+      <td>The URI of a Resource Shape that describes the possible properties, occurrence, value types, allowed values and labels. This shape information is useful in displaying the subject resource as well as guiding clients in performing modifications. Instance shapes may be specific to the authenticated user associated with the request that retrieved the resource, the current state of the resource and other factors and thus should not be cached.</td>
+    </tr>
+    <tr>
+      <td><code>oslc:modifiedBy</code></td>
+      <td>zero-or-many</td>
+      <td>unspecified</td>
+      <td>Resource</td>
+      <td>Either</td>
+      <td>The URI of a resource describing the entity that most recently modified the subject resource. The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>, but could be any type.</td>
+    </tr>
+    <tr>
+      <td><code>oslc:shortTitle</code></td>
+      <td>zero-or-one</td>
+      <td>unspecified </td>
+      <td>XMLLiteral</td>
+      <td>n/a</td>
+      <td>Optional: a shorter form of <code>dcterms:title</code> for the resource represented as rich text in XHTML content. SHOULD include only content that is valid inside an XHTML <code>&lt;span&gt;</code> element.</td>
+    </tr>
+    <tr>
+      <td><code>oslc:shortId</code></td>
+      <td>zero-or-one</td>
+      <td>unspecified</td>
+      <td>String</td>
+      <td>n/a</td>
+      <td>Optional: a shorter and human-readable form of <code>dcterms:identifier</code> for the resource, such as a number.</td>
+    </tr>
+    <tr>
+      <td><code>prov:wasDerivedFrom</code>, <code>prov:wasRevisionOf</code></td>
+      <td>zero-or-many</td>
+      <td>unspecified</td>
+      <td>Resource</td>
+      <td>Either</td>
+      <td>If the configuration is a versioned resource, indicates the previous versions or revisions of this resource.</td>
+    </tr>
+  </table>
+  <h3>Contribution</h3>
+  <p>A contribution  represents the contribution of one configuration to another. Contribution resources SHOULD (MUST? TBD) be returned inline with the configuration resource.</p>
+  <table class="ruled">
+    <tr>
+      <th colspan="6">Properties of a Component</th>
+    </tr>
+    <tr>
+      <th>Prefixed Name</th>
+      <th>Occurs</th>
+      <th>Read-only</th>
+      <th>Value-type</th>
+      <th>Representation</th>
+      <th>Description</th>
+    </tr>
+    <tr>
+      <td><code>rdf:type</code></td>
+      <td>zero-or-many</td>
+      <td>unspecified</td>
+      <td>Resource</td>
+      <td>Reference</td>
+      <td>The resource type URIs. A contribution has a resource type of <code>oslc_config:Contribution</code>, but this type need not be explicitly represented in the RDF.</td>
+    </tr>
+    <tr>
+      <td><code>oslc_config:contributedConfig</code></td>
+      <td>exactly-one </td>
+      <td>false</td>
+      <td>Configuration</td>
+      <td>Reference</td>
+      <td>The contributed configuration.</td>
+    </tr>
+    <tr>
+      <td><code>oslc_config:contributionOrder</code></td>
+      <td>exactly-one</td>
+      <td>false</td>
+      <td>String</td>
+      <td>n/a</td>
+      <td>An indication of the order of the contribution, relative to other contributions. Contributions are sorted lexicographically on this property to resolve component skew.</td>
+    </tr>
+  </table>
+  <h3>Selections</h3>
+  <p>A resource listing the version resources seelcted by this configuration. This resource MAY be a Linked Data Platform Container.</p>
+  <table class="ruled">
+    <tr>
+      <th colspan="6">Properties of a Component</th>
+    </tr>
+    <tr>
+      <th>Prefixed Name</th>
+      <th>Occurs</th>
+      <th>Read-only</th>
+      <th>Value-type</th>
+      <th>Representation</th>
+      <th>Description</th>
+    </tr>
+    <tr>
+      <td><code>rdf:type</code></td>
+      <td>zero-or-many</td>
+      <td>unspecified</td>
+      <td>Resource</td>
+      <td>Reference</td>
+      <td>The resource type URIs. A Selections resource MUST have a resource type of <code>oslc_config:Selections</code>, but may have other types as well.</td>
+    </tr>
+    <tr>
+      <td><code>oslc_config:selects</code></td>
+      <td>zero-or-many </td>
+      <td>unspecified</td>
+      <td>Resource</td>
+      <td>Reference</td>
+      <td>The selected version resource.</td>
+    </tr>
+  </table>
 </section>
 <section id='context'>
   <h2>Configuration context</h2>
@@ -506,7 +782,7 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
   <blockquote>
     <pre>Configuration-Context = URI-reference</pre>
   </blockquote>
-  <p>The field value consists of a single URI-reference.  When it has the form of a relative reference ([RFC3986], Section 4.2), the final value is computed by resolving it against the effective request URI ([RFC3986], Section 5).</p>
+  <p>The field value consists of a single URI-reference. When it has the form of a relative reference ([RFC3986], Section 4.2), the final value is computed by resolving it against the effective request URI ([RFC3986], Section 5).</p>
   <p><em>TBD - are those references the right ones? Should the syntax use IRIs rather than URIs?</em></p>
   <p>A request SHOULD contain only a single occurrence of the <code>Configuration-Context</code> header, and MUST NOT contain multiple Configuration-Context headers referencing different values. A server SHOULD treat multiple identical <code>Configuration-Context</code> headers as it would a single header, and MUST treat multiple <code>Configuration-Context</code> headers with different configuration values as an error, returning the status code 400.</p>
   <h4>Configuration context query string</h4>
