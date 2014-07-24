@@ -3,6 +3,7 @@
 <head>
 <meta charset='utf-8'>
 <title>OSLC Configuration Management</title>
+<link rel="stylesheet" type="text/css" href="common-styles.css">
 <link rel="stylesheet" type="text/css" href="table-styles.css">
 <link rel="stylesheet" type="text/css" href="definition-styles.css">
 <script src='http://sspeiche.github.io/respec/builds/oasis/respec-oasis-common.js' async class='remove'></script>
@@ -108,7 +109,7 @@
       (noun) the result of parallel or insulated development after branching - that is, a sequence of baselines, usually with a stream at the end of the branch.</dd>
     <dt>Baseline</dt>
     <dd>An immutable configuration of one or more components that corresponds to some meaningful state of its resources. The set of configuration items in a baseline cannot be changed; the state of each of those items cannot be changed. Some of the metadata on the baseline itself may be changed, such as tags, comments, etc. Baselines are useful for recording deliverables, enabling a team to work with a known configuration, or as an initial state for some new stream of work.</dd>
-    <dt>[Work] stream</dt>
+    <dt>Stream</dt>
     <dd>A modifiable configuration of resources. For example, team members deliver to a stream when they want to make their changes visible to other team members.</dd>
   </dl>
 </section>
@@ -178,162 +179,15 @@
   <p>A GET on the URI of a concept resource with no configuration context MAY be resolved using a provider-specific default context, or MAY fail.</p>
 </section>
 <section id='vocabulary'>
-<h2>Vocabulary</h2>
-  <p>Classes - VersionResource, Component, Configuration, </p>
-  <p>Properties - immutable, versionId, component</p>
+  <h2>Vocabulary</h2>
+  <p>Classes - <a href="#Class_Component">Component</a>, <a href="#Class_Configuration">Configuration</a>, <a href="#Class_ConfigurationMatch">ConfigurationMatch</a>, <a href="#Class_ConfigurationMatches">ConfigurationMatches</a>, <a href="#Class_Contribution">Contribution</a>, <a href="#Class_Selections">Selections</a>, <a href="#Class_VersionResource">VersionResource</a></p>
+  <p>Properties - <code>accepts</code>, <code>acceptedBy</code>, <code>actions</code>, <code>component</code>, <code>configuration</code>, <code>contribution</code>, <code>contributionOrder</code>, <code>selections</code>, <code>selects</code>, <code>immutable</code>, <code>matchOrder</code>, <code>versionId</code></p>
+  <p>Link types - <code>configurationMatches</code></p>
+  <p>Individuals - <code>AllMAtches</code>, <code>FirstMatch</code>
   <h2>Shapes</h2>
-  <div hidden="true">
-  <table class="ruled">
-    <tr>
-      <th colspan="6">OSLC Core properties used by all Configuration Management resources</th>
-    </tr>
-    <tr>
-      <th>Prefixed Name</th>
-      <th>Occurs</th>
-      <th>Read-only</th>
-      <th>Value-type</th>
-      <th>Representation</th>
-      <th>Description</th>
-    </tr>
-    <tr>
-      <td colspan="6"><strong>OSLC Core</strong>: Common Properties</td>
-    </tr>
-    <tr>
-      <td><code>rdf:type</code></td>
-      <td>one-or-many</td>
-      <td>unspecified</td>
-      <td>Resource</td>
-      <td>Reference</td>
-      <td>The resource type URIs.</td>
-    </tr>
-    <tr>
-      <td><code>dcterms:contributor</code></td>
-      <td>zero-or-many</td>
-      <td>unspecified</td>
-      <td>Resource</td>
-      <td>Either</td>
-      <td>Contributor or contributors to resource (reference: Dublin Core). The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>, but could be any type.</td>
-    </tr>
-    <tr>
-      <td><code>dcterms:created</code></td>
-      <td>zero-or-one </td>
-      <td>True</td>
-      <td>DateTime</td>
-      <td>n/a</td>
-      <td>Timestamp of resource creation (reference: Dublin Core)</td>
-    </tr>
-    <tr>
-      <td><code>dcterms:creator</code></td>
-      <td>zero-or-many</td>
-      <td>unspecified</td>
-      <td>Resource</td>
-      <td>Either</td>
-      <td>Creator or creators of resource (reference: Dublin Core). The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>, but could be any type.</td>
-    </tr>
-    <tr>
-      <td><code>dcterms:description</code></td>
-      <td>zero-or-one</td>
-      <td>unspecified</td>
-      <td>XMLLiteral</td>
-      <td>n/a</td>
-      <td>Descriptive text (reference: Dublin Core) about resource represented as rich text in XHTML content. SHOULD include only content that is valid and suitable inside an XHTML <code>&lt;div&gt;</code> element.</td>
-    </tr>
-    <tr>
-      <td><code>dcterms:identifier</code></td>
-      <td>exactly-one</td>
-      <td>True</td>
-      <td>String</td>
-      <td>n/a</td>
-      <td>A unique identifier for a resource. For versioned resources, this identifier is unique across all versions of all resources, not just unique across the concept resources. This property is assigned by the service provider when a resource is created, and is not necessarily intended for end-user display.</td>
-    </tr>
-    <tr>
-      <td><code>dcterms:modified</code></td>
-      <td>zero-or-one </td>
-      <td>True</td>
-      <td>DateTime</td>
-      <td>n/a</td>
-      <td>Timestamp of latest resource modification (reference: Dublin Core). Each resource SHOULD have one instance of this property.</td>
-    </tr>
-    <tr>
-      <td><code>dcterms:subject</code></td>
-      <td>zero-or-many</td>
-      <td>False</td>
-      <td>String </td>
-      <td>n/a</td>
-      <td>Tag or keyword for a resource. Each occurrence of a <code>dcterms:subject</code> property denotes an additional tag for the resource.</td>
-    </tr>
-    <tr>
-      <td><code>dcterms:title</code></td>
-      <td>exactly-one</td>
-      <td>unspecified</td>
-      <td>XMLLiteral</td>
-      <td>n/a</td>
-      <td>Title (reference: Dublin Core) of the resource represented as rich text in XHTML content.</td>
-    </tr>
-    <tr>
-      <td><code>oslc:serviceProvider</code></td>
-      <td>zero-or-many</td>
-      <td>True</td>
-      <td>Resource</td>
-      <td>Reference</td>
-      <td>A link to the resource's OSLC Service Provider. There may be cases when the subject resource is available from a service provider that implements multiple domain specifications, which could result in multiple values for this property.</td>
-    </tr>
-    <tr>
-      <td><code>oslc:instanceShape</code></td>
-      <td>zero-or-one</td>
-      <td>unspecified</td>
-      <td>Resource</td>
-      <td>Reference</td>
-      <td>The URI of a Resource Shape that describes the possible properties, occurrence, value types, allowed values and labels. This shape information is useful in displaying the subject resource as well as guiding clients in performing modifications. Instance shapes may be specific to the authenticated user associated with the request that retrieved the resource, the current state of the resource and other factors and thus should not be cached.</td>
-    </tr>
-    <tr>
-      <td><code>oslc:modifiedBy</code></td>
-      <td>zero-or-many</td>
-      <td>unspecified</td>
-      <td>Resource</td>
-      <td>Either</td>
-      <td>The URI of a resource describing the entity that most recently modified the subject resource. The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>, but could be any type.</td>
-    </tr>
-    <tr>
-      <td><code>oslc:shortTitle</code></td>
-      <td>zero-or-one</td>
-      <td>unspecified </td>
-      <td>XMLLiteral</td>
-      <td>n/a</td>
-      <td>Optional: a shorter form of <code>dcterms:title</code> for the resource represented as rich text in XHTML content. SHOULD include only content that is valid inside an XHTML <code>&lt;span&gt;</code> element.</td>
-    </tr>
-    <tr>
-      <td><code>oslc:shortId</code></td>
-      <td>zero-or-one</td>
-      <td>unspecified</td>
-      <td>String</td>
-      <td>n/a</td>
-      <td>Optional: a shorter and human-readable form of <code>dcterms:identifier</code> for the resource, such as a number.</td>
-    </tr>
-    <tr>
-      <td colspan="6"><strong>W3C Provenance Properties</strong></td>
-    </tr>
-    <tr>
-      <td><code>prov:wasDerivedFrom</code>, <code>prov:wasRevisionOf</code></td>
-      <td>zero-or-many</td>
-      <td>unspecified</td>
-      <td>Resource</td>
-      <td>Either</td>
-      <td>Previous versions or revisions of this resource.</td>
-    </tr>
-    <tr>
-      <td><code>prov:wasGeneratedBy</code></td>
-      <td>zero-or-many</td>
-      <td>unspecified</td>
-      <td>Resource</td>
-      <td>Either</td>
-      <td>A change set or similar activity that generated this resource. It is likely that the target resource is an <code>oslc_config:ChangeSet</code> or an <code>oslc_cm:ChangeRequest</code> but that is not necessarily the case.</td>
-    </tr>
-  </table>
-  </div>
   <h3>Configuration Item and Version Resource</h3>
   <p>Resources of any type may appear as configuration items - resources that appear as members of configurations or change sets. Configuration items MAY have any of the common properties shown above, and MAY have any other properties. Configuration items that represent versions of a concept resource MUST have an <code>rdf:type</code> triple whose subject is the version resource URI and who object is <code>oslc_config:VersionResource</code>, and a single <code>dcterms:isVersionOf</code> triple whose subject is the version resource and whose object is the concept resource.</p>
-  <h3>VersionResource</h3>
+  <h3 id="Class_VersionResource">VersionResource</h3>
   <p>This type is used as a marker for any version resource. There are two mandatory properties for a version resource that use the the version resource URI as their subject, and one recommended property that uses the concept resource URI as its subject.</p>
   <table class="ruled">
     <tr>
@@ -372,12 +226,11 @@
       <td>A short human-readable identifier for the version of a resource. All versioned resources SHOULD have this property; where the property is present, this identifier MUST be unique amongst all currently existing versions of the same concept resource. The subject of this predicate SHOULD be the concept resource URI.</td>
     </tr>
   </table>
-  <h3>Component<br>
-  </h3>
+  <h3 id="Class_Component">Component</h3>
   <p>A component is a unit of organization consisting of a set of versioned resources (not a set of versions of those resources). Components are the units of configurability, and form reusable assets or building blocks. The granularity of a component varies between providers, but typically it contains the set of resources of some type being used in some product, project, or a subdivision of such a set. A component has at least the following properties:</p>
   <table class="ruled">
     <tr>
-      <th colspan="6">Properties of a Component</th>
+      <th colspan="6">Properties of a Component resource</th>
     </tr>
     <tr>
       <th>Prefixed Name</th>
@@ -502,11 +355,11 @@
   </table>
   <p>A component itself MAY be a versioned resource, indicated by the RDF type <code>oslc_config:VersionResource</code> on its versions, but need not be versioned; the semantics of versioned components are not defined by this specification.</p>
   <p>Typically, components themselves are not nested - that is, typically none of the members of an <code>oslc_config:Component</code> container are themselves of type <code>oslc_config:Component</code>; any required structure and hierarchy is realized through configurations, or through the structures within the configuration items themselves (e.g., versioned folders or directories). TBD: can we make this a MUST to simplify client processing? Similarly, can we exclude sub-configurations from appearing in this flattened list of configuration items?</p>
-  <h3>Configuration</h3>
+  <h3 id="Class_Configuration">Configuration</h3>
   <p>A configuration identifies a set of versions of resources in a component. Configurations commonly identify exactly one version of each resource in a component. The resources can be unchanging (from a baseline) or open to change (in development). In some systems, configurations can be hierarchical, so that they contain contributed configurations, identifying further sets of versions of resources in other components. A global configuration that identifies a set of configurations contributed by multiple tools or configuration management providers, allowing you to define all the relevant resources for a system. Using global configurations, you can establish a configuration context across multiple tools, even when each tool stores its resources in otherwise unrelated configurations and repositories.</p>
   <table class="ruled">
     <tr>
-      <th colspan="6">Properties of a Configuration </th>
+      <th colspan="6">Properties of a Configuration resource</th>
     </tr>
     <tr>
       <td colspan="6"><strong>Properties specific to a configuration</strong></td>
@@ -525,7 +378,8 @@
       <td>unspecified</td>
       <td>Resource</td>
       <td>Reference</td>
-      <td>The resource type URIs. A configuration MUST have a resource type of <code>oslc_config:Configuration</code>.</td>
+      <td><p class="red">Modified - please review.</p>
+        <p>The resource type URIs. A configuration MUST have a resource type of <code>oslc_config:Configuration</code>. Other types may be added, including types that are used in <code>oslc_config:accepts</code> and <code>oslc_config:acceptedBy</code> properties to define which configurations <a href="matching_contribs">may be added as contributions to this configuration</a>.</p></td>
     </tr>
     <tr>
       <td><code>oslc_config:component</code></td>
@@ -540,8 +394,8 @@
       <td>zero-or-many</td>
       <td>false</td>
       <td>Contribution</td>
-      <td>Either</td>
-      <td>A contribution to this configuration. The set of resource versions identified by this configuration includes the set determined by the <code>oslc_config:selections</code> container, and each of the sets of resource versions identified by the contributed configurations.</td>
+      <td>Typically inline</td>
+      <td>A contribution to this configuration. The set of resource versions identified by this configuration includes the set determined by the <code>oslc_config:selections</code> container, and each of the sets of resource versions identified by the contributed configurations. A user may PUT an update to a configuration to change the set of contributions; servers MUST deny such requests if any added contributions do not <a href="matching_contribs">match</a> this configuration.</td>
     </tr>
     <tr>
       <td><code>oslc_config:selections</code></td>
@@ -565,7 +419,25 @@
       <td>true</td>
       <td>Resource</td>
       <td>Either</td>
-      <td>The referenced resources MUST be of type <code>oslc_config:Action</code>. This property indicates one of the available action that may be performed on this configuration. See <a href="#actions">Automation and Actions</a>. </td>
+      <td>The referenced resources MUST be of type <code>oslc_config:Action</code>. This property indicates one of the available action that may be performed on this configuration. See <a href="#actions">Automation and Actions</a>.</td>
+    </tr>
+    <tr>
+      <td><code>oslc_config:accepts</code></td>
+      <td>zero-or-many</td>
+      <td>true</td>
+      <td>Resource</td>
+      <td>Reference</td>
+      <td><p class="red">New - please review.</p>
+        <p>A type of configuration that is <a href="matching_contribs">acceptable as a contribution</a> to this configuration.</p></td>
+    </tr>
+    <tr>
+      <td><code>oslc_config:acceptedBy</code></td>
+      <td>zero-or-many</td>
+      <td>true</td>
+      <td>Resource</td>
+      <td>Reference</td>
+      <td><p class="red">New - please review.</p>
+        <p>A type of configuration that <a href="matching_contribs">accepts</a> this configuration as a contribution.</p></td>
     </tr>
     <tr>
       <td colspan="6"><strong>Common Properties</strong></td>
@@ -683,11 +555,11 @@
       <td>If the configuration is a versioned resource, indicates the previous versions or revisions of this resource.</td>
     </tr>
   </table>
-  <h3>Contribution</h3>
-  <p>A contribution  represents the contribution of one configuration to another. Contribution resources SHOULD (MUST? TBD) be returned inline with the configuration resource.</p>
+  <h3 id="Class_Contribution">Contribution</h3>
+  <p>A contribution represents the contribution of one configuration to another. Contribution resources SHOULD (MUST? TBD) be returned inline with the configuration resource.</p>
   <table class="ruled">
     <tr>
-      <th colspan="6">Properties of a Component</th>
+      <th colspan="6">Properties of a Contribution resource</th>
     </tr>
     <tr>
       <th>Prefixed Name</th>
@@ -706,7 +578,7 @@
       <td>The resource type URIs. A contribution has a resource type of <code>oslc_config:Contribution</code>, but this type need not be explicitly represented in the RDF.</td>
     </tr>
     <tr>
-      <td><code>oslc_config:contributedConfig</code></td>
+      <td><code>oslc_config:configuration</code></td>
       <td>exactly-one </td>
       <td>false</td>
       <td>Configuration</td>
@@ -719,14 +591,79 @@
       <td>false</td>
       <td>String</td>
       <td>n/a</td>
-      <td>An indication of the order of the contribution, relative to other contributions. Contributions are sorted lexicographically on this property to resolve component skew.</td>
+      <td><p class="red">Updated - please review</p>
+        <p>An indication of the order of the contribution, relative to other contributions. Contributions are sorted lexicographically on the Unicode code points of this value to resolve component skew. A string is used rather than a number to make it easier for tools to insert entries into an existing list. To ensure predictable sorting regardless of implementation and locale, this string SHOULD be restricted to ASCII characters.</p></td>
     </tr>
   </table>
-  <h3>Selections</h3>
-  <p>A resource listing the version resources seelcted by this configuration. This resource MAY be a Linked Data Platform Container.</p>
+  <h3 id="Class_Selections">Selections</h3>
+  <p>A resource listing the version resources selected by this configuration. This resource MAY be a Linked Data Platform Container.</p>
   <table class="ruled">
     <tr>
-      <th colspan="6">Properties of a Component</th>
+      <th colspan="6">Properties of a Selections resource</th>
+    </tr>
+    <tr>
+      <th>Prefixed Name</th>
+      <th>Occurs</th>
+      <th>Read-only</th>
+      <th>Value-type</th>
+      <th>Representation</th>
+      <th>Description</th>
+    </tr>
+    <tr>
+      <td><code>rdf:type</code></td>
+      <td>one-or-many</td>
+      <td>unspecified</td>
+      <td>Resource</td>
+      <td>Reference</td>
+      <td>The resource type URIs. A <code>Selections</code> resource MUST have a resource type of <code>oslc_config:Selections</code>, but may have other types as well.</td>
+    </tr>
+    <tr>
+      <td><code>oslc_config:selects</code></td>
+      <td>zero-or-many </td>
+      <td>unspecified</td>
+      <td>Resource</td>
+      <td>Reference</td>
+      <td>The selected version resource.</td>
+    </tr>
+  </table>
+  <h3 id="Class_ConfigurationMatches">ConfigurationMatches</h3>
+  <p class="red">New - please review.</p>
+  <p>A resource listing the configuration matches for a component containing a given resource in a given configuration context. This <code>ConfigurationMatches</code> resource is identified in the <code>Link: rel=&quot;http://open-services.net/ns/config#configurationMatches&quot;</code> header included in the response to a GET request for a concept resource in a configuration context with the header <code>Prefer: return=representation; include=&quot;http://open-services.net/ns/config#AllMatches&quot;</code>.</p>
+  <table class="ruled">
+    <tr>
+      <th colspan="6">Properties of a ConfigurationMatches resource</th>
+    </tr>
+    <tr>
+      <th>Prefixed Name</th>
+      <th>Occurs</th>
+      <th>Read-only</th>
+      <th>Value-type</th>
+      <th>Representation</th>
+      <th>Description</th>
+    </tr>
+    <tr>
+      <td><code>rdf:type</code></td>
+      <td>one-or-many</td>
+      <td>unspecified</td>
+      <td>Resource</td>
+      <td>Reference</td>
+      <td>The resource type URIs. A ConfigurationMatches resource MUST have a resource type of <code>oslc_config:ConfigurationMatches</code>, but may have other types as well.</td>
+    </tr>
+    <tr>
+      <td><code>oslc_config:match</code></td>
+      <td>zero-or-many </td>
+      <td>true</td>
+      <td>ConfigurationMatch</td>
+      <td>Inline</td>
+      <td>An inline resource identifying one match for a configuration of a component containing a given resource .</td>
+    </tr>
+  </table>
+  <h3 id="Class_ConfigurationMatch">ConfigurationMatch</h3>
+  <p class="red">New - please review.</p>
+  <p>A resource providing details of a single match for a given concept resource contained in the component of a configuration context, or one of the configurations contributed to that context. The <code>ConfigurationMatch</code> resources for a <code>ConfigurationMatches</code> response must be included inline in that response.</p>
+  <table class="ruled">
+    <tr>
+      <th colspan="6">Properties of a ConfigurationMatch resource</th>
     </tr>
     <tr>
       <th>Prefixed Name</th>
@@ -742,22 +679,38 @@
       <td>unspecified</td>
       <td>Resource</td>
       <td>Reference</td>
-      <td>The resource type URIs. A Selections resource MUST have a resource type of <code>oslc_config:Selections</code>, but may have other types as well.</td>
+      <td>The resource type URIs. The matches returned with a <code>ConfigurationMatches</code> response each have a resource type of <code>oslc_config:ConfigurationMatch</code>, but this type need not be explicitly represented in the RDF.</td>
+    </tr>
+    <tr>
+      <td><code>oslc_config:configuration</code></td>
+      <td>exactly-one </td>
+      <td>true</td>
+      <td>Resource</td>
+      <td>Reference</td>
+      <td>A reference to a configuration of a component that contains the requested concept resource.</td>
+    </tr>
+    <tr>
+      <td><code>oslc_config:matchOrder</code></td>
+      <td>exactly-one </td>
+      <td>true</td>
+      <td>Integer literal</td>
+      <td>n/a</td>
+      <td>The ordinal value for this match, starting at 1 for the first match.</td>
     </tr>
     <tr>
       <td><code>oslc_config:selects</code></td>
-      <td>zero-or-many </td>
-      <td>unspecified</td>
+      <td>zero-or-one </td>
+      <td>true</td>
       <td>Resource</td>
       <td>Reference</td>
-      <td>The selected version resource.</td>
+      <td>The  version resource that would be selected by this match, or <code>rdf:nil</code> if no version would be selected (the concept resource is not selected in the corresponding configuration). If the property is missing, the version selected is unknown, and might be null.</td>
     </tr>
   </table>
 </section>
 <section id='context'>
   <h2>Configuration context</h2>
   <p>Since concept resource URIs for versioned resources do not inherently identify a specific version of that resource, a client SHOULD provide a configuration context for any HTTP request.</p>
-  <p>The client is responsible for providing the correct configuration context to every request issued by that client, at least where the relevant resource might be a configuration item (a versioned resource appearing in a configuration). If a resource returned from such a request contains links, the client MUST NOT assume the server has returned version-specific or configuration-specific links, and the client MUST continue to provide the correct configuration context to fetch those related resources. Only in cases where the client knows that a resource is not versioned may the configuration context be omitted.</p>
+  <p>The client is responsible for providing the correct configuration context to every request issued by that client, at least where the relevant resource might be a configuration item (a versioned resource appearing in a configuration). If a resource returned from such a request contains links, the client MUST NOT assume the server has returned version-specific or configuration-specific links, and the client MUST continue to provide the correct configuration context to fetch those related resources. Only in cases where the client knows that a resource is not versioned may the configuration context be omitted. The <a href="#compact">compact rendering</a> returned for UI Previews is an exception to this rule.</p>
   <p>If a configuration contest is not provided, the server MAY provide a default configuration, or MAY fail the request.</p>
   <p>Where a configuration context is provided in a request, but the resource does not need a context (e.g., the resource is not versioned, or explicitly identifies a specific version of a versioned resource), the server MUST ignore the context.</p>
   <p>Where a configuration context is provided in a request, and the resource is a concept resource for a versioned resource, but the configuration context is unknown or the concept resource has no version in that configuration, the request MUST fail with a 404 status. </p>
@@ -766,31 +719,37 @@
   <p>A client may request a specific configuration context in one of two ways.</p>
   <ul>
     <li>When performing a GET on a concept URI, add an <code>Configuration-Context </code>header, passing the URI of a configuration resource as the value:
-      <blockquote>
-        <pre>GET /resources/conceptResourceA HTTP/1.1
+      <pre>GET /resources/conceptResourceA HTTP/1.1
 Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
-      </blockquote>
     </li>
     <li>When performing a GET on a concept URI, add a query string <code>oslc_config.context</code> and the encoded configuration URI to the end of the request URI:
-      <blockquote>
-        <pre>GET /resources/conceptResourceA?oslc_config.context=&amp;3Chttp&amp;3A//example.com/configurations/myConfiguration1&amp;3E HTTP/1.1</pre>
-      </blockquote>
+      <pre>GET /resources/conceptResourceA?oslc_config.context=%3Chttp%3A//example.com/configurations/myConfiguration1%3E HTTP/1.1</pre>
     </li>
   </ul>
   <h4>Configuration-Context header</h4>
   <p>The <code>Configuration-Context</code> header field is used on any HTTP request to identify the configuration to be used to resolve concept resource references.</p>
-  <blockquote>
-    <pre>Configuration-Context = URI-reference</pre>
-  </blockquote>
+  <pre class="indent">Configuration-Context = URI-reference</pre>
   <p>The field value consists of a single URI-reference. When it has the form of a relative reference ([RFC3986], Section 4.2), the final value is computed by resolving it against the effective request URI ([RFC3986], Section 5).</p>
   <p><em>TBD - are those references the right ones? Should the syntax use IRIs rather than URIs?</em></p>
   <p>A request SHOULD contain only a single occurrence of the <code>Configuration-Context</code> header, and MUST NOT contain multiple Configuration-Context headers referencing different values. A server SHOULD treat multiple identical <code>Configuration-Context</code> headers as it would a single header, and MUST treat multiple <code>Configuration-Context</code> headers with different configuration values as an error, returning the status code 400.</p>
   <h4>Configuration context query string</h4>
   <p>The <code>oslc_config:context</code> query string may be added to any HTTP request to identify the configuration to be used to resolve concept resource references.</p>
-  <blockquote> <code>?oslc_config.context=</code><em>uri_ref_esc</em> </blockquote>
-  <p>The <em>uri_ref_esc</em> is an angle bracket-delimited URI reference in which &gt; and \ are \-escaped, as defined in the OSLC Core Specification (<em>TBD - add link to OSLC Core spec at OASIS</em>).</p>
+  <pre class="indent">?oslc_config.context=<em>uri_ref_esc</em></pre>
+  <p>The <em>uri_ref_esc</em> is an angle bracket-delimited URI reference in which &gt; and \ are \-escaped, as defined in the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecQuery#Syntax">OSLC Core Query Syntax Specification</a>.</p>
   <p>A request SHOULD contain only a single occurrence of the <code>oslc_config:context</code> query string, and MUST NOT contain multiple <code>oslc_config:context</code> query strings referencing different values. A server SHOULD treat multiple identical <code>oslc_config:context</code> query string<code>s</code> as it would a single header, and MUST treat multiple <code>oslc_config:context</code> query strings with different configuration values as an error, returning the status code 400.</p>
   <p>If a request contains both a <code>Configuration-Context</code> header and an <code>oslc_config:context</code> query string, the <code>oslc_config:context</code> query string takes precedence, and the <code>Configuration-Context</code> header MUST be ignored.</p>
+</section>
+<section id="matching_contribs">
+  <h2>Matching Contributions</h2>
+  <p class="red">New - please review.</p>
+  <p>Certain types of configuration accept only certain other types of configurations as contributions. A global configuration must be prepared to accept any suitable configuration from an arbitrary configuration provider, while a configuration from some non-global provider may accept only contributions from the same provider. Similarly, some non-global configurations may be acceptable as contributions to global configurations, while other non-global configurations may only be valid in the context of a broader scoped configurations from that same provider.
+  <p>The acceptability of a configuration as a child contribution to a parent configuration is governed by the <code>oslc_config:acceptedBy</code> property on the child configuration and the <code>oslc_config:accepts</code> property on the parent configuration. A configuration is a match, and thus acceptable as a contribution, if and only if:
+  <ol>
+    <li>The parent has an oslc_config:accepts property whose value is the same as one of the types of the child configuration, AND</li>
+    <li>The child has  an oslc_config:acceptedBy property whose value is the same as one of the types of the parent configuration.</li>
+  </ol>
+  <p>A configuration is thus marked as a global configuration by adding an <code>oslc_config:accepts</code> property with the value <code>oslc_config:Configuration</code>. Any configuration that is suitable to be a contribution to a global configuration (including global configurations themselves) MUST have an <code>oslc_config:acceptedBy</code> property with the value <code>oslc_config:Configuration</code>. A configuration may be marked as not accepting any kind of contribution (that is, it may only appear as a leaf in the configuration tree) by not having any <code>oslc_config:accepts</code> property. A configuration may be marked as ineligible as any form of contribution (that is, it may only appear as a root in the configuration tree) by not having any <code>oslc_config:acceptedBy</code> property.
+  <p>Configuration providers may define their own types of configuration, and use those types in <code>oslc_config:acceptedBy</code> and <code>oslc_config:accepts</code> properties to define the allowed contributions.
 </section>
 <section id='factories'>
   <h2>Creation Factories</h2>
@@ -803,15 +762,17 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
 </section>
 <section id="compact">
   <h2>Compact Rendering</h2>
-  <p>Configuration providers SHOULD implement compact rendering. If provided, such rendering MUST honor configuration contexts. Clients MUST pass any required context both on the initial request for a compact resource and on any subsequent requests to the linked resources, such as the large and small icons, etc. TBD - check details here, and add context and core links. 
+  <p class="red">Updated - please review</p>
+  <p>Configuration providers SHOULD implement compact rendering. Where implemented, clients MUST pass any required configuration context  on the initial request for a compact resource, and the configuration provider MUST return a compact resource   honoring that configuration context. Moreover, the icon reference, the large preview reference, the small preview reference, and any  references directly embedded in the large and small HTML preview documents in that compact resource MUST correspond to the given configuration context, so the client need not pass a configuration context to render the icon or the HTML preview. 
+    A reference corresponds to a given configuration if it is the URI of a non-versioned resource, the version URI for a versioned resource, or 
 </section>
 <section id='trs'>
   <h2>Tracked Resource Sets</h2>
-  <p>A configuration provider SHOULD, and a global configuration provider MUST, provide a Tracked Resource Set for configurations and components. A configuration provider MAY publish configuration items in the same or a different Tracked Resource Set. Configuration providers that choose not to publish configuration items in a Tracked Resource Set MUST provide empty containers for the component resources.</p>
+  <p>A configuration provider SHOULD, and a global configuration provider MUST, provide a Tracked Resource Set for configurations, contributions, and components. A configuration provider MAY publish selections and configuration items in a   Tracked Resource Set.</p>
 </section>
 <section id='discovery'>
   <h2>Service Discovery and Registration</h2>
-  <p>TBD - how a local configuration provider finds its global configuration provider. Service resources need to distinguish local and global config services.</p>
+  <p>TBD - how a local configuration provider finds its global configuration provider. Service resources need to distinguish local and global configuration services.</p>
   <p>TBD - how a global configuration provider finds the possible local configuration providers that might contribute to global configurations.</p>
   <p>TBD - are multiple global configuration providers supported, and how they discover each other?</p>
   <p>TBD - is any kind of subscription and/or update notification required?</p>
@@ -865,17 +826,34 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
 </section>
 <section id='skew' class='informative'>
   <h2>Version and Component Skew</h2>
+  <p class="red">Updated - please review.</p>
   <p>Version skew occurs when two or more different versions of a single configuration item (same concept resource) are present in a single configuration. Not many configuration management systems support version skew. This specification does not address version skew other than through component skew.</p>
   <p>Component skew occurs when two or more configurations (typically baselines) of the same component are used in or below a parent configuration. Global configuration providers MUST support component skew, and other configuration management providers MAY support it.</p>
-  <p>Handling of and resolution of skew TBD. </p>
+  <p>References to versioned resources in the context of a configuration are resolved using a pre-ordered traversal of the configuration and its contribution tree:</p>
+  <ol>
+    <li>The component for the context configuration itself is examined; if that component contains the given resource, the reference is resolved using the selections for that configuration.</li>
+    <li>The contributed configurations are examined in the order determined by the <code>oslc_config:contributionOrder</code> property. If that property is missing, or does not define a unique order for a contribution, then the search order for that contribution is undefined.</li>
+    <li>For each contributed configuration found in step 2, the search recurses starting at step 1.</li>
+  </ol>
+  <p>In the presence of component or version skew, the above algorithm may find more than one reference to a component containing the given resource. A configuration provider MUST support the ability to return the version selected by the first such reference, including returning a 404 error if there is no selection for the given resource in the first configuration with a matching component. A configuration provider MAY also support the ability to return an ordered list of matching configurations and the versions selected (if any).</p>
+  <p>A client MAY request a search type using a <code>Prefer</code> header. To request the default first-match search, client may omit the <code>Prefer</code> header, or include a header:</p>
+  <pre class="indent">Prefer: return=representation; include=&quot;http://open-services.net/ns/config#FirstMatch&quot;</pre>
+  <p>To request a full search and a list of matches, the client includes a header:</p>
+  <pre class="indent">Prefer: return=representation; include=&quot;http://open-services.net/ns/config#AllMatches&quot;</pre>
+  <p>In either case, the server MUST return the first matched selection in the body of the response (or a 404 error if the first matching component had no selection for this resource). The server MUST also respond with a <code>Preference-Applied</code> header, and if the <code>http://open-services.net/ns/config#AllMatches</code> search was used, the server MUST also include a link header in the response pointing to an <code>oslc_config:ConfigurationMatches</code> resource that lists the matching contributions and the corresponding version selection, if any:</p>
+  <pre class="indent">Preference-Applied: return=representation; include=&quot;http://open-services.net/ns/config#AllMatches&quot;
+Link: &lt;http://example.org/config/matches1234&gt;; rel=&quot;http://open-services.net/ns/config#configurationMatches&quot;</pre>
+</section>
+<section id='non-rdf'>
+  <h2>Non-RDF Sources</h2>
+  <p>All resources selected by configurations as described in this specification MUST be RDF resources. Configuration providers SHOULD follow the Linked Data Platform recommendation for handling <a href="https://dvcs.w3.org/hg/ldpwg/raw-file/default/ldp.html#ldpnr" target="_blank">non-RDF data sources</a>.</p>
 </section>
 <section id='issues' class='informative'>
   <h2>Issues and other TBDs</h2>
   <ul>
-    <li>Must apply to IANA to register <code>Configuration-Context</code> header</li>
+    <li>Must write RFC and apply to IANA to register <code>Configuration-Context</code> header</li>
     <li>Does <code>oslc_config:context</code> query string need any form of registration?</li>
     <li>Exact details on location headers and other link headers returned from each operation and action</li>
-    <li>Handling of non-RDF versioned resources</li>
     <li>Updates for latest W3C LDP specification, including container types and required predicates</li>
     <li>Required support for OSLC simple query</li>
     <li>Error conditions and status codes</li>
