@@ -557,6 +557,7 @@
   </table>
   <h3 id="Class_Contribution">Contribution</h3>
   <p>A contribution represents the contribution of one configuration to another. Contribution resources SHOULD (MUST? TBD) be returned inline with the configuration resource.</p>
+  <p>In the set of Contribution resources for a single parent configuration, there  SHOULD be only one contribution for a given contributed configuration.</p>
   <table class="ruled">
     <tr>
       <th colspan="6">Properties of a Contribution resource</th>
@@ -583,7 +584,8 @@
       <td>false</td>
       <td>Configuration</td>
       <td>Reference</td>
-      <td>The contributed configuration.</td>
+      <td><p><span class="red">Updated - please review</span></p>
+      <p>The contributed configuration. This contributed configuration SHOULD be unique amongst the set of configurations contributed to a given parent configuration. On a PUT or POST of a Configuration resource and its Contributions, a server MAY collapse multiple contributions for the same configuration to a single contribution. During such a reduction of multiple Contribution resources to a single Contribution resource, this specification does not define the contributionOrder value in the merged result.</p></td>
     </tr>
     <tr>
       <td><code>oslc_config:contributionOrder</code></td>
