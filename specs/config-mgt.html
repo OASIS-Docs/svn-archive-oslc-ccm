@@ -428,7 +428,7 @@
       <td>Resource</td>
       <td>Reference</td>
       <td><p class="red">New - please review.</p>
-        <p>A type of configuration that is <a href="matching_contribs">acceptable as a contribution</a> to this configuration.</p></td>
+        <p>A type of configuration that is <a href="matching_contribs">acceptable as a contribution</a> to this configuration. A configuration with no value for this predicate accepts no contributions - that is, it can only be a leaf in a configuration hierarchy.</p></td>
     </tr>
     <tr>
       <td><code>oslc_config:acceptedBy</code></td>
@@ -437,7 +437,7 @@
       <td>Resource</td>
       <td>Reference</td>
       <td><p class="red">New - please review.</p>
-        <p>A type of configuration that <a href="matching_contribs">accepts</a> this configuration as a contribution.</p></td>
+        <p>A type of configuration that <a href="matching_contribs">accepts</a> this configuration as a contribution. A configuration with no value for this predicate may not be used as a contribution to any other configuration - that is, it can only be a root of a configuration hierarchy (or a stand-alone configuration if there is also no value for <code>oslc_config:accepts</code>). Such configurations should be rare.</p></td>
     </tr>
     <tr>
       <td colspan="6"><strong>Common Properties</strong></td>
@@ -594,7 +594,7 @@
       <td>String</td>
       <td>n/a</td>
       <td><p class="red">Updated - please review</p>
-        <p>An indication of the order of the contribution, relative to other contributions. Contributions are sorted lexicographically on the Unicode code points of this value to resolve component skew. A string is used rather than a number to make it easier for tools to insert entries into an existing list. To ensure predictable sorting regardless of implementation and locale, this string SHOULD be restricted to ASCII characters.</p></td>
+        <p>An indication of the order of the contribution, relative to other contributions. Contributions are sorted lexicographically on the Unicode code points of this value to resolve component skew. A string is used rather than a number to make it easier for tools to insert entries into an existing list. To ensure predictable sorting regardless of implementation and locale, this string SHOULD be restricted to ASCII characters. Providers MUST support at least 64 characters in this string.</p></td>
     </tr>
   </table>
   <h3 id="Class_Selections">Selections</h3>
