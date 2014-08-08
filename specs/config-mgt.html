@@ -760,6 +760,7 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
 <section id='delegateduis'>
   <h2>Delegated UIs</h2>
   <p>A global configuration provider MUST provide delegated user interface dialogs for creation and selection of configurations. A local configuration provider MUST provide a delegated user interface dialog for selection of configurations, and MAY also provide a delegated dialog for creation of configurations.</p>
+  <p>In order to provide a good user experience when selecting configurations to be used as contributions  to a parent configuration,  the UI Consumer SHOULD provide the URI of the parent configuration as a parameter to the Delegated UI Dialog, using the parameter <code>oslc_config:parentConfiguration</code>. UI Providers SHOULD use the types and <code>oslc_config:accepts</code> property values of that resource to filter the list of potential contributions shown in the selection dialog.</p>
   <p>Tools providing versioned resources using configuration management systems SHOULD provide delegated user interface dialogs for selection of configuration items, and MAY provide delegated user interface dialogs for creation of configuration items.</p>
 </section>
 <section id="compact">
