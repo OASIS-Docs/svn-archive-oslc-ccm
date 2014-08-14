@@ -115,15 +115,7 @@
 </section>
 <section id='namespaces'>
   <h2>Namespaces</h2>
-  <p>In addition to the namespace URIs and namespace prefixes oslc, rdf, dcterms and foaf defined in the OSLC Core specification, OSLC Configuration Management defines the namespace URI of <code>http://open-services.net/ns/config#</code> with a namespace prefix of <code>oslc_config</code>.</p>
-  <p>This specification also uses these namespace prefix definitions:</p>
-  <table class="ruled">
-    <tr>
-      <td><code>prov:</code></td>
-      <td><code>http://www.w3.org/ns/prov#</code></td>
-      <td>(W3C provenance vocabulary)</td>
-    </tr>
-  </table>
+  <p>In addition to the namespace URIs and namespace prefixes <code>oslc</code>, <code>rdf</code>, <code>dcterms</code> and <code>foaf</code> defined in the OSLC Core specification, OSLC Configuration Management defines the namespace URI of <code>http://open-services.net/ns/config#</code> with a namespace prefix of <code>oslc_config</code>.</p>
 </section>
 <section id='resources' class='informative'>
   <h2>Concept and Version Resources</h2>
@@ -207,7 +199,7 @@
       <td>unspecified</td>
       <td>Resource</td>
       <td>Reference</td>
-      <td>The resource type URIs. The subject of this predicate MUST be the version resource URI. A version resource MUST have a resource type of <code>oslc_config:VersionResource</code>. Other types for the concept resource of which this is a version SHOULD use the concept resource URI as the subject.</td>
+      <td>The resource type URIs. The subject of this property MUST be the version resource URI. A version resource MUST have a resource type of <code>oslc_config:VersionResource</code>. Other types for the concept resource of which this is a version SHOULD use the concept resource URI as the subject.</td>
     </tr>
     <tr>
       <td><code>dcterms:isVersionOf</code></td>
@@ -215,7 +207,7 @@
       <td>unspecified</td>
       <td>Resource</td>
       <td>Reference</td>
-      <td>The concept resource of which this resource is a version. The subject of this predicate MUST be the version resource URI.</td>
+      <td>The concept resource of which this resource is a version. The subject of this property MUST be the version resource URI.</td>
     </tr>
     <tr>
       <td><code>oslc_config:versionId</code></td>
@@ -223,7 +215,15 @@
       <td>unspecified</td>
       <td>String</td>
       <td>n/a</td>
-      <td>A short human-readable identifier for the version of a resource. All versioned resources SHOULD have this property; where the property is present, this identifier MUST be unique amongst all currently existing versions of the same concept resource. The subject of this predicate SHOULD be the concept resource URI.</td>
+      <td>A short human-readable identifier for the version of a resource. All versioned resources SHOULD have this property; where the property is present, this identifier MUST be unique amongst all currently existing versions of the same concept resource. The subject of this property SHOULD be the concept resource URI.</td>
+    </tr>
+    <tr>
+      <td><code>oslc_config:derivedFrom</code></td>
+      <td>zero-or-many</td>
+      <td>true</td>
+      <td>Resource</td>
+      <td>Reference</td>
+      <td>The resource from which this version was derived. This is likely to reference one or more earlier versions of the same concept resource. The subject of each instance of this property MUST be the concept resource URI; the object is likely to be a version resource URI. Clients should be aware that providers MAY use W3C provenance vocabulary terms in addition to or instead of this term.</td>
     </tr>
   </table>
   <h3 id="Class_Component">Component</h3>
@@ -440,6 +440,30 @@
         <p>A type of configuration that <a href="matching_contribs">accepts</a> this configuration as a contribution. A configuration with no value for this predicate may not be used as a contribution to any other configuration - that is, it can only be a root of a configuration hierarchy (or a stand-alone configuration if there is also no value for <code>oslc_config:accepts</code>). Such configurations should be rare.</p></td>
     </tr>
     <tr>
+      <td><code>oslc_config:derivedFrom</code></td>
+      <td>zero-or-many</td>
+      <td>true</td>
+      <td>Resource</td>
+      <td>Reference</td>
+      <td>For a stream created by copying some other configuration, the stream or baseline from which this stream was first copied. This property does not apply to baselines, nor to streams created as new empty streams.</td>
+    </tr>
+    <tr>
+      <td><code>oslc_config:previousBaseline</code></td>
+      <td>zero-or-many</td>
+      <td>false</td>
+      <td>Resource</td>
+      <td>Reference</td>
+      <td>For a stream or a baseline, a link to the most recent baseline before this of the same stream. When creating a new baseline from a stream, the <code>previousBaseline</code> property of the new baseline should be copied from the previous value of <code>previousBaseline</code> on the stream, and the <code>previousBaseline</code> value on the stream should be updated to refer to the newly created baseline. The chain of <code>previousBaseline</code> links thus shows the history of baselines of a stream. Multiple values of <code>previousBaseline</code> may indicate a merge of several baselines into one stream, though this specification does not define how that is achieved.</td>
+    </tr>
+    <tr>
+      <td><code>oslc_config:baselineOfStream</code></td>
+      <td>exactly-one (for a baseline)</td>
+      <td>true</td>
+      <td>Resource</td>
+      <td>Reference</td>
+      <td>For a baseline, this property MUST be present, and indicates the stream of which this is a baseline. Note that the referenced resource might no longer exist (streams are mutable so may be deleted), but this property remains valuable to relate all baselines of the same stream.</td>
+    </tr>
+    <tr>
       <td colspan="6"><strong>Common Properties</strong></td>
     </tr>
     <tr>
@@ -545,14 +569,6 @@
       <td>String</td>
       <td>n/a</td>
       <td>Optional: a shorter and human-readable form of <code>dcterms:identifier</code> for the resource, such as a number.</td>
-    </tr>
-    <tr>
-      <td><code>prov:wasDerivedFrom</code>, <code>prov:wasRevisionOf</code></td>
-      <td>zero-or-many</td>
-      <td>unspecified</td>
-      <td>Resource</td>
-      <td>Either</td>
-      <td>If the configuration is a versioned resource, indicates the previous versions or revisions of this resource.</td>
     </tr>
   </table>
   <h3 id="Class_Contribution">Contribution</h3>
