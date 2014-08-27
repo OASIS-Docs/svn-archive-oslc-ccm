@@ -162,7 +162,7 @@ Early Working Draft
     <code>Location</code> header.  Additional, if the CM Provider created an
     associated <code>oslc_cm:AttachmentDescriptor</code> resource, the URI for
     this resource should be listed in the HTTP response <code>Link</code>
-    header with <code>rel= describes</code> see <a
+    header with <code>rel= describedby</code> see <a
             href="http://tools.ietf.org/html/rfc5988">RFC5988</a> and <a
                     href="http://tools.ietf.org/html/rfc6892">RFC6892</a>.</p>
 
@@ -245,7 +245,7 @@ Host: example.com
 HTTP/1.1 200 OK
 Content-Type: image/png
 Content-Length: 53622
-Link: &lt;http://example.com/bugs/2314/attachments/meta/1&gt;; rel="describes",
+Link: &lt;http://example.com/bugs/2314/attachments/meta/1&gt;; rel="describedby",
       &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type",
       &lt;http://www.w3.org/ns/ldp#NonRDFSource&gt;; rel="type"
 ETag: W/"678609cdee68e0fb8aea5f252b84a511"
@@ -332,7 +332,7 @@ Content-Length: 18124
 <pre class="example">
 HTTP/1.1 201 CREATED
 Location: http://example.com/bugs/2314/attachments/3
-Link: &lt;http://example.com/bugs/2314/attachments/meta/3&gt;; rel="describes",
+Link: &lt;http://example.com/bugs/2314/attachments/meta/3&gt;; rel="describedby",
       &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type",
       &lt;http://www.w3.org/ns/ldp#NonRDFSource&gt;; rel="type
 Content-Length: 0
