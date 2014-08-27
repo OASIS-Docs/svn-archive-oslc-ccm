@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset='utf-8'/>
+<script src='http://sspeiche.github.io/respec/builds/oasis/respec-oasis-common.js' async class='remove'></script>
+<script class='remove'>
+  var respecConfig = {
+      // specification status (e.g. WD, LCWD, WG-NOTE, etc.). If in doubt use ED.
+      specStatus:           "CS",
+      edDraftURI:           "attachments-v3.html",
+
+      // the specification's short name, as in http://www.w3.org/TR/short-name/
+      shortName:            "OSLC Attachments 3.0",
+
+      // if your specification has a subtitle that goes below the main
+      // formal title, define it here
+      // subtitle   :  "an excellent document",
+
+      // if you wish the publication date to be other than the last modification, set this
+      // publishDate:  "2009-08-06",
+
+      // if the specification's copyright date is a range of years, specify
+      // the start date here:
+      // copyrightStart: "2005"
+
+      // if there is a previously published draft, uncomment this and set its YYYY-MM-DD date
+      // and its maturity status
+      // previousPublishDate:  "1977-03-15",
+      // previousMaturity:  "WD",
+
+      // if there a publicly available Editor's Draft, this is the link
+      // edDraftURI:           "http://berjon.com/",
+
+      // if this is a LCWD, uncomment and set the end of its review period
+      // lcEnd: "2009-08-05",
+
+      // editors, add as many as you like
+      // only "name" is required
+      editors:  [
+          {
+              name:       "Samuel Padgett"
+          ,   url:        "http://open-services.net/bin/view/Main/SamPadgett"
+          ,   mailto:     "spadgett@us.ibm.com"
+          ,   company:    "IBM"
+          ,   companyURL: "http://ibm.com/"
+          },
+          {
+              name:       "Steve Speicher"
+          ,   url:        "http://stevespeicher.me/"
+          ,   mailto:     "sspeiche@us.ibm.com"
+          ,   company:    "IBM"
+          ,   companyURL: "http://ibm.com/"
+          }
+      ],
+
+      // previousURI: "http://open-services.net/wiki/change-management/Specification-3.0/",
+      // prevED: "http://open-services.net/bin/view/Main/OslcCoreUiPreview",
+
+      // name of the WG
+      wg:           "OASIS OSLC Lifecycle Integration Change and Configuration Management (OSLC CCM) TC",
+
+      // URI of the public WG page
+      wgURI:        "https://www.oasis-open.org/apps/org/workgroup/oslc-ccm/",
+
+      // name (without the @w3c.org) of the public mailing to which comments are due
+      wgPublicList: "oslc-ccm",
+
+      // URI of the patent status for this WG, for Rec-track documents
+      // !!!! IMPORTANT !!!!
+      // This is important for Rec-track documents, do not copy a patent URI from a random
+      // document unless you know what you're doing. If in doubt ask your friendly neighbourhood
+      // Team Contact.
+      wgPatentURI:  "",
+      // !!!! IMPORTANT !!!! MAKE THE ABOVE BLINK IN YOUR HEAD
+  };
+</script>
+<title>Open Services for Lifecycle Collaboration Attachments Specification 3.0</title>
+<style type="text/css">
+table, thead, tr, td {
+padding: 5px;
+border-width: 1px;
+border-spacing: 0px;
+border-style: solid;
+border-collapse: collapse;
+}
+
+td {
+min-width: 100px;
+}
+</style>
+</head>
+<body>
+<section id="abstract">
+<p>This document describes how to associate attachments, binary or text
+    documents, with OSLC resources.</p>
+</section>
+
+<section id="sotd">
+Early Working Draft
+</section>
+
+<section id="introduction" class="informative">
+<h2>Introduction</h2>
+
+<p>Binary or text documents are often attached to records in a change
+    management system and in other domains. This specification describes how to
+    manage attachments for OSLC resources like Change Requests using
+    LDP-Containers and Non-RDF Source from the <a
+            href="http://www.w3.org/TR/ldp/">W3C Linked Data Platform 1.0</a>.
+    The specification covers
+
+    <ul>
+        <li>Creating attachments,</li>
+        <li>Discovering and retrieving attachments,</li>
+        <li>Modifying attachments, and</li>
+        <li>Deleting attachments.</li>
+    </ul>
+</p>
+</section>
+
+<section id="model">
+<h2>Conceptual Model</h2>
+<p>An attachment is added to a Change Request via a simple POST request to the
+    appropriate LDP-Container resource. The entity body becomes the content of
+    the attachment resource. The attachment is automatically associated with
+    the Change Request via an <code>oslc_cm:attachment</code> statement.
+    Statements are also automatically added to the
+    <code>oslc_cm:AttachmentDescriptor</code> resource. The property values are
+    assigned by the CM provider or can be determined from standard headers of
+    the POST.  The following table maps the HTTP request headers from the POST
+    request to create the attachment resource to what <strong>SHOULD</strong>
+    be used as the initial values in the indicated
+    <code>oslc_cm:AttachmentDescriptor</code> resource:</p>
+</section>
+
+<table>
+<thead>
+<tr>
+  <th><strong>HTTP Request Header</strong></th>
+  <th><strong>Prefixed Name</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>Slug</code> <a href="http://tools.ietf.org/html/rfc5023#section-9.7">RFC5023</a></td>
+  <td><code>dcterms:title</code></td>
+</tr>
+<tr>
+  <td><code>Content-Type</code></td>
+  <td><code>dcterms:format</code></td>
+</tr>
+<tr>
+  <td><code>Content-Length</code></td>
+  <td><code>oslc_cm:attachmentSize</code></td>
+</tr>
+</tbody>
+</table>
+
+<p>When a CM Provider successfully creates an attachment resource, it
+    <strong>MUST</strong> respond with an HTTP status code of 201 (created)
+    with the URI of the newly created attachment resource in the HTTP response
+    <code>Location</code> header.  Additional, if the CM Provider created an
+    associated <code>oslc_cm:AttachmentDescriptor</code> resource, the URI for
+    this resource should be listed in the HTTP response <code>Link</code>
+    header with <code>rel= describes</code> see <a
+            href="http://tools.ietf.org/html/rfc5988">RFC5988</a> and <a
+                    href="http://tools.ietf.org/html/rfc6892">RFC6892</a>.</p>
+
+<p>A CM consumer can include an <code>Slug</code> header in the
+    attachment-creating POST to specify a hint for a name for the resource as
+    part of that single request. This can be important as some CM systems
+    require a name at the time the attachment is created. Different systems may
+    have different requirements for valid attachment names, so the value of the
+    <code>Slug</code> header should be interpreted as a hint in this context.
+    If the given name can not be used as specified, it <strong>SHOULD</strong>
+    be transformed into a valid name. If that is not possible or the header is
+    not specified, an arbitrary value <strong>SHOULD</strong> be assigned.
+    Failure due to an invalid name is undesirable because of the potentially
+    large size of an attachment resource.</p>
+
+<p>A <code>Slug</code> header <strong>SHOULD</strong> also be included by a CM
+    provider in the response to a GET on an attachment resource. If a consumer
+    wishes to store the content as a file, this value provides a hint as to the
+    file name to use (subject, of course, to any file system restrictions). In
+    the absence of an <code>Slug</code> header, the consumer may use the last
+    segment of the resource's URI as a hint, or just choose an arbitrary file
+    name.</p>
+</section>
+
+<section id="example" class="informative">
+<h2>Example</h2>
+
+<h5 id="retrieveanattachmentforachangerequest">Retrieve an Attachment for a Change Request</h5>
+
+<p>This involves two GET requests (if you don't have the attachment URI
+    available and do have the Change Request's URI): the first to find the URI
+    of ChangeRequest, the second is it fetch the attachment itself (based on
+    the Change Request's property values).</p>
+
+<p><strong>Request #1</strong></p>
+
+<pre class="example">
+GET http://example.com/bugs/2314?oslc.properties=oslc_cm:attachment
+Host: example.com
+Accept: text/turtle
+</pre>
+
+<p><strong>Response #1</strong></p>
+
+<pre class="example">
+HTTP/1.1 200 OK
+Content-Type: text/turtle; charset=UTF-8
+Content-Length: 736
+ETag: W/"463efa17743d7cb14ee69f6be5230390"
+Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
+Vary: Accept
+Allow: GET,HEAD,OPTIONS,PUT,DELETE
+
+@prefix oslc_cm: &lt;http://open-services.net/ns/cm#&gt; .
+@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+@prefix ldp:   &lt;http://w3.org/ns/ldp#&gt; .
+
+&lt;http://example.com/bugs/2314/attachments&gt;
+        a                       ldp:DirectContainer ;
+        ldp:contains            &lt;http://example.com/bugs/2314/attachments/2&gt; , &lt;http://example.com/bugs/2314/attachments/1&gt; ;
+        ldp:hasMemberRelation   oslc_cm:attachment ;
+        ldp:membershipResource  &lt;http://example.com/bugs/2314&gt; .
+
+&lt;http://example.com/bugs/2314&gt;
+        a                   oslc_cm:ChangeRequest ;
+        oslc_cm:attachment  &lt;http://example.com/bugs/2314/attachments/2&gt; , &lt;http://example.com/bugs/2314/attachments/1&gt; ;
+        dcterms:title       "A serious bug!" .
+</pre>
+
+<p><strong>Request #2</strong></p>
+
+<pre class="example">
+GET http://example.com/bugs/2314/attachments/1
+Host: example.com
+</pre>
+
+<p><strong>Response #2</strong></p>
+
+<pre class="example">
+HTTP/1.1 200 OK
+Content-Type: image/png
+Content-Length: 53622
+Link: &lt;http://example.com/bugs/2314/attachments/meta/1&gt;; rel="describes",
+      &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type",
+      &lt;http://www.w3.org/ns/ldp#NonRDFSource&gt;; rel="type"
+ETag: W/"678609cdee68e0fb8aea5f252b84a511"
+Allow: GET,HEAD,OPTIONS
+
+[binary content]
+</pre>
+
+<h5 id="fetchattachmentcontainer">Fetch Attachment container</h5>
+
+<p><strong>Request</strong></p>
+
+<pre class="example">
+GET http://example.com/bugs/2314/attachments
+Host: example.com
+Accept: text/turtle
+Prefer: return=representation; include="http://www.w3.org/ns/ldp#PreferMembership"
+</pre>
+
+<p><strong>Response</strong></p>
+
+<pre class="example">
+HTTP/1.1 200 OK
+Content-Type: text/turtle
+Content-Length: 1921
+ETag: W/"2773fef2237e91273bde782a43925458"
+Preference-Applied: return=representation
+
+@prefix wdrs:  &lt;http://www.w3.org/2007/05/powder-s#&gt; .
+@prefix oslc_cm: &lt;http://open-services.net/ns/cm#&gt; .
+@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+@prefix ldp:   &lt;http://w3.org/ns/ldp#&gt; .
+
+&lt;http://example.com/bugs/2314&gt;
+        oslc_cm:attachment  &lt;http://example.com/bugs/2314/attachments/2&gt; , &lt;http://example.com/bugs/2314/attachments/1&gt; .
+
+&lt;http://example.com/bugs/2314/attachments/2&gt;
+        wdrs:describedBy  &lt;http://example.com/bugs/2314/attachments/meta/2&gt; .
+
+&lt;http://example.com/bugs/2314/attachments/meta/2&gt;
+        a                       oslc_cm:AttachmentDescriptor ;
+        oslc_cm:attachmentSize  "9196"^^&lt;http://www.w3.org/2001/XMLSchema#int&gt; ;
+        dcterms:created         "2011-07-19T15:03:54.00-05:00"^^&lt;http://www.w3.org/2001/XMLSchema#dateTime&gt; ;
+        dcterms:creator         &lt;http://example.com/users/dave&gt; ;
+        dcterms:format          &lt;http://purl.org/NET/mediatypes/text/x-diff&gt; ;
+        dcterms:identifier      "2" ;
+        dcterms:title           "fix.patch" .
+
+&lt;http://example.com/bugs/2314/attachments/1&gt;
+        wdrs:describedBy  &lt;http://example.com/bugs/2314/attachments/meta/1&gt; .
+
+&lt;http://example.com/bugs/2314/attachments&gt;
+        a                       ldp:DirectContainer ;
+        ldp:hasMemberRelation   oslc_cm:attachment ;
+        ldp:membershipResource  &lt;http://example.com/bugs/2314&gt; .
+
+&lt;http://example.com/bugs/2314/attachments/meta/1&gt;
+        a                       oslc_cm:AttachmentDescriptor ;
+        oslc_cm:attachmentSize  "53622"^^&lt;http://www.w3.org/2001/XMLSchema#int&gt; ;
+        dcterms:created         "2011-07-18T13:22:30.45-05:00"^^&lt;http://www.w3.org/2001/XMLSchema#dateTime&gt; ;
+        dcterms:creator         &lt;http://example.com/users/steve&gt; ;
+        dcterms:format          &lt;http://purl.org/NET/mediatypes/image/png&gt; ;
+        dcterms:identifier      "1" ;
+        dcterms:title           "screenshot.png" .
+</pre>
+
+<h5 id="createanattachment">Create an Attachment</h5>
+
+<p>Once the attachment container URI for a Change Request is known, this is
+    accomplished with a single POST request.</p>
+
+<p><strong>Request</strong></p>
+
+<pre class="example">POST http://example.com/bugs/2314/attachments
+Slug: design
+Content-Type: application/vnd.oasis.opendocument.text
+Content-Length: 18124
+
+[binary content]
+</pre>
+
+<p><strong>Response</strong></p>
+
+<pre class="example">
+HTTP/1.1 201 CREATED
+Location: http://example.com/bugs/2314/attachments/3
+Link: &lt;http://example.com/bugs/2314/attachments/meta/3&gt;; rel="describes",
+      &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type",
+      &lt;http://www.w3.org/ns/ldp#NonRDFSource&gt;; rel="type
+Content-Length: 0
+</pre>
+</section>
+
+<section id="resources">
+<h2>Resources</h2>
+
+<h3>Resource: AttachmentDescriptor</h3>
+
+<p>AttachmentDescriptor resource type used to describe the binary resource (or
+    non-LDP-Resource) associated with a particular Change Request.  When a
+    client POSTs an attachment content to a server, the server stores the
+    attachment content and assigns a URI just like any other type of resource
+    creation but it may also create an AttachmentDescriptor resource to contain
+    data about the attachment.</p>
+
+<ul>
+<li><strong>Name:</strong> <code>AttachmentDescriptor</code></li>
+<li><strong>Type URI</strong> <code>http://open-services.net/ns/cm#AttachmentDescriptor</code></li>
+</ul>
+
+<p>There is no restriction on the content of each attachment resource. For
+    example, it could be a photo of a kitten, an installation manual, a log
+    file, or a source code patch. Since the attachment cannot be expected to
+    contain additional client or server supplied data, a typical set of
+    properties for each attachment is included with the AttachmentDescriptor
+    resource itself. Thus, the object of each <code>oslc_cm:attachment</code>
+    statement is the binary attachment.  Issuing an HTTP HEAD or GET operation
+    on that binary attachment resource URL should produce an HTTP response with
+    a header value of <code>Link: rel='meta'</code> to indicate the URL of the
+    oslc_cm:AttachmentDescriptor resource.  The properties for the
+    AttachmentDescriptor resource are indicated in the table below.</p>
+
+<table class="table-code-shrink">
+<thead>
+<tr>
+  <th><strong>Prefixed Name</strong></th>
+  <th><strong>Occurs</strong></th>
+  <th><strong>Read-only</strong></th>
+  <th><strong>Value-type</strong></th>
+  <th><strong>Representation</strong></th>
+  <th><strong>Range</strong></th>
+  <th><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>dcterms:title</code></td>
+  <td>zero-or-one</td>
+  <td>unspecified</td>
+  <td>String</td>
+  <td>n/a</td>
+  <td>n/a</td>
+  <td>Client-specified file name or title.</td>
+</tr>
+<tr>
+  <td><code>dcterms:identifier</code></td>
+  <td>zero-or-one</td>
+  <td>True</td>
+  <td>String</td>
+  <td>n/a</td>
+  <td>n/a</td>
+  <td>System-assigned identifier.</td>
+</tr>
+<tr>
+  <td><code>dcterms:format</code></td>
+  <td>zero-or-one</td>
+  <td>unspecified</td>
+  <td>Resource</td>
+  <td>n/a</td>
+  <td>n/a</td>
+  <td>MIME type of the attachment content. <strong>SHOULD</strong> be a <a
+              href="http://mediatypes.appspot.com/">PURL media-type
+          resource</a>.</td>
+</tr>
+<tr>
+  <td><code>oslc_cm:attachmentSize</code></td>
+  <td>zero-or-one</td>
+  <td>unspecified</td>
+  <td><code>Integer</code></td>
+  <td>n/a</td>
+  <td>n/a</td>
+  <td>Size in bytes of the attachment content.</td>
+</tr>
+<tr>
+  <td><code>dcterms:creator</code></td>
+  <td>zero-or-many</td>
+  <td>True</td>
+  <td>Either Resource or Local Resource</td>
+  <td>Either Reference or Inline</td>
+  <td><code>any</code></td>
+  <td>Creator or creators of the attachment. Likely a <a
+              href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixA#foaf_Person_Resource">
+          <code>foaf:Person</code> </a>, but not necessarily so.</td>
+</tr>
+<tr>
+  <td><code>dcterms:created</code></td>
+  <td>zero-or-one</td>
+  <td>True</td>
+  <td>DateTime</td>
+  <td>n/a</td>
+  <td>n/a</td>
+  <td>Timestamp of attachment creation.</td>
+</tr>
+<tr>
+  <td><code>dcterms:description</code></td>
+  <td>zero-or-one</td>
+  <td>unspecified</td>
+  <td>XML Literal</td>
+  <td>n/a</td>
+  <td>n/a</td>
+  <td>Descriptive text about the attachment. <strong>SHOULD</strong> include
+      only content that is valid and suitable inside an XHTML element.</td>
+</tr>
+<tr>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td><strong>Inverse properties:</strong> In addition to the properties listed
+      above, whose subject is the oslc_cm:AttachmentDescriptor, the follow
+      properties have it as the object</td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td><code>wdrs:describedBy</code></td>
+  <td>zero-or-one</td>
+  <td>unspecified</td>
+  <td>Either</td>
+  <td>n/a</td>
+  <td>n/a</td>
+  <td>to relate the information about the attachment resource.</td>
+</tr>
+</tbody>
+</table>
+
+<p>AttachmentDescriptor properties that are not read-only MAY be updated via an
+    HTTP PUT or PATCH operation.</p>
+</section>
+</body>
+</html>
