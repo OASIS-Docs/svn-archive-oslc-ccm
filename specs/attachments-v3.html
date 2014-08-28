@@ -105,9 +105,7 @@ Early Working Draft
 <p>Binary or text documents are often attached to records in a change
     management system and in other domains. This specification describes how to
     manage attachments for OSLC resources like Change Requests using
-    LDP-Containers and Non-RDF Source from the <a
-            href="http://www.w3.org/TR/ldp/">W3C Linked Data Platform 1.0</a>.
-    The specification covers
+    LDP-Containers and Non-RDF Source [[LDP]].  The specification covers
 
     <ul>
         <li>Creating attachments,</li>
@@ -142,7 +140,7 @@ Early Working Draft
 </thead>
 <tbody>
 <tr>
-  <td><code>Slug</code> <a href="http://tools.ietf.org/html/rfc5023#section-9.7">RFC5023</a></td>
+  <td><code>Slug</code> [[RFC5023]]</td>
   <td><code>dcterms:title</code></td>
 </tr>
 <tr>
@@ -162,9 +160,7 @@ Early Working Draft
     <code>Location</code> header.  Additional, if the CM Provider created an
     associated <code>oslc_cm:AttachmentDescriptor</code> resource, the URI for
     this resource should be listed in the HTTP response <code>Link</code>
-    header with <code>rel= describedby</code> see <a
-            href="http://tools.ietf.org/html/rfc5988">RFC5988</a> and <a
-                    href="http://tools.ietf.org/html/rfc6892">RFC6892</a>.</p>
+    header [[RFC5988]] with <code>rel="describedby"</code> [[powder-dr]].</p>
 
 <p>A CM consumer can include an <code>Slug</code> header in the
     attachment-creating POST to specify a hint for a name for the resource as
@@ -474,6 +470,19 @@ Content-Length: 0
 
 <p>AttachmentDescriptor properties that are not read-only MAY be updated via an
     HTTP PUT or PATCH operation.</p>
+</section>
+
+<section class="appendix informative" id="history">
+<h2>Change History</h2>
+<p>Below is a summary of some of the changes in this draft</p>
+
+<ul>
+    <li>2014-08-28 Add Change History and References. (SP)</li>
+    <li>2014-08-27 Use rel="describedby" instead of rel="describes". (SP)</li>
+    <li>2014-08-27 Initial draft, extracted from OSLC Change Management 3.0
+        specification. (SP)</li>
+</ul>
+
 </section>
 </body>
 </html>
