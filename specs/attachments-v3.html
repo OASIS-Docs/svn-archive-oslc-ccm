@@ -186,7 +186,10 @@ Early Working Draft
 <section id="example" class="informative">
 <h2>Example</h2>
 
-<h5 id="retrieveanattachmentforachangerequest">Retrieve an Attachment for a Change Request</h5>
+The following examples illustrate how a consumer can work with attachments.
+
+<section id="ex_get_attachment">
+<h2>Retrieve an Attachment for a Change Request</h2>
 
 <p>This involves two GET requests (if you don't have the attachment URI
     available and do have the Change Request's URI): the first to find the URI
@@ -249,8 +252,10 @@ Allow: GET,HEAD,OPTIONS
 
 [binary content]
 </pre>
+</section>
 
-<h5 id="fetchattachmentcontainer">Fetch Attachment container</h5>
+<section id="ex_get_container">
+<h2 id="fetchattachmentcontainer">Get an Attachment Container</h2>
 
 <p><strong>Request</strong></p>
 
@@ -307,8 +312,10 @@ Preference-Applied: return=representation
         dcterms:identifier      "1" ;
         dcterms:title           "screenshot.png" .
 </pre>
+</section>
 
-<h5 id="createanattachment">Create an Attachment</h5>
+<section id="ex_create_attachment">
+<h2>Create an Attachment</h2>
 
 <p>Once the attachment container URI for a Change Request is known, this is
     accomplished with a single POST request.</p>
@@ -333,6 +340,8 @@ Link: &lt;http://example.com/bugs/2314/attachments/meta/3&gt;; rel="describedby"
       &lt;http://www.w3.org/ns/ldp#NonRDFSource&gt;; rel="type
 Content-Length: 0
 </pre>
+</section>
+
 </section>
 
 <section id="resources">
