@@ -53,6 +53,8 @@
           }
       ],
 
+      maxTocLevel: 2,
+
       // previousURI: "http://open-services.net/wiki/change-management/Specification-3.0/",
       // prevED: "http://open-services.net/bin/view/Main/OslcCoreUiPreview",
 
@@ -76,47 +78,53 @@
 </script>
 <title>Open Services for Lifecycle Collaboration Attachments Specification 3.0</title>
 <style type="text/css">
-table, thead, tr, td {
-padding: 5px;
-border-width: 1px;
-border-spacing: 0px;
-border-style: solid;
-border-collapse: collapse;
-}
+    body {
+        background: none no-repeat fixed left top #FFF;
+        color: #000;
+        line-height: 1.25;
+        margin: 0px;
+        padding: 2em 1em 2em 70px;
+    }
 
-td {
-min-width: 100px;
-}
+    table, thead, tr, td {
+        padding: 5px;
+        border-width: 1px;
+        border-spacing: 0px;
+        border-style: solid;
+        border-collapse: collapse;
+    }
+
+    td {
+        min-width: 100px;
+    }
+
+    .normal { 
+        font-weight: normal;
+        font-size: 100%;
+    }
+
+    code {
+        font-weight:bold;
+    }
+    /* ReSpec uses color ff4500 for code elements, which does not print well on
+     some black & white printers and is a little hard to read for some folks
+     even on-line.  The default code font size was also somewhat too small/hard
+     to read.  */
 </style>
 </head>
 <body>
 <section id="abstract">
-<p>This document describes how to associate attachments, binary or text
-    documents, with OSLC resources.</p>
+<p>Binary or text documents are often attached to records in a change
+    management system and in other domains. This specification describes how to
+    manage attachments for OSLC resources like Change Requests using
+    LDP-Containers and Non-RDF Source [[LDP]].</p>
 </section>
 
 <section id="sotd">
 Early Working Draft
 </section>
 
-<section id="introduction" class="informative">
-<h2>Introduction</h2>
-
-<p>Binary or text documents are often attached to records in a change
-    management system and in other domains. This specification describes how to
-    manage attachments for OSLC resources like Change Requests using
-    LDP-Containers and Non-RDF Source [[LDP]].  The specification covers
-
-    <ul>
-        <li>Creating attachments,</li>
-        <li>Discovering and retrieving attachments,</li>
-        <li>Modifying attachments, and</li>
-        <li>Deleting attachments.</li>
-    </ul>
-</p>
-</section>
-
-<section id="model">
+<section id="model" class="informative">
 <h2>Conceptual Model</h2>
 <p>An attachment is added to a Change Request via a simple POST request to the
     appropriate LDP-Container resource. The entity body becomes the content of
@@ -129,7 +137,6 @@ Early Working Draft
     request to create the attachment resource to what <strong>SHOULD</strong>
     be used as the initial values in the indicated
     <code>oslc_cm:AttachmentDescriptor</code> resource:</p>
-</section>
 
 <table>
 <thead>
@@ -155,7 +162,7 @@ Early Working Draft
 </table>
 
 <p>When a CM Provider successfully creates an attachment resource, it
-    <strong>MUST</strong> respond with an HTTP status code of 201 (created)
+    responds with an HTTP status code of 201 (created)
     with the URI of the newly created attachment resource in the HTTP response
     <code>Location</code> header.  Additional, if the CM Provider created an
     associated <code>oslc_cm:AttachmentDescriptor</code> resource, the URI for
@@ -168,23 +175,211 @@ Early Working Draft
     require a name at the time the attachment is created. Different systems may
     have different requirements for valid attachment names, so the value of the
     <code>Slug</code> header should be interpreted as a hint in this context.
-    If the given name can not be used as specified, it <strong>SHOULD</strong>
-    be transformed into a valid name. If that is not possible or the header is
-    not specified, an arbitrary value <strong>SHOULD</strong> be assigned.
-    Failure due to an invalid name is undesirable because of the potentially
-    large size of an attachment resource.</p>
+    If the given name can not be used as specified, it is transformed into a
+    valid name. If that is not possible or the header is not specified, an
+    arbitrary value is assigned. Failure due to an invalid name is undesirable
+    because of the potentially large size of an attachment resource.</p>
 
-<p>A <code>Slug</code> header <strong>SHOULD</strong> also be included by a CM
-    provider in the response to a GET on an attachment resource. If a consumer
-    wishes to store the content as a file, this value provides a hint as to the
-    file name to use (subject, of course, to any file system restrictions). In
-    the absence of an <code>Slug</code> header, the consumer may use the last
-    segment of the resource's URI as a hint, or just choose an arbitrary file
-    name.</p>
+<p>A <code>Slug</code> header can also be included by a CM provider in the
+    response to a GET on an attachment resource. If a consumer wishes to store
+    the content as a file, this value provides a hint as to the file name to
+    use (subject, of course, to any file system restrictions). In the absence
+    of an <code>Slug</code> header, the consumer may use the last segment of
+    the resource's URI as a hint, or just choose an arbitrary file name.</p>
+</section>
+
+<section id='conformance'>
+    Attachment servers and clients are conformant if they follow the
+    requirements in <a href="#requirements" class="sectionRef"></a>.
+</section>
+
+<section id="conventions">
+<h2>Conventions Used in This Document</h2>
+
+<p>The namespace for OSLC Change Management is
+    <code>http://open-services.net/ns/cm#</code>.</p>
+
+<p>Sample resource representations are provided in <code>text/turtle</code>
+    format [[turtle]].</p>
+
+<p>Commonly used namespace prefixes:</p>
+<pre style="word-wrap: break-word; white-space: pre-wrap;">
+    @prefix dcterms: &lt;http://purl.org/dc/terms/&gt;.
+    @prefix ldp:     &lt;http://www.w3.org/ns/ldp#&gt;.
+    @prefix oslc_cm: &lt;http://open-services.net/ns/cm#&gt;.
+    @prefix rdf:     &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;.
+    @prefix wdrs:    &lt;http://www.w3.org/2007/05/powder-s#&gt; .
+    @prefix xsd:     &lt;http://www.w3.org/2001/XMLSchema#&gt;.
+</pre>
+</section>
+
+<section id="requirements">
+    <h2>Requirements</h2>
+
+    <section id="gen_requirements">
+        <h2>General</h2>
+
+        <section id="gen_ldp_conformance">
+            <h2 class="normal">Attachment servers <strong>MUST</strong> be at
+                least Linked Data Platform 1.0 conformant servers
+                [[!LDP]].</h2>
+        </section>
+    </section>
+
+    <section id="resources_with_attachments">
+        <h2>Resources with Attachments</h2>
+
+        <section id="res_attachment_container">
+            <h2 class="normal">Each resource that has attachments
+                <strong>MUST</strong> have at least one
+                <code>oslc_cm:AttachmentContainer</code> that holds attachments
+                for only that resource.</h2>
+        </section>
+
+        <strong>TBD: How does the client discover the attachment container?</strong>
+    </section>
+
+    <section id="attachments">
+        <h2>Attachments</h2>
+
+        <section id="attachment_ldpnr">
+            <h2 class="normal">An attachment <strong>MUST</strong> be a
+                conformant Linked Data Platform Non-RDF Source (LDP-NR).</h2>
+        </section>
+
+        <section id="attachment_descriedby">
+            <h2 class="normal">If an attachment has an associated
+                <code>oslc_cm:AttachmentDescriptor</code>, responses to HTTP
+                requests for the attachment URI <strong>MUST</strong> include a
+                Link header [[!RFC5988]] where the context URI is the
+                attachment URI, the Link relation is <code>describedby</code>,
+                and the target URI is the URI of the
+                <code>oslc_cm:AttachmentDescriptor</code>.</h2>
+        </section>
+
+        <section id="attachment_put">
+            <h2 class="normal">Servers <strong>MAY</strong> allow clients to
+                update attachment content by performing an HTTP PUT on the
+                attachment URI. A successful HTTP PUT request
+                <strong>MUST</strong> completely replace the attachment
+                content with the request entity.</h2>
+        </section>
+
+        <section id="attachment_update_meta">
+            <h2 class="normal">When servers update an attachment, they
+                <strong>MUST</strong> also update any associated
+                <code>oslc_cm:AttachmentDescriptor</code>.... .</h2>
+        </section>
+
+        <section id="attachment_delete">
+            <h2 class="normal">Servers <strong>MAY</strong> allow clients to
+                delete the attachment by performing an HTTP DELETE on
+                the attachment URI.</h2>
+        </section>
+
+        <section id="attachment_delete">
+            <h2 class="normal">When deleting attachments, servers
+                <strong>MUST</strong> also delete any associated
+                <code>oslc_cm:AttachmentDescriptor</code> resources.</h2>
+        </section>
+    </section>
+
+    <section id="attchment_containers">
+        <h2>Attachment Containers</h2>
+
+        <section id="attachment_containers_ldpc">
+            <h2 class="normal">Each <code>oslc_cm:AttachmentContainer</code>
+                <strong>MUST</strong> be a conformant Linked Data Platform
+                Container (LDPC).</h2>
+        </section>
+
+        <section id="attachment_containers_post">
+            <h2 class="normal">Servers <strong>MAY</strong> allow clients to
+                create attachments by making an HTTP POST request to an
+                <code>oslc_cm:AttachmentContainer</code> where the request
+                entity is the attachment content.</h2>
+        </section>
+
+        <section id="attachment_containers_post_slug">
+            <h2 class="normal">Clients <strong>MAY</strong> provide servers
+                with a name hint when creating attachments using the HTTP
+                <code>Slug</code> request header [[RFC5023]].</h2>
+        </section>
+
+        <section id="attachment_containers_post_no_slug">
+            <h2 class="normal">Servers <strong>MUST NOT</strong> reject an
+                attachment creation request solely because it does not contain
+                a <code>Slug</code> header.</h2>
+        </section>
+
+        <section id="attachment_containers_slug_failure">
+            <h2 class="normal">Servers <strong>SHOULD NOT</strong> reject an
+                attachment creation request solely because they cannot use the
+                <code>Slug</code> value unchanged. Servers <strong>SHOULD</strong>
+                instead modify the <code>Slug</code> value as needed or assign a
+                different name.</h2>
+        </section>
+
+        <section id="attachment_containers_post_link">
+            <h2 class="normal">In response to a successful POST request that
+                creates an attachment with an associated
+                <code>oslc_cm:AttachmentDescriptor</code>, the server
+                <strong>MUST</strong> include an HTTP Link header in the
+                response where the context URI is the newly-created attachment
+                URI, the link relation is <code>describedby</code>, and the
+                link target is the <code>oslc_cm:AttachmentDescriptor</code>
+                URI.</h2>
+        </section>
+    </section>
+
+    <section id="attachment_descriptors">
+        <h2>Attachment Descriptors</h2>
+
+        <section id="assoc_descriptors">
+            <h2 class="normal">Servers <strong>MAY</strong> create an
+                associated <code>oslc_cm:AttachmentDescriptor</code> for each
+                attachment to describe properties of the attachment such as its
+                name, media type, and size.</h2>
+        </section>
+
+        <section id="assoc_descriptors_type">
+            <h2 class="normal">An <code>oslc_cm:AttachmentDescriptor</code>
+                <strong>MUST</strong> have an explicit <code>rdf:type</code>
+                set to
+                <code>http://open-services.net/ns/cm#AttachmentDescriptor</code>
+                in its RDF representations.  It <strong>MAY</strong> have
+                additional <code>rdf:type</code> values.</h2>
+        </section>
+
+        <section id="assoc_descriptors_ldpnr">
+            <h2 class="normal">An <code>oslc_cm:AttachmentDescriptor</code>
+                <strong>MUST</strong> be a conforming Linked Data Platform RDF
+                Source (LDPR).</h2>
+        </section>
+
+        <section id="create_slug_title">
+            <h2 class="normal">Servers <strong>SHOULD</strong> use the
+                <code>Slug</code> [[!RFC5023]] header value from an attachment
+                creation request as the <code>dcterms:title</code> value in the
+                newly-created attachment's
+                <code>oslc_cm:AttachmentDescriptor</code>.</h2>
+        </section>
+
+        <section id="create_slug_format">
+            <h2 class="normal">Servers <strong>SHOULD</strong> use the
+                <code>Content-Type</code> header value from an attachment
+                creation request to determine the <code>dcterms:format</code>
+                property value in the newly-created attachment's
+                <code>oslc_cm:AttachmentDescriptor</code>.  The
+                <code>dcterms:format</code> value <strong>SHOULD</strong> be a
+                <a href="http://mediatypes.appspot.com/">PURL media-type
+                    resource</a>.</h2>
+        </section>
+    </section>
 </section>
 
 <section id="example" class="informative">
-<h2>Example</h2>
+<h2>Examples</h2>
 
 The following examples illustrate how a consumer can work with attachments.
 
@@ -208,12 +403,12 @@ Accept: text/turtle
 
 <pre class="example">
 HTTP/1.1 200 OK
-Content-Type: text/turtle; charset=UTF-8
+Allow: GET,HEAD,OPTIONS,PUT,DELETE
 Content-Length: 736
+Content-Type: text/turtle; charset=UTF-8
 ETag: W/"463efa17743d7cb14ee69f6be5230390"
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Vary: Accept
-Allow: GET,HEAD,OPTIONS,PUT,DELETE
 
 @prefix oslc_cm: &lt;http://open-services.net/ns/cm#&gt; .
 @prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
@@ -242,12 +437,12 @@ Host: example.com
 
 <pre class="example">
 HTTP/1.1 200 OK
-Content-Type: image/png
 Content-Length: 53622
+Content-Type: image/png
+ETag: W/"678609cdee68e0fb8aea5f252b84a511"
 Link: &lt;http://example.com/bugs/2314/attachments/meta/1&gt;; rel="describedby",
       &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type",
       &lt;http://www.w3.org/ns/ldp#NonRDFSource&gt;; rel="type"
-ETag: W/"678609cdee68e0fb8aea5f252b84a511"
 Allow: GET,HEAD,OPTIONS
 
 [binary content]
@@ -270,10 +465,12 @@ Prefer: return=representation; include="http://www.w3.org/ns/ldp#PreferMembershi
 
 <pre class="example">
 HTTP/1.1 200 OK
-Content-Type: text/turtle
 Content-Length: 1921
+Content-Type: text/turtle
 ETag: W/"2773fef2237e91273bde782a43925458"
+Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Preference-Applied: return=representation
+Vary: Accept,Prefer
 
 @prefix wdrs:  &lt;http://www.w3.org/2007/05/powder-s#&gt; .
 @prefix oslc_cm: &lt;http://open-services.net/ns/cm#&gt; .
@@ -335,9 +532,8 @@ Content-Length: 18124
 <pre class="example">
 HTTP/1.1 201 CREATED
 Location: http://example.com/bugs/2314/attachments/3
-Link: &lt;http://example.com/bugs/2314/attachments/meta/3&gt;; rel="describedby",
-      &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type",
-      &lt;http://www.w3.org/ns/ldp#NonRDFSource&gt;; rel="type
+Link: &lt;http://example.com/bugs/2314/attachments/meta/3&gt;; rel="describedby"; anchor="http://example.com/bugs/2314/attachments/3",
+      &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Length: 0
 </pre>
 </section>
@@ -486,6 +682,8 @@ Content-Length: 0
 <p>Below is a summary of some of the changes in this draft</p>
 
 <ul>
+    <li>2014-09-03 Restructure document with separate normative sections
+        listing requirements. (SP)</li>
     <li>2014-08-28 Add Change History and References. (SP)</li>
     <li>2014-08-27 Use rel="describedby" instead of rel="describes". (SP)</li>
     <li>2014-08-27 Initial draft, extracted from OSLC Change Management 3.0
