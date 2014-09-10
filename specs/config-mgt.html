@@ -113,6 +113,10 @@
     <dd>A modifiable configuration of resources. For example, team members deliver to a stream when they want to make their changes visible to other team members.</dd>
   </dl>
 </section>
+<section id='compatibility'>
+<h2>Compatbility with Other Standards</h2>
+<p>OSLC Providers and resources SHOULD be compliant with the <a href="http://www.w3.org/TR/ldp/">Linked Data Platform 1.0</a>.</p>
+</section>
 <section id='namespaces'>
   <h2>Namespaces</h2>
   <p>In addition to the namespace URIs and namespace prefixes <code>oslc</code>, <code>rdf</code>, <code>dcterms</code> and <code>foaf</code> defined in the OSLC Core specification, OSLC Configuration Management defines the namespace URI of <code>http://open-services.net/ns/config#</code> with a namespace prefix of <code>oslc_config</code>.</p>
@@ -199,7 +203,7 @@
       <td>unspecified</td>
       <td>Resource</td>
       <td>Reference</td>
-      <td>The resource type URIs. The subject of this property MUST be the version resource URI. A version resource MUST have a resource type of <code>oslc_config:VersionResource</code>. Other types for the concept resource of which this is a version SHOULD use the concept resource URI as the subject.</td>
+      <td>The resource type URIs. The subject of this property MUST be the version resource URI. A version resource MUST have a resource type of <code>oslc_config:VersionResource</code>. Other types for the concept resource of which this is a version SHOULD use the concept resource URI as the subject. Providers MAY treat this property as read-only.</td>
     </tr>
     <tr>
       <td><code>dcterms:isVersionOf</code></td>
@@ -220,7 +224,7 @@
     <tr>
       <td><code>oslc_config:derivedFrom</code></td>
       <td>zero-or-many</td>
-      <td>true</td>
+      <td>unspecified</td>
       <td>Resource</td>
       <td>Reference</td>
       <td>The resource from which this version was derived. This is likely to reference one or more earlier versions of the same concept resource. The subject of each instance of this property MUST be the concept resource URI; the object is likely to be a version resource URI. Clients should be aware that providers MAY use W3C provenance vocabulary terms in addition to or instead of this term.</td>
@@ -246,7 +250,7 @@
       <td>unspecified</td>
       <td>Resource</td>
       <td>Reference</td>
-      <td>The resource type URIs. A component MUST have a resource type of <code>oslc_config:Component</code>. A component MAY be a Linked Data Platform Container, containing the concept resources associated with this component.</td>
+      <td>The resource type URIs. A component MUST have a resource type of <code>oslc_config:Component</code>. A component MAY be a Linked Data Platform Container, containing the concept resources associated with this component. Providers MAY treat this property as read-only.</td>
     </tr>
     <tr>
       <td><code>dcterms:contributor</code></td>
@@ -379,7 +383,7 @@
       <td>Resource</td>
       <td>Reference</td>
       <td><p class="red">Modified - please review.</p>
-        <p>The resource type URIs. A configuration MUST have a resource type of <code>oslc_config:Configuration</code>. Other types may be added, including types that are used in <code>oslc_config:accepts</code> and <code>oslc_config:acceptedBy</code> properties to define which configurations <a href="matching_contribs">may be added as contributions to this configuration</a>.</p></td>
+        <p>The resource type URIs. A configuration MUST have a resource type of <code>oslc_config:Configuration</code>. Other types may be added, including types that are used in <code>oslc_config:accepts</code> and <code>oslc_config:acceptedBy</code> properties to define which configurations <a href="matching_contribs">may be added as contributions to this configuration</a>. Providers MAY treat this property as read-only.</p></td>
     </tr>
     <tr>
       <td><code>oslc_config:component</code></td>
@@ -395,7 +399,7 @@
       <td>false</td>
       <td>Contribution</td>
       <td>Typically inline</td>
-      <td>A contribution to this configuration. The set of resource versions identified by this configuration includes the set determined by the <code>oslc_config:selections</code> container, and each of the sets of resource versions identified by the contributed configurations. A user may PUT an update to a configuration to change the set of contributions; servers MUST deny such requests if any added contributions do not <a href="matching_contribs">match</a> this configuration.</td>
+      <td>A contribution to this configuration. The set of resource versions identified by this configuration includes the set determined by the <code>oslc_config:selections</code> resource, and each of the sets of resource versions identified by the contributed configurations. A user may request an update to a configuration to change the set of contributions; servers MUST deny such requests if any added contributions do not <a href="matching_contribs">match</a> this configuration.</td>
     </tr>
     <tr>
       <td><code>oslc_config:selections</code></td>
@@ -403,15 +407,15 @@
       <td>false</td>
       <td>Resource</td>
       <td>Reference</td>
-      <td>A reference to the container identifying the versions of the resources (configuration items) in the configuration.</td>
+      <td>A reference to the resource identifying the versions of the resources (configuration items) in the configuration. The target is likely to be of type <code>oslc_config:Selections</code>.</td>
     </tr>
     <tr>
       <td><code>oslc_config:mutable</code></td>
       <td>exactly-one</td>
-      <td>true</td>
+      <td>Partially</td>
       <td>Boolean</td>
       <td>n/a</td>
-      <td><p>Whether the set of configuration items selected by this configuration, and the states of each of those configuration items themselves, can be changed. Note that this property may not be modified directly, but there are explicit operations to create mutable configurations (streams) from immutable baselines, and vice versa. Other than this flag, configurations do not have status, workflow, or lifecycle properties; instead, other resources that define such status may to link to configurations. These other resources might be Change Requests, or resources from some as-yet undefined OSLC Lifecycle or Process Domain. The title and tags of a configuration may be modified regardless of the setting of this <code>mutable</code> property.</p></td>
+      <td><p>Whether the set of configuration items selected by this configuration, and the states of each of those configuration items themselves, can be changed. Note that this property may not be modified directly from a <code>false</code> value to a <code>true</code> value, but there are explicit operations to create mutable configurations (streams) from immutable baselines. It is unspecified whether modifying this value from <code>true</code> to <code>false</code> is permitted; again, there  are explicit operations to create immutable baselines  from mutable streams. Other than this flag, configurations do not have status, workflow, or lifecycle properties; instead, other resources that define such status may to link to configurations. These other resources might be Change Requests, or resources from some as-yet undefined OSLC Lifecycle or Process Domain. The title and tags of a configuration may be modified regardless of the setting of this <code>mutable</code> property.</p></td>
     </tr>
     <tr>
       <td><code>oslc_config:action</code></td>
@@ -424,28 +428,28 @@
     <tr>
       <td><code>oslc_config:accepts</code></td>
       <td>zero-or-many</td>
-      <td>true</td>
+      <td>unspecified</td>
       <td>Resource</td>
       <td>Reference</td>
       <td><p class="red">New - please review.</p>
-        <p>A type of configuration that is <a href="matching_contribs">acceptable as a contribution</a> to this configuration. A configuration with no value for this predicate accepts no contributions - that is, it can only be a leaf in a configuration hierarchy.</p></td>
+        <p>A type of configuration that is <a href="matching_contribs">acceptable as a contribution</a> to this configuration. A configuration with no value for this predicate accepts no contributions - that is, it can only be a leaf in a configuration hierarchy. Providers MAY treat this property as read-only.</p></td>
     </tr>
     <tr>
       <td><code>oslc_config:acceptedBy</code></td>
       <td>zero-or-many</td>
-      <td>true</td>
+      <td>unspecified</td>
       <td>Resource</td>
       <td>Reference</td>
       <td><p class="red">New - please review.</p>
-        <p>A type of configuration that <a href="matching_contribs">accepts</a> this configuration as a contribution. A configuration with no value for this predicate may not be used as a contribution to any other configuration - that is, it can only be a root of a configuration hierarchy (or a stand-alone configuration if there is also no value for <code>oslc_config:accepts</code>). Such configurations should be rare.</p></td>
+        <p>A type of configuration that <a href="matching_contribs">accepts</a> this configuration as a contribution. A configuration with no value for this predicate may not be used as a contribution to any other configuration - that is, it can only be a root of a configuration hierarchy (or a stand-alone configuration if there is also no value for <code>oslc_config:accepts</code>). Such configurations should be rare. Providers MAY treat this property as read-only.</p></td>
     </tr>
     <tr>
       <td><code>oslc_config:derivedFrom</code></td>
       <td>zero-or-many</td>
-      <td>true</td>
+      <td>unspecified</td>
       <td>Resource</td>
       <td>Reference</td>
-      <td>For a stream created by copying some other configuration, the stream or baseline from which this stream was first copied. This property does not apply to baselines, nor to streams created as new empty streams.</td>
+      <td>For a stream created by copying some other configuration, the stream or baseline from which this stream was first copied. This property MUST be absent for streams created as new empty streams. The property is undefined for baselines. Providers MAY treat this property as read-only.</td>
     </tr>
     <tr>
       <td><code>oslc_config:previousBaseline</code></td>
@@ -592,7 +596,7 @@
       <td>unspecified</td>
       <td>Resource</td>
       <td>Reference</td>
-      <td>The resource type URIs. A contribution has a resource type of <code>oslc_config:Contribution</code>, but this type need not be explicitly represented in the RDF.</td>
+      <td>The resource type URIs. A contribution has a resource type of <code>oslc_config:Contribution</code>, but this type need not be explicitly represented in the RDF. Providers MAY treat this property as read-only.</td>
     </tr>
     <tr>
       <td><code>oslc_config:configuration</code></td>
@@ -633,7 +637,7 @@
       <td>unspecified</td>
       <td>Resource</td>
       <td>Reference</td>
-      <td>The resource type URIs. A <code>Selections</code> resource MUST have a resource type of <code>oslc_config:Selections</code>, but may have other types as well.</td>
+      <td>The resource type URIs. A <code>Selections</code> resource MUST have a resource type of <code>oslc_config:Selections</code>, but may have other types as well. property Providers MAY treat this property as read-only.</td>
     </tr>
     <tr>
       <td><code>oslc_config:selects</code></td>
@@ -646,7 +650,7 @@
   </table>
   <h3 id="Class_ConfigurationMatches">ConfigurationMatches</h3>
   <p class="red">New - please review.</p>
-  <p>A resource listing the configuration matches for a component containing a given resource in a given configuration context. This <code>ConfigurationMatches</code> resource is identified in the <code>Link: rel=&quot;http://open-services.net/ns/config#configurationMatches&quot;</code> header included in the response to a GET request for a concept resource in a configuration context with the header <code>Prefer: return=representation; include=&quot;http://open-services.net/ns/config#AllMatches&quot;</code>.</p>
+  <p>A read-only resource listing the configuration matches for a component containing a given resource in a given configuration context. This <code>ConfigurationMatches</code> resource is identified in the <code>Link: rel=&quot;http://open-services.net/ns/config#configurationMatches&quot;</code> header included in the response to a GET request for a concept resource in a configuration context with the header <code>Prefer: return=representation; include=&quot;http://open-services.net/ns/config#AllMatches&quot;</code>.</p>
   <table class="ruled">
     <tr>
       <th colspan="6">Properties of a ConfigurationMatches resource</th>
@@ -662,7 +666,7 @@
     <tr>
       <td><code>rdf:type</code></td>
       <td>one-or-many</td>
-      <td>unspecified</td>
+      <td>true</td>
       <td>Resource</td>
       <td>Reference</td>
       <td>The resource type URIs. A ConfigurationMatches resource MUST have a resource type of <code>oslc_config:ConfigurationMatches</code>, but may have other types as well.</td>
@@ -678,7 +682,7 @@
   </table>
   <h3 id="Class_ConfigurationMatch">ConfigurationMatch</h3>
   <p class="red">New - please review.</p>
-  <p>A resource providing details of a single match for a given concept resource contained in the component of a configuration context, or one of the configurations contributed to that context. The <code>ConfigurationMatch</code> resources for a <code>ConfigurationMatches</code> response must be included inline in that response.</p>
+  <p>A read-only resource providing details of a single match for a given concept resource contained in the component of a configuration context, or one of the configurations contributed to that context. The <code>ConfigurationMatch</code> resources for a <code>ConfigurationMatches</code> response must be included inline in that response.</p>
   <table class="ruled">
     <tr>
       <th colspan="6">Properties of a ConfigurationMatch resource</th>
@@ -694,7 +698,7 @@
     <tr>
       <td><code>rdf:type</code></td>
       <td>zero-or-many</td>
-      <td>unspecified</td>
+      <td>true</td>
       <td>Resource</td>
       <td>Reference</td>
       <td>The resource type URIs. The matches returned with a <code>ConfigurationMatches</code> response each have a resource type of <code>oslc_config:ConfigurationMatch</code>, but this type need not be explicitly represented in the RDF.</td>
@@ -771,8 +775,8 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
     <li>The child has  an <code>oslc_config:acceptedBy</code> property whose value is the same as one of the types of the parent configuration.</li>
   </ol>
   <p>A configuration is thus marked as a global configuration by adding an <code>oslc_config:accepts</code> property with the value <code>oslc_config:Configuration</code>. Any configuration that is suitable to be a contribution to a global configuration (including global configurations themselves) MUST have an <code>oslc_config:acceptedBy</code> property with the value <code>oslc_config:Configuration</code>. A configuration may be marked as not accepting any kind of contribution (that is, it may only appear as a leaf in the configuration tree) by not having any <code>oslc_config:accepts</code> property. A configuration may be marked as ineligible as any form of contribution (that is, it may only appear as a root in the configuration tree) by not having any <code>oslc_config:acceptedBy</code> property.
-  <p>Configuration providers may define their own types of configuration, and use those types in <code>oslc_config:acceptedBy</code> and <code>oslc_config:accepts</code> properties to define the allowed contributions. 
-</section>
+  <p>Configuration providers may define their own types of configuration, and use those types in <code>oslc_config:acceptedBy</code> and <code>oslc_config:accepts</code> properties to define the allowed contributions.  
+  <p>Note that providers are likely to treat the <code>oslc_config:accepts</code> and   <code>oslc_config:acceptedBy</code>  as provider-generated read-only properties, not modifiable by a consumer.</section>
 <section id='factories'>
   <h2>Creation Factories</h2>
   <p>A global configuration provider MUST provide a creation factory for new global configurations. A local configuration provider MAY provide creation factories for local configurations and configuration items. This specification does not determine the semantics of or required properties for configuration item factories.</p>
@@ -814,7 +818,7 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
   </ul>
   <p>A configuration provider MAY support the following operations on configuration items in the context of a global configuration, or in the context of a configuration from this provider:</p>
   <ul>
-    <li>POST to a component container in the context of a stream, resulting in the creation of the first version of a new concept resource, or a new version of an existing resource</li>
+    <li>POST to a component  in the context of a stream, resulting in the creation of the first version of a new concept resource, or a new version of an existing resource</li>
     <li>DELETE: Delete the current mutable version resource in a specified stream.</li>
   </ul>
 </section>
@@ -822,15 +826,38 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
   <h2>Supported Operations on Configurations</h2>
   <p>A configuration provider MUST support the following operations on configurations:</p>
   <ul>
-    <li>HEAD and OPTIONS: Retrieve information about the configuration, including link headers compliant with the W3C Linked Data Platform specification indicating the non-member resource.</li>
-    <li>GET: Retrieve the current state of the configuration.</li>
+    <li>HEAD and OPTIONS: Retrieve information about the configuration</li>
+    <li>GET: Retrieve the current state of the configuration</li>
   </ul>
   <p>A configuration provider MAY support, and a global configuration provider MUST support, the following operations on configurations:</p>
   <ul>
-    <li>POST on the configuration container to create a new stream sub-configuration</li>
-    <li>PUT and/or PATCH on the configuration container to update the tags and/or the set of sub-configurations</li>
+    <li>A creation factory for new empty streams</li>
+    <li>PUT on a configuration resource to update the tags </li>
+    <li>PUT on a configuration resource and its inline Contribution resources to update the set of contributed configuration</li>
     <li>DELETE a configuration; providers MAY refuse to delete configurations that are part of or referenced by existing baselines.</li>
   </ul>
+  <p>A configuration provider MAY support PATCH on a configuration  to update the tags and/or the set of contributed configurations.</p>
+</section>
+<section id='queries'>
+<h2>Query Support</h2>
+<p>Configuration providers MUST support <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecQuery">OSLC Simple Query</a> for configurations and components. Query for the following properties using <code>oslc.where</code> and <code>oslc.select</code> MUST be supported:
+<ul>
+<li><code>dcterms:title</code></li>
+<li><code>dcterms:created</code></li>
+<li><code>dcterms:subject</code></li>
+<li><code>rdf:type</code></li>
+<li><code>oslc_config:component</code></li>
+<li><code>oslc_config:contribution{oslc_config:configuration</code>}</li>
+<li><code>oslc_config:mutable</code></li>
+<li><code>oslc_config:baselineOfStream</code></li>
+</ul>
+<p>Query for other properties MAY be supported.</p>
+<p>For example, this is a query for baselines of a given stream <code>http://example.com/configs/stream123</code>, with tag 'stellar', created after July 1st 2014:</p>
+<pre class="indent">http://example.com/configs?oslc.where=oslc_config:baselineOfStream=&lt;http://example.com/configs/stream123&gt; and 
+   dc_terms:modified&gt;=&quot;2014-07-01T00:00:00&quot; and dcterms_subject=&quot;stellar&quot;</pre>
+<p>Since some of those character must be encodded, the request would be issued as:</p>
+<pre class="indent">http://example.com/configs?oslc.where=oslc_config%3AbaselineOfStream%3D%3Chttp%3A%2F%2Fexample.com%2Fconfigs%2Fstream123%3E%20and
+   %20dc_terms%3Amodified%3E%3D%222014-07-01T00%3A00%3A00%22%20and%20dcterms_subject%3D%22stellar%22</pre>
 </section>
 <section id='actions'>
   <h2>Automation and Actions</h2>
@@ -840,10 +867,6 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
     <li>Operating on a global configuration, find the contribution (searching recursively) that has the given component</li>
     <li>Operating on a global baseline or global stream, create a copy of that global configuration, wherein each global baseline contribution (recursively top down) is replaced by a global stream with the same initial state as the global baseline.</li>
     <li>Operating on a global stream, commit a baseline (with optional tags), wherein each global stream contribution (recursively bottom up) is converted into a global baseline if and only if all its contributions are baselines.</li>
-  </ul>
-  <p>All configuration providers MUST provide an action that:</p>
-  <ul>
-    <li>Query for the most recently created baseline of a given component, optionally restricting the result to baselines with a given tag or tags</li>
   </ul>
   <p>A configuration provider MAY support actions that:</p>
   <ul>
@@ -882,7 +905,6 @@ Link: &lt;http://example.org/config/matches1234&gt;; rel=&quot;http://open-servi
     <li>Does <code>oslc_config:context</code> query string need any form of registration?</li>
     <li>Exact details on location headers and other link headers returned from each operation and action</li>
     <li>Updates for latest W3C LDP specification, including container types and required predicates</li>
-    <li>Required support for OSLC simple query</li>
     <li>Error conditions and status codes</li>
     <li>Examples and sequence diagrams - put in primer, not in spec</li>
   </ul>
