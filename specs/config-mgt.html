@@ -176,10 +176,9 @@
 </section>
 <section id='vocabulary'>
   <h2>Vocabulary</h2>
-  <p>Classes - <a href="#Class_Component">Component</a>, <a href="#Class_Configuration">Configuration</a>, <a href="#Class_ConfigurationMatch">ConfigurationMatch</a>, <a href="#Class_ConfigurationMatches">ConfigurationMatches</a>, <a href="#Class_Contribution">Contribution</a>, <a href="#Class_Selections">Selections</a>, <a href="#Class_VersionResource">VersionResource</a></p>
+  <p>Classes - <a href="#Class_Component">Component</a>, <a href="#Class_Configuration">Configuration</a>, <a href="#Class_ConfigurationMatch">ConfigurationMatch</a>, <a href="#Class_Contribution">Contribution</a>, <a href="#Class_Selections">Selections</a>, <a href="#Class_VersionResource">VersionResource</a></p>
   <p>Properties - <code>accepts</code>, <code>acceptedBy</code>, <code>actions</code>, <code>component</code>, <code>configuration</code>, <code>contribution</code>, <code>contributionOrder</code>, <code>selections</code>, <code>selects</code>, <code>immutable</code>, <code>matchOrder</code>, <code>versionId</code></p>
-  <p>Link types - <code>configurationMatches</code></p>
-  <p>Individuals - <code>AllMAtches</code>, <code>FirstMatch</code>
+  <p>Individuals - <code>AllMAtches</code>, <code>FirstMatch</code>  </p>
   <h2>Shapes</h2>
   <h3>Configuration Item and Version Resource</h3>
   <p>Resources of any type may appear as configuration items - resources that appear as members of configurations or change sets. Configuration items MAY have any of the common properties shown above, and MAY have any other properties. Configuration items that represent versions of a concept resource MUST have an <code>rdf:type</code> triple whose subject is the version resource URI and who object is <code>oslc_config:VersionResource</code>, and a single <code>dcterms:isVersionOf</code> triple whose subject is the version resource and whose object is the concept resource.</p>
@@ -680,6 +679,14 @@
       <td>Resource</td>
       <td>Reference</td>
       <td>The resource type URIs. The matches returned with a <code>ConfigurationMatches</code> response each have a resource type of <code>oslc_config:ConfigurationMatch</code>, but this type need not be explicitly represented in the RDF.</td>
+    </tr>
+    <tr>
+      <td><code>oslc_config:component</code></td>
+      <td>exactly-one</td>
+      <td>true</td>
+      <td>Resource</td>
+      <td>Reference</td>
+      <td>A reference to a component that contains the requested resource, where the context configuration is a configuration of this component, or where some configuration in the recursive contribution set of the context configuration is a configuration of this component.</td>
     </tr>
     <tr>
       <td><code>oslc_config:configuration</code></td>
