@@ -11,7 +11,7 @@
   var respecConfig = {
       // specification status (e.g. WD, LCWD, WG-NOTE, etc.). If in doubt use ED.
       specStatus:           "WD",
-      edDraftURI:           "config-mgt.html",
+      edDraftURI:           "http://tools.oasis-open.org/version-control/browse/wsvn/oslc-ccm/trunk/specs/config-mgt.html",
       
       // the specification's short name, as in http://www.w3.org/TR/short-name/
       shortName:            "OSLC Configuration Management 1.0",
@@ -31,9 +31,6 @@
       // and its maturity status
       // previousPublishDate:  "1977-03-15",
       // previousMaturity:  "WD",
-
-      // if there a publicly available Editor's Draft, this is the link
-      // edDraftURI:           "http://berjon.com/",
 
       // if this is a LCWD, uncomment and set the end of its review period
       // lcEnd: "2009-08-05",
@@ -55,17 +52,12 @@
       // URI of the public WG page
       wgURI:        "https://www.oasis-open.org/apps/org/workgroup/oslc-ccm/",
       
+      // Namespaces defined by this TC
+      namespaces : [ { href: "http://open-services.net/ns/config#"} ],
+
       // name (without the @w3c.org) of the public mailing to which comments are due
       wgPublicList: "oslc-ccm",
-      
-      // URI of the patent status for this WG, for Rec-track documents
-      // !!!! IMPORTANT !!!!
-      // This is important for Rec-track documents, do not copy a patent URI from a random
-      // document unless you know what you're doing. If in doubt ask your friendly neighbourhood
-      // Team Contact.
-      wgPatentURI:  "",
-      // !!!! IMPORTANT !!!! MAKE THE ABOVE BLINK IN YOUR HEAD
-  };
+ };
 </script>
 </head>
 <body>
@@ -82,6 +74,8 @@
   <p>The specification allows but does not mandate capabilities for creation, deletion, and other management of versions of resources other than configurations themselves.</p>
   <p>While the scope of this specification does not include all of ITIL or IT Service Management, a configuration as defined by this specification shall be able to contain or reference a set of Configuration Items (CIs) and their specific versions, and hence participate in the Identification, Control, and Monitoring activities of ITIL.</p>
 </section>
+<section id="toc"></section>
+<hr>
 <section id='sotd'>Editor's working draft.</section>
 <section id="notation">
   <h2>Notation and Conventions</h2>
@@ -115,7 +109,9 @@
 </section>
 <section id='compatibility'>
   <h2>Compatibility with Other Standards</h2>
-  <p>OSLC Providers and resources SHOULD be compliant with the <a href="http://www.w3.org/TR/ldp/">Linked Data Platform 1.0</a>.</p>
+  <p>Configuration Management providers MUST provide a single <a href="http://www.w3.org/TR/ldp/#ldpc">Linked Data Platform Container</a> for all components in that provider.</p>
+  <p>Configuration Management providers MUST provide one  <a href="http://www.w3.org/TR/ldp/#ldpc">Linked Data Platform Container</a> for each component, containing the configurations of that component.  </p>
+  <p>All other Configuration Management resources SHOULD be compliant with the <a href="http://www.w3.org/TR/ldp/">Linked Data Platform 1.0</a>.</p>
 </section>
 <section id='namespaces'>
   <h2>Namespaces</h2>
@@ -226,7 +222,23 @@
       <td>unspecified</td>
       <td>Resource</td>
       <td>Reference</td>
-      <td>The resource from which this version was derived. This is likely to reference one or more earlier versions of the same concept resource. The subject of each instance of this property MUST be the concept resource URI; the object is likely to be a version resource URI. Clients should be aware that providers MAY use W3C provenance vocabulary terms in addition to or instead of this term.</td>
+      <td>The resource from which this version was derived. This is likely to reference a different concept resource; use of <code>prov:wasRevisionOf</code> is recommended to indicate an earlier version of the same concept resource. The subject of each instance of this property MUST be the concept resource URI; the object is likely to be a version resource URI. Providers SHOULD use either <code>oslc_config:derivedFrom</code> or <code>prov:wasDerivedFrom</code> but not both.</td>
+    </tr>
+    <tr>
+      <td><code>prov:wasDerivedFrom</code></td>
+      <td>zero-or-many</td>
+      <td>unspecified</td>
+      <td>Resource</td>
+      <td>Reference</td>
+      <td>The resource from which this version was derived. This is likely to reference a different concept resource; use of <code>prov:wasRevisionOf</code> is recommended to indicate an earlier version of the same concept resource. The subject of each instance of this property MUST be the concept resource URI; the object is likely to be a version resource URI. Providers SHOULD use either <code>oslc_config:derivedFrom</code> or <code>prov:wasDerivedFrom</code> but not both.</td>
+    </tr>
+    <tr>
+      <td><code>prov:wasRevisionOf</code></td>
+      <td>zero-or-many</td>
+      <td>unspecified</td>
+      <td>Resource</td>
+      <td>Reference</td>
+      <td>The resource from which this version was derived. This is likely to reference an earlier version of the same concept resource; use of <code>oslc_config:derivedFrom</code> or <code>prov:wasDerivedFrom</code> is recommended to indicate an earlier version of the same concept resource. The subject of each instance of this property MUST be the concept resource URI; the object is likely to be a version resource URI.</td>
     </tr>
     <tr>
       <td><code>oslc_config:match</code></td>
@@ -245,6 +257,9 @@
       <th colspan="6">Properties of a Component resource</th>
     </tr>
     <tr>
+      <td colspan="6"><strong>Properties specific to a component</strong></td>
+    </tr>
+    <tr>
       <th>Prefixed Name</th>
       <th>Occurs</th>
       <th>Read-only</th>
@@ -259,6 +274,17 @@
       <td>Resource</td>
       <td>Reference</td>
       <td>The resource type URIs. A component MUST have a resource type of <code>oslc_config:Component</code>. A component MAY be a Linked Data Platform Container, containing the concept resources associated with this component. Providers MAY treat this property as read-only.</td>
+    </tr>
+    <tr>
+      <td><code>oslc_config:configurations</code></td>
+      <td>exactly-one</td>
+      <td>true</td>
+      <td>Resource</td>
+      <td>Reference</td>
+      <td>The <a href="http://www.w3.org/TR/ldp/#ldpc">Linked Data Platform Container</a> that contains all the configurations of this component. A new configuration may be created by POSTing to this container.</td>
+    </tr>
+    <tr>
+      <td colspan="6"><strong>Common Properties</strong></td>
     </tr>
     <tr>
       <td><code>dcterms:contributor</code></td>
@@ -815,9 +841,16 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
     <li>HEAD and OPTIONS: Retrieve information about the configuration</li>
     <li>GET: Retrieve the current state of the configuration</li>
   </ul>
-  <p>A configuration provider MAY support, and a global configuration provider MUST support, the following operations on configurations:</p>
+  <p>A configuration provider SHOULD support, and a global configuration provider MUST support, the following operations on Linked Data Platform Containers:</p>
   <ul>
-    <li>A creation factory for new empty streams</li>
+    <li>HEAD and OPTIONS: Retrieve information about the container</li>
+    <li>POST to the component LDPC to create a new component</li>
+    <li>GET on the component LDPC to find all components</li>
+    <li>POST to the configuration LDPC for a component to create a new stream for that component, optionally specifying an initial baseline</li>
+    <li>GET on the configuration LDPC for a component to find all configurations (baselines and streams) of that component</li>
+  </ul>
+  <p>A configuration provider SHOULD support, and a global configuration provider MUST support, the following operations on configurations:</p>
+  <ul>
     <li>PUT on a configuration resource to update the tags </li>
     <li>PUT on a configuration resource and its inline Contribution resources to update the set of contributed configuration</li>
     <li>DELETE a configuration; providers MAY refuse to delete configurations that are part of or referenced by existing baselines.</li>
@@ -919,9 +952,10 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
     <li>Must write RFC and apply to IANA to register <code>Configuration-Context</code> header</li>
     <li>Does <code>oslc_config:context</code> query string need any form of registration?</li>
     <li>Exact details on location headers and other link headers returned from each operation and action</li>
-    <li>Updates for latest W3C LDP specification, including container types and required predicates</li>
+    <li>Updates for latest W3C LDP specification, including discovery of containers, container types, required predicates, and required link headers</li>
     <li>Error conditions and status codes</li>
     <li>Examples and sequence diagrams - put in primer, not in spec</li>
+    <li>For a GC, request matching contributions for a given component (or set of components?)
   </ul>
 </section>
 </body>
