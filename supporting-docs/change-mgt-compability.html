@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset='utf-8'/>
+<script src='http://sspeiche.github.io/respec/builds/oasis/respec-oasis-common.js' async class='remove'></script>
+<script class='remove'>
+  var respecConfig = {
+      // specification status (e.g. WD, LCWD, WG-NOTE, etc.). If in doubt use ED.
+      specStatus:           "CND",
+      edDraftURI:           "http://tools.oasis-open.org/version-control/browse/wsvn/oslc-ccm/trunk/supporting-docs/change-mgt-compatibility.html",
+ 
+      // the specification's short name, as in http://www.w3.org/TR/short-name/
+      shortName:            "Compability with OSLC Change Management 2.0",
+
+      // if your specification has a subtitle that goes below the main
+      // formal title, define it here
+      // subtitle   :  "an excellent document",
+
+      // if you wish the publication date to be other than the last modification, set this
+      // publishDate:  "2009-08-06",
+
+      // if the specification's copyright date is a range of years, specify
+      // the start date here:
+      // copyrightStart: "2005"
+
+      // if there is a previously published draft, uncomment this and set its YYYY-MM-DD date
+      // and its maturity status
+      // previousPublishDate:  "1977-03-15",
+      // previousMaturity:  "WD",
+
+      // if there a publicly available Editor's Draft, this is the link
+      // edDraftURI:           "http://berjon.com/",
+
+      // if this is a LCWD, uncomment and set the end of its review period
+      // lcEnd: "2009-08-05",
+
+      // editors, add as many as you like
+      // only "name" is required
+      editors:  [
+          {
+              name:       "Samuel Padgett"
+          ,   url:        "http://open-services.net/bin/view/Main/SamPadgett"
+          ,   mailto:     "spadgett@us.ibm.com"
+          ,   company:    "IBM"
+          ,   companyURL: "http://ibm.com/"
+          },
+          { 
+              name:       "Steve Speicher"
+          ,   url:        "http://stevespeicher.me/"
+          ,   mailto:     "sspeiche@us.ibm.com"
+          ,   company:    "IBM"
+          ,   companyURL: "http://ibm.com/"
+          }
+      ],
+
+      // name of the WG
+      wg:           "OASIS OSLC Lifecycle Integration Change and Configuration Management (OSLC CCM) TC",
+      
+      // URI of the public WG page
+      wgURI:        "https://www.oasis-open.org/apps/org/workgroup/oslc-ccm/",
+      
+      // name (without the @w3c.org) of the public mailing to which comments are due
+      wgPublicList: "oslc-ccm",
+      
+      // URI of the patent status for this WG, for Rec-track documents
+      // !!!! IMPORTANT !!!!
+      // This is important for Rec-track documents, do not copy a patent URI from a random
+      // document unless you know what you're doing. If in doubt ask your friendly neighbourhood
+      // Team Contact.
+      wgPatentURI:  "",
+      // !!!! IMPORTANT !!!! MAKE THE ABOVE BLINK IN YOUR HEAD
+      localBiblio:  {
+          "OSLCCore3": {
+              title:    "OSLC Core Overview v3.0",
+              href:     "http://tools.oasis-open.org/version-control/browse/wsvn/oslc-core/specs/oslc-core-overview-v3.html",
+              authors:  [	"Steve Speicher"],
+              publisher:  "OASIS",
+          },
+          "OSLCCompat3": {
+              title:    "OSLC Core Compatibility 3.0",
+              href:     "http://tools.oasis-open.org/version-control/browse/wsvn/oslc-core/specs/compat.html",
+              authors:  [ "Steve Speicher"],
+              publisher:  "OASIS",
+          },
+          "OSLCPreview3": {
+              title:    "OSLC Resource Preview v3.0",
+              href:     "http://tools.oasis-open.org/version-control/browse/wsvn/oslc-core/specs/resource-preview.html",
+              authors:  [ "Samuel Padgett", "Steve Speicher"],
+              publisher:  "OASIS",
+          }
+      }
+  };
+</script>
+<link rel="stylesheet" type="text/css" href="../specs/table-styles.css">
+<link rel="stylesheet" type="text/css" href="../specs/definition-styles.css">
+<title>Compability with OSLC Change Management 2.0</title>
+</head>
+<body>
+<section id="abstract">
+<p>This document outlines changes between OSLC-CM 2.0 and OSLC-CM 3.0.</p>
+</section>
+
+<section id="toc"></section>
+
+<section id="introduction" class="informative">
+<h2>Introduction</h2>
+<p>This document outlines changes between OSLC Change Management 2.0 and OSLC
+    Change Management 3.0. Many of the changes are driven by changes in OSLC
+    Core 3.0 [[OSLCCompat3]] and capabilities defined in the W3C Linked Data
+    Platform 1.0 specification [[LDP]]. The document is non-normative and meant
+    to be a guide to implementors.</p>
+</section>
+
+<section id="compliance" class="informative">
+<h2>Compliance</h2>
+<p>The table below describes the conformance level of capabilities in OSLC
+    Change Management 2.0 and OSLC Change Management 3.0. Many capabilities are
+    no longer specified in OSLC 3.0 because they are part of W3C Linked Data
+    Platform 1.0 [[LDP]]. Servers can continue to support both 2.0 and 3.0
+    capabilities for backwards compatibility with 2.0 clients.</p>
+
+<p>Note that the required resource representations have changed. RDF/XML and
+    OSLC JSON representations are not required. Turtle [[turtle]] and JSON-LD
+    [[JSON-LD]] are required instead.</p>
+
+<table class="ruled">
+<thead>
+<tr>
+  <th>Requirement</th>
+  <th>OSLC-CM 2.0 Level</th>
+  <th>OSLC-CM 3.0 Level</th>
+  <th>Comment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Unknown properties and content</td>
+  <td>MAY / MUST</td>
+  <td><span class="changed">MUST</span></td>
+  <td>Unknown properties and content MUST NOT be ignored by servers or clients [[LDP]].</td>
+</tr>
+<tr>
+  <td>Resource Operations</td>
+  <td>MUST</td>
+  <td>MUST</td>
+  <td>Resource operations are defined by [[LDP]].</td>
+</tr>
+<tr>
+  <td>Resource Paging</td>
+  <td>MAY</td>
+  <td>MAY</td>
+  <td>Paging is defined by the LDP Paging specification (TODO: add link)</td>
+</tr>
+<tr>
+  <td>Partial Resource Representations</td>
+  <td>MAY / MUST</td>
+  <td>Not&nbsp;specified</td>
+  <td><code>oslc.properties</code> is not defined in OSLC 3.0.</td>
+</tr>
+<tr>
+  <td>Partial Update</td>
+  <td>MAY</td>
+  <td>Not&nbsp;specified</td>
+  <td>Partial update is not defined in OSLC 3.0.</td>
+</tr>
+<tr>
+  <td>Service Provider Resources</td>
+  <td>MAY / MUST</td>
+  <td>Not&nbsp;specified</td>
+  <td>Service provider resources are now simply LDP containers [[LDP]].</td>
+</tr>
+<tr>
+  <td>Creation Factories</td>
+  <td>MUST</td>
+  <td>Not&nbsp;specified</td>
+  <td>Creation factories are now simply LDP containers [[LDP]].</td>
+</tr>
+<tr>
+  <td>Query Capabilities</td>
+  <td>MUST</td>
+  <td>Not&nbsp;specified</td>
+  <td>Query capabilities are now simply LDP containers [[LDP]].</td>
+</tr>
+<tr>
+  <td>Query Syntax</td>
+  <td>MUST</td>
+  <td>Not&nbsp;specified</td>
+  <td>Query syntax is not part of OSLC 3.0.</td>
+</tr>
+<tr>
+  <td>Delegated UI Dialogs</td>
+  <td>MUST</td>
+  <td>MAY</td>
+  <td>Dialogs are no longer required. It's a capability providers MAY
+      implement, however.</td>
+</tr>
+<tr>
+  <td>UI Preview</td>
+  <td>SHOULD</td>
+  <td>SHOULD</td>
+  <td>The mechanics of resource previews have changed in 3.0 [[OSLCPreview3]].</td>
+</tr>
+<tr>
+  <td>HTTP Basic Authentication</td>
+  <td>MAY</td>
+  <td>TBD</td>
+  <td>Evaluating requirements for authentication in OSLC 3.0.</td>
+</tr>
+<tr>
+  <td>OAuth Authentication</td>
+  <td>SHOULD</td>
+  <td>TBD</td>
+  <td>Evaluating requirements for authentication in OSLC 3.0.</td>
+</tr>
+<tr>
+  <td>Error Responses</td>
+  <td>MAY</td>
+  <td>MAY</td>
+  <td>OSLC Services MAY provide error responses using Core defined error formats</td>
+</tr>
+<tr>
+  <td>RDF/XML Representations</td>
+  <td>MUST / SHOULD</td>
+  <td>Not&nbsp;specified</td>
+  <td>XML and RDF/XML are not mentioned in OSLC 3.0. Servers can continue to support
+      RDF/XML for backwards compatibility.</td>
+</tr>
+<tr>
+  <td>XML Representations</td>
+  <td>MUST</td>
+  <td>Not&nbsp;specified</td>
+  <td>XML and RDF/XML are not mentioned in OSLC 3.0. Servers can continue to support
+      XML for backwards compatibility.</td>
+</tr>
+<tr>
+  <td>OSLC 2.0 JSON Representations</td>
+  <td>MUST</td>
+  <td>Not&nbsp;specified</td>
+  <td>The OSLC-specific JSON representation is not specified in OSLC 3.0.
+      Instead, JSON-LD is REQUIRED in OSLC 3.0. Servers can continue to support
+      the OSLC JSON format for backwards compatibility.</td>
+</tr>
+<tr>
+  <td>Turtle Representations</td>
+  <td>Not&nbsp;specified</td>
+  <td>MUST</td>
+  <td>Turtle is REQUIRED [[LDP]].</td>
+</tr>
+<tr>
+  <td>JSON-LD Representations</td>
+  <td>Not&nbsp;specified</td>
+  <td>MUST</td>
+  <td>JSON-LD is REQUIRED [[LDP]].</td>
+</tr>
+<tr>
+  <td>HTML Representations</td>
+  <td>SHOULD</td>
+  <td>SHOULD</td>
+  <td>OSLC services SHOULD provide HTML representations for HTTP GET requests</td>
+</tr>
+</tbody>
+</table>
+</section>
+
+<section id="deprecatedTerms" class="informative">
+<h3 id="deprecatedterms">Deprecated terms</h3>
+
+<p>Since the initial development of the OSLC CM 2.0 specification, a number of
+    properties are no longer recommended for use and therefore marked as
+    deprecated.  Details about the reason for being marked as such and
+    backwards compatibility items, refer to the <a
+            href="http://open-services.net/wiki/change-management/Issues-2.0/">CM
+        2.0 Issues page</a>.</p>
+
+<table class="ruled">
+<thead>
+<tr>
+  <th><strong>Prefixed Name</strong></th>
+  <th><strong>Occurs</strong></th>
+  <th><strong>Read-only</strong></th>
+  <th><strong>Value-type</strong></th>
+  <th><strong>Represen-tation</strong></th>
+  <th><strong>Range</strong></th>
+  <th><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><em>deprecated</em> dcterms:type</td>
+  <td>zero-or-more</td>
+  <td>unspecified</td>
+  <td>String</td>
+  <td>n/a</td>
+  <td>n/a</td>
+  <td>A short string representation for the type, example <code>Defect</code>.</td>
+</tr>
+<tr>
+  <td><em>deprecated</em> oslc_cm:status</td>
+  <td>zero-or-one</td>
+  <td>unspecified</td>
+  <td>String</td>
+  <td>n/a</td>
+  <td>n/a</td>
+  <td>Used to indicate the status of the change request based on values defined
+      by the service provider. Most often a read-only property. Some possible
+      values may include: <code>Submitted</code>, <code>Done</code>,
+      <code>InProgress</code>, etc.</td>
+</tr>
+<tr>
+  <td><strong>State predicate properties:</strong> This grouping of properties
+      define a set of computed state predicates, see section on State
+      Predicates for more information. The only restriction on valid state
+      predicate combinations is that if <code>oslc_cm:inprogress</code> is
+      <code>true</code>, then <code>oslc_cm:fixed</code> and
+      <code>oslc_cm:closed</code> must also be <code>false</code></td>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td><em>deprecated</em> oslc_cm:closed</td>
+  <td>zero-or-one</td>
+  <td>True</td>
+  <td>Boolean</td>
+  <td>n/a</td>
+  <td>n/a</td>
+  <td>Whether or not the Change Request is completely done, no further fixes or fix verification is needed.</td>
+</tr>
+<tr>
+  <td><em>deprecated</em> oslc_cm:inprogress</td>
+  <td>zero-or-one</td>
+  <td>True</td>
+  <td>Boolean</td>
+  <td>n/a</td>
+  <td>n/a</td>
+  <td>Whether or not the Change Request in a state indicating that active work
+      is occurring. If <code>oslc_cm:inprogress</code> is <code>true</code>,
+      then <code>oslc_cm:fixed</code> and <code>oslc_cm:closed</code> must also
+      be <code>false</code></td>
+</tr>
+<tr>
+  <td><em>deprecated</em> oslc_cm:fixed</td>
+  <td>zero-or-one</td>
+  <td>True</td>
+  <td>Boolean</td>
+  <td>n/a</td>
+  <td>n/a</td>
+  <td>Whether or not the Change Request has been fixed.</td>
+</tr>
+<tr>
+  <td><em>deprecated</em> oslc_cm:approved</td>
+  <td>zero-or-one</td>
+  <td>True</td>
+  <td>Boolean</td>
+  <td>n/a</td>
+  <td>n/a</td>
+  <td>Whether or not the Change Request has been approved.</td>
+</tr>
+<tr>
+  <td><em>deprecated</em> oslc_cm:reviewed</td>
+  <td>zero-or-one</td>
+  <td>True</td>
+  <td>Boolean</td>
+  <td>n/a</td>
+  <td>n/a</td>
+  <td>Whether or not the Change Request has been reviewed.</td>
+</tr>
+<tr>
+  <td><em>deprecated</em> oslc_cm:verified</td>
+  <td>zero-or-one</td>
+  <td>True</td>
+  <td>Boolean</td>
+  <td>n/a</td>
+  <td>n/a</td>
+  <td>Whether or not the resolution or fix of the Change Request has been verified.</td>
+</tr>
+<tr>
+  <td><strong>Relationship properties:</strong> This grouping of properties are
+      used to identify relationships between resources managed by other OSLC
+      Service Providers</td>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td></td>
+</tr>
+<tr>
+  <td><em>deprecated</em> oslc_cm:testedByTestCase</td>
+  <td>zero-or-many</td>
+  <td>False</td>
+  <td>Resource</td>
+  <td>Reference</td>
+  <td><code style="white-space: pre;">any</code></td>
+  <td>Test case by which this change request is tested. It is likely that the
+      target resource will be an <code>oslc_qm:TestCase</code>, but that is not
+      necessarily the case.</td>
+</tr>
+<tr>
+  <td><em>deprecated</em> oslc_cm:affectsTestResult</td>
+  <td>zero-or-many</td>
+  <td>False</td>
+  <td>Resource</td>
+  <td>Reference</td>
+  <td><code style="white-space: pre;">any</code></td>
+  <td>Associated QM resource that is affected by this Change Request. It is
+      likely that the target resource will be an
+      <code>oslc_qm:TestResult</code>, but that is not necessarily the
+      case.</td>
+</tr>
+<tr>
+  <td><em>deprecated</em> oslc_cm:blocksTestExecutionRecord</td>
+  <td>zero-or-many</td>
+  <td>False</td>
+  <td>Resource</td>
+  <td>Reference</td>
+  <td><code style="white-space: pre;">any</code></td>
+  <td>Associated QM resource that is blocked by this Change Request. It is
+      likely that the target resource will be an oslc_cm:TestExecutionRecord,
+      but that is not necessarily the case.</td>
+</tr>
+<tr>
+  <td><em>deprecated</em> oslc_cm:relatedTestExecutionRecord</td>
+  <td>zero-or-many</td>
+  <td>False</td>
+  <td>Resource</td>
+  <td>Reference</td>
+  <td><code style="white-space: pre;">any</code></td>
+  <td>Related to a QM test execution resource. It is likely that the target
+      resource will be an <code>oslc_qm:TestExecutionRecord</code>, but that is
+      not necessarily the case.</td>
+</tr>
+<tr>
+  <td><em>deprecated</em> oslc_cm:relatedTestCase</td>
+  <td>zero-or-many</td>
+  <td>False</td>
+  <td>Resource</td>
+  <td>Reference</td>
+  <td><code style="white-space: pre;">any</code></td>
+  <td>Related QM test case resource. It is likely that the target resource will
+      be an <code>oslc_qm:TestCase</code>, but that is not necessarily the
+      case.</td>
+</tr>
+<tr>
+  <td><em>deprecated</em> oslc_cm:relatedTestPlan</td>
+  <td>zero-or-many</td>
+  <td>False</td>
+  <td>Resource</td>
+  <td>Reference</td>
+  <td><code style="white-space: pre;">any</code></td>
+  <td>Related QM test plan resource. It is likely that the target resource will
+      be an <code>oslc_qm:TestPlan</code>, but that is not necessarily the
+      case.</td>
+</tr>
+<tr>
+  <td><em>deprecated</em> oslc_cm:relatedTestScript</td>
+  <td>zero-or-many</td>
+  <td>False</td>
+  <td>Resource</td>
+  <td>Reference</td>
+  <td><code style="white-space: pre;">any</code></td>
+  <td>Related QM test script resource. It is likely that the target resource
+      will be an <code>oslc_qm:TestScript</code>, but that is not necessarily
+      the case.</td>
+</tr>
+</tbody>
+</table>
+</section>
+</body>
+</html>
