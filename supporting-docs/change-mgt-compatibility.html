@@ -70,10 +70,16 @@
       wgPatentURI:  "",
       // !!!! IMPORTANT !!!! MAKE THE ABOVE BLINK IN YOUR HEAD
       localBiblio:  {
+          "OSLCCM2": {
+              title:    "OSLC Change Management Specification 2.0",
+              href:     "http://open-services.net/bin/view/Main/CmSpecificationV2",
+              authors:  [ "Steve Speicher" ],
+              publisher:  "open-services.net",
+          },
           "OSLCCore3": {
               title:    "OSLC Core Overview v3.0",
               href:     "http://tools.oasis-open.org/version-control/browse/wsvn/oslc-core/specs/oslc-core-overview-v3.html",
-              authors:  [	"Steve Speicher"],
+              authors:  [ "Steve Speicher" ],
               publisher:  "OASIS",
           },
           "OSLCCompat3": {
@@ -88,7 +94,15 @@
               authors:  [ "Samuel Padgett", "Steve Speicher"],
               publisher:  "OASIS",
           }
-      }
+      },
+
+      otherLinks: [{
+              key: "Supporting Documents",
+              data: [{
+                      value:  "OSLC Change Management 2.0 Specification",
+                      href: "http://open-services.net/bin/view/Main/CmSpecificationV2"
+              }]
+      }]
   };
 </script>
 <link rel="stylesheet" type="text/css" href="../specs/table-styles.css">
@@ -104,11 +118,11 @@
 
 <section id="introduction" class="informative">
 <h2>Introduction</h2>
-<p>This document outlines changes between OSLC Change Management 2.0 and OSLC
-    Change Management 3.0. Many of the changes are driven by changes in OSLC
-    Core 3.0 [[OSLCCompat3]] and capabilities defined in the W3C Linked Data
-    Platform 1.0 specification [[LDP]]. The document is non-normative and meant
-    to be a guide to implementors.</p>
+<p>This document outlines changes between OSLC Change Management 2.0
+    [[OSLCCM2]] and OSLC Change Management 3.0. Many of the changes are driven
+    by changes in OSLC Core 3.0 [[OSLCCompat3]] and capabilities defined in the
+    W3C Linked Data Platform 1.0 specification [[LDP]]. The document is
+    non-normative and meant to be a guide to implementors.</p>
 </section>
 
 <section id="compliance" class="informative">
