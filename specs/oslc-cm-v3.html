@@ -99,6 +99,8 @@ of HTTP-based RESTful interfaces in terms of HTTP methods: GET, POST, PUT and
 DELETE, HTTP response codes, content type handling and resource formats.</p>
 </section>
 
+<section id="toc"></section>
+
 <section id="introduction" class="informative">
 <h2>Introduction</h2>
 
@@ -439,90 +441,6 @@ dcterms:title or retrieve a label for presentation by retrieving the target reso
        "dcterms:title" : "Defect 123: Problems during install"
    }
 }
-</pre>
-</section>
-
-<section id="actions">
-<h3>Actions</h3>
-
-<p><strong>NEEDS UPDATE</strong>: The following is the OSLC-CM workgroup design for actions. The workgroup is evaluating instead using the OSLC Core actions proposal, <a href="http://open-services.net/wiki/core/Exposing-arbitrary-actions-on-RDF-resources/">Exposing arbitrary actions on RDF resources</a>.</p>
-
-<p>Actions are read-only properties of type Resource in a Change Request resource. The URI of such a reference property ("Action URI") points to the <a href="#Resource_Action">Action resource</a> that handles the state transition. A resource can be updated by a HTTP POST to the Action URI. The request body of the HTTP POST <strong>MUST</strong> contain the resource URI that the transition will be applied. The request body <strong>MAY</strong> contain additional property values to be updated along with the state transition via the action. A HTTP GET on the Action URI <strong>SHOULD</strong> return information about that action.</p>
-
-<p>The Change Request resource representation <strong>SHOULD</strong> only include the actions that are applicable to the current state of the resource. If an action is performed and the precondition for a state transition is not met, the request <strong>MUST</strong> respond with a 409 Conflict status code.</p>
-
-<p>An attempt to update an action property explicitly in a PUT or PATCH request <strong>SHOULD</strong> be answered with a 409 Conflict HTTP status code. Their presence in a resource representation used for an update via PUT <strong>MUST NOT</strong> prevent the resource from being updated.</p>
-
-<h4 id="example">Example</h4>
-
-<p>A change request resource representation with actions and predicates:</p>
-
-<pre class="example">@prefix oslc: &lt;http://open-services.net/ns/core#&gt;.
-@prefix oslc_cm: &lt;http://open-services.net/ns/cm#&gt;.
-@prefix rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;.
-@prefix dcterms: &lt;http://purl.org/dc/terms/&gt;.
-&lt;http://example.com/bugs/2314&gt;
-   a oslc_cm:ChangeRequest;
-   oslc_cm:state &lt;http://open-services.net/ns/cm#Open-state&gt;;
-   dcterms:identifier "2314";
-   dcterms:title "Provide import";
-   oslc_cm:action &lt;http://example.com/bugs/action/resolve&gt;,
-                  &lt;http://example.com/bugs/action/start&gt;.
-
-&lt;http://example.com/bugs/action/resolve&gt;
-   a oslc_cm:Action;
-   dcterms:description "Indicates work is complete on the change request.";
-   dcterms:identifier "23";
-   dcterms:title "Resolve";
-   oslc:resourceShape &lt;http://example.com/bugs/action/resolve/shape&gt;;
-   oslc_cm:targetState &lt;http://open-services.net/ns/cm#Resolved-state&gt;.
-
-&lt;http://example.com/bugs/action/start&gt; 
-   a oslc_cm:Action;
-   dcterms:description "Indicates work is beginning on the change request.";
-   dcterms:identifier "24";
-   dcterms:title "Start Working";
-   oslc:resourceShape &lt;http://example.com/bugs/action/start/shape&gt;;
-   oslc_cm:targetState &lt;http://open-services.net/ns/cm#In-progress-state&gt;.
-</pre>
-
-<p>To change the CR's state to 'In Progress', you would transition the CR by POST'ing to the <code>oslc_cm:action</code> URL for the right target state:</p>
-
-<pre class="example">POST /bugs/action/start HTTP/1.1
-@prefix oslc_cm: &lt;http://open-services.net/ns/cm#&gt;.
-&lt;http://example.com/bugs/2314&gt;
-   a oslc_cm:ChangeRequest.
-</pre>
-
-<p>After the request, the CR resource representation will look like</p>
-
-<pre class="example">@prefix xmlns: &lt;http://www.w3.org/2000/xmlns/&gt;.
-@prefix oslc_cm: &lt;http://open-services.net/ns/cm#&gt;.
-@prefix rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;.
-@prefix dcterms: &lt;http://purl.org/dc/terms/&gt;.
-&lt;http://example.com/bugs/2314&gt; 
-  a oslc_cm:ChangeRequest;
-  oslc_cm:state &lt;http://open-services.net/ns/cm#In-progress-state&gt;;
-  dcterms:identifier "2314";
-  dcterms:title "Provide import";
-  oslc_cm:action &lt;http://example.com/bugs/action/resolve&gt;.
-</pre>
-
-<p>A GET on an action URI might look like this.</p>
-
-<pre class="example">GET /bugs/action/resolve HTTP/1.1
-@prefix oslc: &lt;http://open-services.net/ns/core#&gt;.
-@prefix oslc_cm: &lt;http://open-services.net/ns/cm#&gt;.
-@prefix rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;.
-@prefix dcterms: &lt;http://purl.org/dc/terms/&gt;.
-
-&lt;http://example.com/bugs/action/resolve&gt;
-   a oslc_cm:Action;
-   dcterms:description "Indicates work is complete on the change request.";
-   dcterms:identifier "23";
-   dcterms:title "Resolve";
-   oslc:resourceShape &lt;http://example.com/bugs/action/resolve/shape&gt;;
-   oslc_cm:targetState &lt;http://open-services.net/ns/cm#Resolved-state&gt;.
 </pre>
 </section>
 
@@ -927,7 +845,7 @@ Content-Length: 0
   <td>Reference</td>
   <td><a href="#Resource_State"><code style="white-space: pre;">oslc_cm
 :State</code></a></td>
-  <td>Used to indicate the status of the change request. This property is read-only, but can be changed using <a href="#Actions">Actions</a>.</td>
+  <td>Used to indicate the status of the change request. This property is read-only, but can be changed using actions.</td>
 </tr>
 <tr>
   <td>oslc_cm:action</td>
@@ -935,9 +853,8 @@ Content-Length: 0
   <td>true</td>
   <td>Resource</td>
   <td>Either</td>
-  <td><a href="#Resource_Action"><code style="white-space: pre;">oslc_cm
-:Action</code></a></td>
-  <td>An action to change the state of this ChangeRequest. See <a href="#Actions">Actions</a>.</td>
+  <td><code style="white-space: pre;">oslc_cm:Action</code></a></td>
+  <td>An action to change the state of this ChangeRequest.</td>
 </tr>
 <tr>
   <td>oslc_cm:priority</td>
@@ -1221,114 +1138,6 @@ Content-Length: 0
    skos:narrower oslc_cm:Critical ;
    ex:icon &lt;http://example.com/severity/S1.gif&gt;.
 </pre>
-</section>
-
-<section id="action">
-<h3>Resource: Action</h3>
-
-<p>The Action resource specifies information about an action, such as a title and a description. It also can include a resource shape that can be used to give consumers hints about required field values for this action.</p>
-
-<ul>
-<li><strong>Name:</strong> <code>Action</code></li>
-<li><strong>Type URI</strong> <code>http://open-services.net/ns/cm#Action</code></li>
-</ul>
-
-<table class="table-code-shrink">
-<thead>
-<tr>
-  <th><strong>Prefixed Name</strong></th>
-  <th><strong>Occurs</strong></th>
-  <th><strong>Read-only</strong></th>
-  <th><strong>Value-type</strong></th>
-  <th><strong>Represen-tation</strong></th>
-  <th><strong>Range</strong></th>
-  <th><strong>Description</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-  <td><strong>OSLC Core</strong>: Common Properties</td>
-  <td></td>
-  <td></td>
-  <td></td>
-  <td></td>
-  <td></td>
-  <td></td>
-</tr>
-<tr>
-  <td>dcterms:title</td>
-  <td>exactly-one</td>
-  <td>true</td>
-  <td>XMLLiteral</td>
-  <td>N/A</td>
-  <td>N/A</td>
-  <td>Title (reference: Dublin Core) of the action</td>
-</tr>
-<tr>
-  <td>dcterms:description</td>
-  <td>zero-or-one</td>
-  <td>true</td>
-  <td>XMLLiteral</td>
-  <td>N/A</td>
-  <td>N/A</td>
-  <td>Description (reference: Dublin Core) of the action</td>
-</tr>
-<tr>
-  <td>dcterms:identifier</td>
-  <td>zero-or-one</td>
-  <td>true</td>
-  <td>String</td>
-  <td>N/A</td>
-  <td>N/A</td>
-  <td>A unique identifier for an action (reference: Dublin Core). Not intended for end-user display.</td>
-</tr>
-<tr>
-  <td>rdf:type</td>
-  <td>zero-or-many</td>
-  <td>true</td>
-  <td>Resource</td>
-  <td>Reference</td>
-  <td>N/A</td>
-  <td>The resource type URIs. One of at least has the value of <a href="http://open-services.net/ns/cm#Action">http://open-services.net/ns/cm#Action</a></td>
-</tr>
-<tr>
-  <td>oslc:serviceProvider</td>
-  <td>zero-or-many</td>
-  <td>true</td>
-  <td>Resource</td>
-  <td>Reference</td>
-  <td><a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Service_Provider_Resources">oslc:ServiceProvider</a></td>
-  <td>The scope of a resource is a URI for the resource’s OSLC Service Provider.</td>
-</tr>
-<tr>
-  <td>oslc:resourceShape</td>
-  <td>zero-or-many</td>
-  <td>true</td>
-  <td>Resource</td>
-  <td>Reference</td>
-  <td><a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixA#oslc_ResourceShape_Resource">oslc:ResourceShape</a></td>
-  <td>Resource Shape that provides hints as to resource property value-types and allowed values.</td>
-</tr>
-<tr>
-  <td><strong>OSLC CM:</strong> Start of additional properties</td>
-  <td></td>
-  <td></td>
-  <td></td>
-  <td></td>
-  <td></td>
-  <td></td>
-</tr>
-<tr>
-  <td>oslc_cm:targetState</td>
-  <td>zero-or-many</td>
-  <td>true</td>
-  <td>Resource</td>
-  <td>Reference</td>
-  <td>N/A</td>
-  <td>URI indicating the target state for this action.</td>
-</tr>
-</tbody>
-</table>
 </section>
 
 <section id="attachmentdescriptor">
