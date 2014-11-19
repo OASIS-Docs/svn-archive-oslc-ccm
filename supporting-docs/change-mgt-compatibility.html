@@ -10,7 +10,7 @@
       edDraftURI:           "http://tools.oasis-open.org/version-control/browse/wsvn/oslc-ccm/trunk/supporting-docs/change-mgt-compatibility.html",
  
       // the specification's short name, as in http://www.w3.org/TR/short-name/
-      shortName:            "Compability with OSLC Change Management 2.0",
+      shortName:            "OSLC Change Management Compatibility 3.0",
 
       // if your specification has a subtitle that goes below the main
       // formal title, define it here
@@ -93,6 +93,18 @@
               href:     "http://tools.oasis-open.org/version-control/browse/wsvn/oslc-core/specs/resource-preview.html",
               authors:  [ "Samuel Padgett", "Steve Speicher"],
               publisher:  "OASIS",
+          },
+          "LDPPaging": {
+              title:    "Linked Data Platform Paging 1.0",
+              href:     "http://www.w3.org/TR/ldp-paging/",
+              authors:  [ "Steve Speicher", "John Arwe", "Ashok Malhotra" ],
+              publisher: "W3C"
+          },
+          "LDPatch": {
+              title:    "Linked Data Patch Format",
+              href:     "http://www.w3.org/TR/ldpatch/",
+              authors:  [ "Alexandre Bertails", "Pierre-Antoine Champin", "Andrei Sambra" ],
+              publisher: "W3C"
           }
       },
 
@@ -107,7 +119,7 @@
 </script>
 <link rel="stylesheet" type="text/css" href="../specs/table-styles.css">
 <link rel="stylesheet" type="text/css" href="../specs/definition-styles.css">
-<title>Compability with OSLC Change Management 2.0</title>
+<title>OSLC Change Management Compatibility 3.0</title>
 </head>
 <body>
 <section id="abstract">
@@ -127,11 +139,18 @@
 
 <section id="compliance" class="informative">
 <h2>Compliance</h2>
-<p>The table below describes the conformance level of capabilities in OSLC
-    Change Management 2.0 and OSLC Change Management 3.0. Many capabilities are
-    no longer specified in OSLC 3.0 because they are part of W3C Linked Data
+<p>The table below catalogs the conformance level of capabilities in OSLC
+    Change Management 2.0 and OSLC Change Management 3.0. <strong>It is not a
+        complete list of all differences.</strong></p>
+    
+<p>Many capabilities are
+    no longer specified in OSLC 3.0 because they are part of the W3C Linked Data
     Platform 1.0 [[LDP]]. Servers can continue to support both 2.0 and 3.0
     capabilities for backwards compatibility with 2.0 clients.</p>
+
+<p>Some capabilities are in both OSLC 2.0 and OSLC 3.0, but their
+    implementation has changed. One example is Resource Preview
+    [[OSLCPreview3]].</p>
 
 <p>Note that the required resource representations have changed. RDF/XML and
     OSLC JSON representations are not required. Turtle [[turtle]] and JSON-LD
@@ -163,19 +182,20 @@
   <td>Resource Paging</td>
   <td>MAY</td>
   <td>MAY</td>
-  <td>Paging is defined by the LDP Paging specification (TODO: add link)</td>
+  <td>Paging in OSLC 3.0 will use Linked Data Platform Paging 1.0 [[LDPPaging]]</td>
 </tr>
 <tr>
   <td>Partial Resource Representations</td>
   <td>MAY / MUST</td>
   <td>Not&nbsp;specified</td>
-  <td><code>oslc.properties</code> is not defined in OSLC 3.0.</td>
+  <td><code>oslc.properties</code> is not specified in OSLC 3.0.</td>
 </tr>
 <tr>
   <td>Partial Update</td>
   <td>MAY</td>
   <td>Not&nbsp;specified</td>
-  <td>Partial update is not defined in OSLC 3.0.</td>
+  <td>Partial update is not specified in OSLC 3.0. It will be replaced with
+      the Linked Data Patch Format [[LDPatch]].</td>
 </tr>
 <tr>
   <td>Service Provider Resources</td>
@@ -199,7 +219,7 @@
   <td>Query Syntax</td>
   <td>MUST</td>
   <td>Not&nbsp;specified</td>
-  <td>Query syntax is not part of OSLC 3.0.</td>
+  <td>Query syntax is not specified in OSLC 3.0.</td>
 </tr>
 <tr>
   <td>Delegated UI Dialogs</td>
