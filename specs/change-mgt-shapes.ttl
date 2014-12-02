@@ -182,7 +182,6 @@
         oslc:propertyDefinition  dcterms:contributor ;
         oslc:range               foaf:Person ;
         oslc:representation      oslc:Either ;
-        oslc:valueShape          <http://example.com/oslc/shapes/Person> ;
         oslc:valueType           oslc:AnyResource ;
         dcterms:description      "The person(s) who are responsible for the work needed to complete the change request (reference: Dublin Core). It is likely that the target resource will be a <code>foaf:Person</code> but that is not necessarily the case."^^rdf:XMLLiteral .
 
@@ -200,7 +199,6 @@
         oslc:propertyDefinition  dcterms:creator ;
         oslc:range               foaf:Person ;
         oslc:representation      oslc:Either ;
-        oslc:valueShape          <http://example.com/oslc/shapes/Person> ;
         oslc:valueType           oslc:AnyResource ;
         dcterms:description      "Creator or creators of resource (reference: Dublin Core). It is likely that the target resource will be a <code>foaf:Person</code> but that is not necessarily the case."^^rdf:XMLLiteral .
 
