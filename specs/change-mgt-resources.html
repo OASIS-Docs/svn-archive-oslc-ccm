@@ -83,7 +83,7 @@
 </script>
 <link rel="stylesheet" type="text/css" href="table-styles.css">
 <link rel="stylesheet" type="text/css" href="definition-styles.css">
-<title>Open Services for Lifecycle Collaboration Change Management Resources 3.0</title>
+<title>OSLC Change Management Resources 3.0</title>
 </head>
 <body>
 <section id="abstract">
@@ -137,7 +137,6 @@
 <ul>
 <li>oslc_rm : <code>http://open-services.net/ns/rm#</code> (Reference: OSLC RM)</li>
 <li>oslc_qm : <code>http://open-services.net/ns/qm#</code> (Reference: OSLC QM)</li>
-<li>oslc_scm : <code>http://open-services.net/ns/scm#</code> (Reference: OSLC SCM)</li>
 </ul>
 </section>
 
@@ -158,10 +157,13 @@
 <p>A software or product defect. Used by Quality Management tools to report
     defects in testing.</p>
 
-<ul>
-<li><strong>Name:</strong> <code>Defect</code></li>
-<li><strong>Type URI</strong> <code>http://open-services.net/ns/cm#Defect</code></li>
-</ul>
+<div title='Shape for oslc_cm:Defect' 
+        data-include='change-mgt-shapes.ttl#Defect' 
+        data-oninclude='shapeToSpec' 
+        data-include-sync='true' 
+        data-include-replace='true' 
+        data-include-format='html'></div>
+
 </section>
 
 <section id="enhancement">
@@ -169,10 +171,13 @@
 
 <p>A request for new functionality.</p>
 
-<ul>
-<li><strong>Name:</strong> <code>Enhancement</code></li>
-<li><strong>Type URI</strong> <code>http://open-services.net/ns/cm#Enhancement</code></li>
-</ul>
+<div title='Shape for oslc_cm:Enhancement' 
+        data-include='change-mgt-shapes.ttl#Enhancement' 
+        data-oninclude='shapeToSpec' 
+        data-include-sync='true' 
+        data-include-replace='true' 
+        data-include-format='html'></div>
+
 </section>
 
 <section id="reviewtask">
@@ -184,10 +189,13 @@
         request and approve changes to requirements</a>, or it might be used by
     Quality Management tools to review test plans and test cases.</p>
 
-<ul>
-<li><strong>Name:</strong> <code>ReviewTask</code></li>
-<li><strong>Type URI</strong> <code>http://open-services.net/ns/cm#ReviewTask</code></li>
-</ul>
+<div title='Shape for oslc_cm:ReviewTask' 
+        data-include='change-mgt-shapes.ttl#ReviewTask' 
+        data-oninclude='shapeToSpec' 
+        data-include-sync='true' 
+        data-include-replace='true' 
+        data-include-format='html'></div>
+
 </section>
 
 <section id="task">
@@ -197,10 +205,13 @@
     Quality Management tool that create tasks to write test plans and test
     cases is one example.</p>
 
-<ul>
-<li><strong>Name:</strong> <code>Task</code></li>
-<li><strong>Type URI</strong> <code>http://open-services.net/ns/cm#Task</code></li>
-</ul>
+<div title='Shape for oslc_cm:Task' 
+        data-include='change-mgt-shapes.ttl#Task' 
+        data-oninclude='shapeToSpec' 
+        data-include-sync='true' 
+        data-include-replace='true' 
+        data-include-format='html'></div>
+
 </section>
 
 <section id="changerequest">
@@ -221,354 +232,6 @@
 <li><strong>Name:</strong> <code>ChangeRequest</code></li>
 <li><strong>Type URI</strong> <code>http://open-services.net/ns/cm#ChangeRequest</code></li>
 </ul>
-
-<table class="ruled">
-<thead>
-<tr>
-  <th><strong>Prefixed Name</strong></th>
-  <th><strong>Occurs</strong></th>
-  <th><strong>Read-only</strong></th>
-  <th><strong>Value-type</strong></th>
-  <th><strong>Represen-tation</strong></th>
-  <th><strong>Range</strong></th>
-  <th><strong>Description</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-  <td><strong>OSLC Core:</strong> Common Properties</td>
-  <td></td>
-  <td></td>
-  <td></td>
-  <td></td>
-  <td></td>
-  <td></td>
-</tr>
-<tr>
-  <td>oslc:shortTitle</td>
-  <td>zero-or-one</td>
-  <td>unspecified</td>
-  <td>XMLLiteral</td>
-  <td>n/a</td>
-  <td>n/a</td>
-  <td>Short name identifying a resource, often used as an abbreviated
-      identifier for presentation to end-users. SHOULD include only content
-      that is valid inside an XHTML &lt;span&gt; element.</td>
-</tr>
-<tr>
-  <td>dcterms:description</td>
-  <td>zero-or-one</td>
-  <td>unspecified</td>
-  <td>XMLLiteral</td>
-  <td>n/a</td>
-  <td>n/a</td>
-  <td>Descriptive text (reference: Dublin Core) about resource represented as
-      rich text in XHTML content. SHOULD include only content that is valid and
-      suitable inside an XHTML &lt;div&gt; element.</td>
-</tr>
-<tr>
-  <td>dcterms:title</td>
-  <td>exactly-one</td>
-  <td>unspecified</td>
-  <td>XMLLiteral</td>
-  <td>n/a</td>
-  <td>n/a</td>
-  <td>Title (reference: Dublin Core) or often a single line summary of the
-      resource represented as rich text in XHTML content. SHOULD include only
-      content that is valid and suitable inside an XHTML &lt;div&gt;
-      element.</td>
-</tr>
-<tr>
-  <td>dcterms:identifier</td>
-  <td>exactly-one</td>
-  <td>True</td>
-  <td>String</td>
-  <td>n/a</td>
-  <td>n/a</td>
-  <td>A unique identifier for a resource. Assigned by the service provider when
-      a resource is created. Not intended for end-user display.</td>
-</tr>
-<tr>
-  <td>dcterms:subject</td>
-  <td>zero-or-many</td>
-  <td>False</td>
-  <td>String</td>
-  <td>n/a</td>
-  <td>n/a</td>
-  <td>Tag or keyword for a resource. Each occurrence of a dcterms:subject
-      property denotes an additional tag for the resource.</td>
-</tr>
-<tr>
-  <td>dcterms:creator</td>
-  <td>zero-or-many</td>
-  <td>unspecified</td>
-  <td>Either Resource or Local Resource</td>
-  <td>Either Reference or Inline</td>
-  <td><code style="white-space: pre;">any</code></td>
-  <td>Creator or creators of resource (reference: Dublin Core). It is likely
-      that the target resource will be a <a
-              href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixA#foaf_Person_Resource">
-          <code>foaf:Person</code> </a> but that is not necessarily the
-      case.</td>
-</tr>
-<tr>
-  <td>dcterms:contributor</td>
-  <td>zero-or-many</td>
-  <td>unspecified</td>
-  <td>Either Resource or Local Resource</td>
-  <td>Either Reference or Inline</td>
-  <td><code style="white-space: pre;">any</code></td>
-  <td>The person(s) who are responsible for the work needed to complete the
-      change request (reference: Dublin Core). It is likely that the target
-      resource will be a <a
-              href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixA#foaf_Person_Resource">
-          <code>foaf:Person</code> </a> but that is not necessarily the
-      case.</td>
-</tr>
-<tr>
-  <td>dcterms:created</td>
-  <td>zero-or-one</td>
-  <td>True</td>
-  <td>DateTime</td>
-  <td>n/a</td>
-  <td>n/a</td>
-  <td>Timestamp of resource creation (reference: Dublin Core).</td>
-</tr>
-<tr>
-  <td>dcterms:modified</td>
-  <td>zero-or-one</td>
-  <td>True</td>
-  <td>DateTime</td>
-  <td>n/a</td>
-  <td>n/a</td>
-  <td>Timestamp last latest resource modification (reference: Dublin Core).</td>
-</tr>
-<tr>
-  <td>rdf:type</td>
-  <td>zero-or-many</td>
-  <td>unspecified</td>
-  <td>Resource</td>
-  <td>Reference</td>
-  <td>n/a</td>
-  <td>The resource type URIs. One of at least has the value of
-      <code>http://open-services.net/ns/cm#ChangeRequest</code></td>
-</tr>
-<tr>
-  <td>oslc:serviceProvider</td>
-  <td>zero-or-many</td>
-  <td>unspecified</td>
-  <td>Resource</td>
-  <td>Reference</td>
-  <td><a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Service_Provider_Resources"><code style="white-space: pre;">oslc
-:ServiceProvider</code></a></td>
-  <td>The scope of a resource is a URI for the resource’s OSLC Service Provider.</td>
-</tr>
-<tr>
-  <td>oslc:instanceShape</td>
-  <td>zero-or-one</td>
-  <td>unspecified</td>
-  <td>Resource</td>
-  <td>Reference</td>
-  <td><a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixA#oslc_ResourceShape_Resource"> <code style="white-space: pre;">oslc
-:ResourceShape</code> </a></td>
-  <td>Resource Shape that provides hints as to resource property value-types
-      and allowed values.</td>
-</tr>
-<tr>
-  <td>oslc:discussedBy</td>
-  <td>zero-or-one</td>
-  <td>unspecified</td>
-  <td>Resource</td>
-  <td>Either</td>
-  <td><a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixA#oslc_Discussion_Resource"> <code style="white-space: pre;">oslc
-:Discussion</code> </a></td>
-  <td>A series of notes and comments about this change request.</td>
-</tr>
-<tr>
-  <td><strong>Prefixed Name</strong></td>
-  <td><strong>Occurs</strong></td>
-  <td><strong>Read-only</strong></td>
-  <td><strong>Value-type</strong></td>
-  <td><strong>Representation</strong></td>
-  <td><strong>Range</strong></td>
-  <td><strong>Description</strong></td>
-</tr>
-<tr>
-  <td><strong>OSLC CM:</strong> Start of additional properties</td>
-  <td></td>
-  <td></td>
-  <td></td>
-  <td></td>
-  <td></td>
-  <td></td>
-</tr>
-<tr>
-  <td>oslc_cm:closeDate</td>
-  <td>zero-or-one</td>
-  <td>true</td>
-  <td>DateTime</td>
-  <td>n/a</td>
-  <td>n/a</td>
-  <td>The date at which no further activity or work is intended to be conducted.</td>
-</tr>
-<tr>
-  <td>oslc_cm:state</td>
-  <td>zero-or-many</td>
-  <td>false</td>
-  <td>Resource</td>
-  <td>Reference</td>
-  <td><a href="#Resource_State"><code style="white-space: pre;">oslc_cm
-:State</code></a></td>
-  <td>Used to indicate the status of the change request. This property is
-      read-only, but can be changed using actions.</td>
-</tr>
-<tr>
-  <td>oslc_cm:action</td>
-  <td>zero-or-many</td>
-  <td>true</td>
-  <td>Resource</td>
-  <td>Either</td>
-  <td><code style="white-space: pre;">oslc_cm:Action</code></a></td>
-  <td>An action to change the state of this ChangeRequest.</td>
-</tr>
-<tr>
-  <td>oslc_cm:priority</td>
-  <td>at-most-one</td>
-  <td>false</td>
-  <td>Resource</td>
-  <td>Either</td>
-  <td><a href="#Resource_Priority"><code style="white-space: pre;">oslc_cm
-:Priority</code></a></td>
-  <td>Priority of this ChangeRequest</td>
-</tr>
-<tr>
-  <td>oslc_cm:severity</td>
-  <td>at-most-one</td>
-  <td>false</td>
-  <td>Resource</td>
-  <td>Either</td>
-  <td><a href="#Resource_Severity"><code style="white-space: pre;">oslc_cm
-:Severity</code></a></td>
-  <td>Severity or criticality of ChangeRequest</td>
-</tr>
-<tr>
-  <td>oslc_cm:attachment</td>
-  <td>zero-or-many</td>
-  <td>true</td>
-  <td>Resource</td>
-  <td>Reference</td>
-  <td>Resource</td>
-  <td>Multi-valued property of attachments associated with the Change Request.</td>
-</tr>
-<tr>
-  <td><strong>Prefixed Name</strong></td>
-  <td><strong>Occurs</strong></td>
-  <td><strong>Read-only</strong></td>
-  <td><strong>Value-type</strong></td>
-  <td><strong>Representation</strong></td>
-  <td><strong>Range</strong></td>
-  <td><strong>Description</strong></td>
-</tr>
-<tr>
-  <td><strong>Relationship properties:</strong> This grouping of properties are
-      used to identify relationships between resources managed by other OSLC
-      Service Providers</td>
-  <td></td>
-  <td></td>
-  <td></td>
-  <td></td>
-  <td></td>
-  <td></td>
-</tr>
-<tr>
-  <td>oslc_cm:relatedChangeRequest</td>
-  <td>zero-or-many</td>
-  <td>False</td>
-  <td>Resource</td>
-  <td>Reference</td>
-  <td><code style="white-space: pre;">any</code></td>
-  <td>This relationship is loosely coupled and has no specific meaning. It is
-      likely that the target resource will be an <a
-              href="#Resource_ChangeRequest"><code>oslc_cm:ChangeRequest</code></a>
-          but that is not necessarily the case.</td>
-</tr>
-<tr>
-  <td>oslc_cm:affectsPlanItem</td>
-  <td>zero-or-many</td>
-  <td>False</td>
-  <td>Resource</td>
-  <td>Reference</td>
-  <td><code style="white-space: pre;">any</code></td>
-  <td>Change request affects a plan item. It is likely that the target resource
-      will be an <a
-              href="#Resource_ChangeRequest"><code>oslc_cm:ChangeRequest</code></a>
-          but that is not necessarily the case.</td>
-</tr>
-<tr>
-  <td>oslc_cm:affectedByDefect</td>
-  <td>zero-or-many</td>
-  <td>False</td>
-  <td>Resource</td>
-  <td>Reference</td>
-  <td><code style="white-space: pre;">any</code></td>
-  <td>Change request is affected by a reported defect. It is likely that the
-      target resource will be an <a
-              href="#Resource_ChangeRequest"><code>oslc_cm:ChangeRequest</code></a>
-          but that is not necessarily the case.</td>
-</tr>
-<tr>
-  <td>oslc_cm:tracksRequirement</td>
-  <td>zero-or-many</td>
-  <td>False</td>
-  <td>Resource</td>
-  <td>Reference</td>
-  <td><code style="white-space: pre;">any</code></td>
-  <td>Tracks the associated Requirement or Requirement ChangeSet resources. It
-      is likely that the target resource will be an <a
-              href="http://open-services.net/bin/view/Main/RmSpecificationV2#Resource_Requirement"><code>oslc_rm:Requirement</code></a>
-          but that is not necessarily the case.</td>
-</tr>
-<tr>
-  <td>oslc_cm:implementsRequirement</td>
-  <td>zero-or-many</td>
-  <td>False</td>
-  <td>Resource</td>
-  <td>Reference</td>
-  <td><code style="white-space: pre;">any</code></td>
-  <td>Implements associated Requirement. It is likely that the target resource
-      will be an <a
-              href="http://open-services.net/bin/view/Main/RmSpecificationV2#Resource_Requirement"><code>oslc_rm:Requirement</code></a>
-          but that is not necessarily the case.</td>
-</tr>
-<tr>
-  <td>oslc_cm:affectsRequirement</td>
-  <td>zero-or-many</td>
-  <td>False</td>
-  <td>Resource</td>
-  <td>Reference</td>
-  <td><code style="white-space: pre;">any</code></td>
-  <td>Change request affecting a Requirement. It is likely that the target
-      resource will be an <a
-              href="http://open-services.net/bin/view/Main/RmSpecificationV2#Resource_Requirement"><code>oslc_rm:Requirement</code></a>
-          but that is not necessarily the case.</td>
-</tr>
-<tr>
-  <td>oslc_cm:tracksChangeSet</td>
-  <td>zero-or-many</td>
-  <td>False</td>
-  <td>Resource</td>
-  <td>Reference</td>
-  <td><code style="white-space: pre;">any</code></td>
-  <td>Tracks SCM change set resource. It is likely that the target resource
-      will be an <a
-              href="http://open-services.net/bin/view/Main/ScmSpecV1#ChangeSet"><code>oslc_scm:ChangeSet</code></a>
-          but that is not necessarily the case.</td>
-</tr>
-</tbody>
-</table>
-
-<p><strong>NEEDS UPDATE</strong>: Is oslc_cm:affectedByDefect an inverse of oslc_cm:affectsPlanItem? Should one be removed?</p>
-
 <p>Naming convention for relationship properties follows this pattern:</p>
 
 <ul>
