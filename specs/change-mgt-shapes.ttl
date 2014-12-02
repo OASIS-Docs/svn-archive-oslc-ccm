@@ -23,7 +23,6 @@
             <#modified>,
             <#priority>,
             <#relatedChangeRequest>,
-            <#serviceProvider>,
             <#severity>,
             <#shortTitle>,
             <#state>,
@@ -53,7 +52,6 @@
             <#modified>,
             <#priority>,
             <#relatedChangeRequest>,
-            <#serviceProvider>,
             <#shortTitle>,
             <#state>,
             <#subject>,
@@ -82,7 +80,6 @@
             <#modified>,
             <#priority>,
             <#relatedChangeRequest>,
-            <#serviceProvider>,
             <#shortTitle>,
             <#state>,
             <#subject>,
@@ -111,7 +108,6 @@
             <#modified>,
             <#priority>,
             <#relatedChangeRequest>,
-            <#serviceProvider>,
             <#shortTitle>,
             <#state>,
             <#subject>,
@@ -271,15 +267,6 @@
         oslc:valueType           oslc:Resource ;
         dcterms:description      "This relationship is loosely coupled and has no specific meaning."^^rdf:XMLLiteral ;
         dcterms:title            "Related ChangeRequest" .
-
-<#serviceProvider>  a            oslc:Property ;
-        oslc:name                "serviceProvider" ;
-        oslc:occurs              oslc:Zero-or-one ;
-        oslc:propertyDefinition  oslc:serviceProvider ;
-        oslc:range               oslc:ServiceProvider ;
-        oslc:representation      oslc:Reference ;
-        oslc:valueType           oslc:Resource ;
-        dcterms:description      "The scope of a resource is a URI for the resource’s OSLC Service Provider."^^rdf:XMLLiteral .
 
 <#severity>  a                   oslc:Property ;
         oslc:name                "severity" ;
