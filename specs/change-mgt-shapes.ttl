@@ -324,7 +324,6 @@
         oslc:name                "tracksChangeSet" ;
         oslc:occurs              oslc:Zero-or-many ;
         oslc:propertyDefinition  oslc_cm:tracksChangeSet ;
-        oslc:range               <http://open-services.net/ns/scm#ChangeSet> ;
         oslc:representation      oslc:Reference ;
         oslc:valueType           oslc:Resource ;
         dcterms:description      "Tracks SCM change set resource."^^rdf:XMLLiteral ;
