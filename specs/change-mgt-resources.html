@@ -148,8 +148,13 @@
             href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Defining_OSLC_Properties">OSLC
         Core - Defining OSLC Properties</a></p>
 
-<p><strong>NEEDS UPDATE</strong>: Define what properties belong to each type
-    and how the new OSLC-CM types relate to ChangeRequest.</p>
+<p>Naming convention for relationship properties follows this pattern:</p>
+
+<ul>
+<li><strong>related</strong> - Identifies a loose relationship between a Change Request and referenced resource. These relationships can be used to name associated resources managed by other service providers.</li>
+<li><strong>tracks</strong> - Identifies that a Change Request is used to track the lifecycle of referenced resource. From the CM tool perspective, these relationships can be used to track work that needs to be done for referenced resources.</li>
+<li><strong>affects</strong> - Indicates that the Change Request affects, has been predetermined to have impact, related resource. These property relationships can be used to understand the potential impact of referenced resources.</li>
+</ul>
 
 <section id="defect">
 <h3>Resource: Defect</h3>
@@ -169,8 +174,6 @@
 <section id="enhancement">
 <h3>Resource: Enhancement</h3>
 
-<p>A request for new functionality.</p>
-
 <div title='Shape for oslc_cm:Enhancement' 
         data-include='change-mgt-shapes.ttl#Enhancement' 
         data-oninclude='shapeToSpec' 
@@ -182,12 +185,6 @@
 
 <section id="reviewtask">
 <h3>Resource: ReviewTask</h3>
-
-<p>A request to make a changes and review the change. A review task can be used
-    by Requirement Management tools <a
-            href="http://open-services.net/wiki/change-management/Change-Management-of-Requirements/">to
-        request and approve changes to requirements</a>, or it might be used by
-    Quality Management tools to review test plans and test cases.</p>
 
 <div title='Shape for oslc_cm:ReviewTask' 
         data-include='change-mgt-shapes.ttl#ReviewTask' 
@@ -201,10 +198,6 @@
 <section id="task">
 <h3 id="resourcetask">Resource: Task</h3>
 
-<p>An executable and trackable activity. Tasks can be used in many context. A
-    Quality Management tool that create tasks to write test plans and test
-    cases is one example.</p>
-
 <div title='Shape for oslc_cm:Task' 
         data-include='change-mgt-shapes.ttl#Task' 
         data-oninclude='shapeToSpec' 
@@ -217,28 +210,19 @@
 <section id="changerequest">
 <h3 id="resourcechangerequestresource_changerequest">Resource: ChangeRequest</h3>
 
-<p>The Change Request resource is a single definition used to define many kinds
-    of change requests such as: defect, enhancement, task, bug, activity, etc.
-    There are a fair number of common properties between these different kinds
-    of change requests and can use some of the properties in the follow
-    definition to identify them.</p>
-
+<!-- TODO: Move this comment into a general section before defining each type -->
 <p>The Change Request resource properties are not limited to the ones defined
     in this specification, service providers may provide additional properties.
     It is recommended that any additional properties exist in their own unique
     namespace and not use the namespaces defined in these specifications.</p>
 
-<ul>
-<li><strong>Name:</strong> <code>ChangeRequest</code></li>
-<li><strong>Type URI</strong> <code>http://open-services.net/ns/cm#ChangeRequest</code></li>
-</ul>
-<p>Naming convention for relationship properties follows this pattern:</p>
+<div title='Shape for oslc_cm:ChangeRequest' 
+        data-include='change-mgt-shapes.ttl#ChangeRequest' 
+        data-oninclude='shapeToSpec' 
+        data-include-sync='true' 
+        data-include-replace='true' 
+        data-include-format='html'></div>
 
-<ul>
-<li><strong>related</strong> - Identifies a loose relationship between a Change Request and referenced resource. These relationships can be used to name associated resources managed by other service providers.</li>
-<li><strong>tracks</strong> - Identifies that a Change Request is used to track the lifecycle of referenced resource. From the CM tool perspective, these relationships can be used to track work that needs to be done for referenced resources.</li>
-<li><strong>affects</strong> - Indicates that the Change Request affects, has been predetermined to have impact, related resource. These property relationships can be used to understand the potential impact of referenced resources.</li>
-</ul>
 </section>
 
 <section id="state">
@@ -391,7 +375,7 @@
 @prefix skos: &lt;http://www.w3.org/2004/02/skos/core&gt; .
 
 &lt;http://example.com/bugs/2314&gt;
-   a oslc_cm:ChangeRequest ;
+   a oslc_cm:Defect ;
    dcterms:identifier "00002314" ;
    oslc:shortTitle "Bug 2314" ;
    dcterms:title "Invalid installation instructions" ;

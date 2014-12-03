@@ -4,9 +4,37 @@
 @prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 
-<#Defect>  a            oslc:ResourceShape ;
-        oslc:describes  oslc_cm:Defect ;
-        dcterms:title   "Defect" ;
+<#ChangeRequest>  a     oslc:ResourceShape ;
+        oslc:describes  oslc_cm:ChangeRequest ;
+        dcterms:title   "A general type for a records in a Change Management system that aren't defects, enhancements, or tasks." ;
+        oslc:property
+            <#action>,
+            <#affectsPlanItem>,
+            <#affectsRequirement>,
+            <#attachment>,
+            <#closeDate>,
+            <#contributor>,
+            <#created>,
+            <#creator>,
+            <#description>,
+            <#discussedBy>,
+            <#identifier>,
+            <#instanceShape>,
+            <#modified>,
+            <#priority>,
+            <#relatedChangeRequest>,
+            <#shortTitle>,
+            <#state>,
+            <#subject>,
+            <#title>,
+            <#tracksChangeSet>,
+            <#type>
+        .
+
+<#Defect>  a                 oslc:ResourceShape ;
+        oslc:describes       oslc_cm:Defect ;
+        dcterms:title        "A software or product defect." ;
+        dcterms:description  "Used by Quality Management tools to report defects in testing." ;
         oslc:property
             <#action>,
             <#affectsPlanItem>,
@@ -34,7 +62,7 @@
 
 <#Enhancement>  a       oslc:ResourceShape ;
         oslc:describes  oslc_cm:Enhancement ;
-        dcterms:title   "Enhancement" ;
+        dcterms:title   "A request for new functionality." ;
         oslc:property
             <#action>,
             <#affectsPlanItem>,
@@ -60,10 +88,10 @@
             <#type>
         .
 
-<#ReviewTask>
-        a               oslc:ResourceShape ;
-        oslc:describes  oslc_cm:ReviewTask ;
-        dcterms:title   "ReviewTask" ;
+<#ReviewTask>  a             oslc:ResourceShape ;
+        oslc:describes       oslc_cm:ReviewTask ;
+        dcterms:title        "A request to make a changes and review the change." ;
+        dcterms:description  "A review task can be used by Requirement Management tools to request and approve changes to requirements, or it might be used by Quality Management tools to review test plans and test cases." ;
         oslc:property
             <#action>,
             <#affectsPlanItem>,
@@ -89,9 +117,10 @@
             <#type>
         .
 
-<#Task>  a              oslc:ResourceShape ;
-        oslc:describes  oslc_cm:Task ;
-        dcterms:title   "Task" ;
+<#Task>  a                   oslc:ResourceShape ;
+        oslc:describes       oslc_cm:Task ;
+        dcterms:title        "An executable and trackable activity." ;
+        dcterms:description  "Tasks can be used in many context. A Quality Management tool that creates tasks to write test plans and test cases is one example." ;
         oslc:property
             <#action>,
             <#affectsPlanItem>,
@@ -145,8 +174,7 @@
         dcterms:description      "Change request affects plan item."^^rdf:XMLLiteral ;
         dcterms:title            "Affects PlanItem" .
 
-<#affectsRequirement>
-        a                        oslc:Property ;
+<#affectsRequirement>  a         oslc:Property ;
         oslc:name                "affectsRequirement" ;
         oslc:occurs              oslc:Zero-or-many ;
         oslc:propertyDefinition  oslc_cm:affectsRequirement ;
@@ -222,8 +250,7 @@
         oslc:valueType           <http://www.w3.org/2001/XMLSchema#string> ;
         dcterms:description      "A unique identifier for a resource. Assigned by the service provider when a resource is created. Not intended for end-user display."^^rdf:XMLLiteral .
 
-<#implementsRequirement>
-        a                        oslc:Property ;
+<#implementsRequirement>  a      oslc:Property ;
         oslc:name                "implementsRequirement" ;
         oslc:occurs              oslc:Zero-or-many ;
         oslc:propertyDefinition  oslc_cm:implementsRequirement ;
@@ -258,8 +285,7 @@
         oslc:valueType           oslc:Resource ;
         dcterms:description      "Priority of this change request."^^rdf:XMLLiteral .
 
-<#relatedChangeRequest>
-        a                        oslc:Property ;
+<#relatedChangeRequest>  a       oslc:Property ;
         oslc:name                "relatedChangeRequest" ;
         oslc:occurs              oslc:Zero-or-many ;
         oslc:propertyDefinition  oslc_cm:relatedChangeRequest ;
