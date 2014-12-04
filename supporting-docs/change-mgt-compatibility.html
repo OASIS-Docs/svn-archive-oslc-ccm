@@ -77,8 +77,8 @@
               publisher:  "open-services.net",
           },
           "OSLCCore3": {
-              title:    "OSLC Core Overview v3.0",
-              href:     "http://tools.oasis-open.org/version-control/browse/wsvn/oslc-core/specs/oslc-core-overview-v3.html",
+              title:    "OSLC Core 3.0",
+              href:     "http://tools.oasis-open.org/version-control/browse/wsvn/oslc-core/specs/oslc-core-v3.html",
               authors:  [ "Steve Speicher" ],
               publisher:  "OASIS",
           },
@@ -139,161 +139,9 @@
 
 <section id="compliance" class="informative">
 <h2>Compliance</h2>
-<p>The table below catalogs the conformance level of capabilities in OSLC
-    Change Management 2.0 and OSLC Change Management 3.0. <strong>It is not a
+<p>The table in OSLC Core Compatibility 3.0 [[OSLCCompat3]] summarizes changes based on the conformance level of capabilities in 
+  typical OSLC Core 2.0 based specifications and OSLC Change Management 3.0. <strong>It is not a
         complete list of all differences.</strong></p>
-    
-<p>Many capabilities are
-    no longer specified in OSLC 3.0 because they are part of the W3C Linked Data
-    Platform 1.0 [[LDP]]. Servers can continue to support both 2.0 and 3.0
-    capabilities for backwards compatibility with 2.0 clients.</p>
-
-<p>Some capabilities are in both OSLC 2.0 and OSLC 3.0, but their
-    implementation has changed. One example is Resource Preview
-    [[OSLCPreview3]].</p>
-
-<p>Note that the required resource representations have changed. RDF/XML and
-    OSLC JSON representations are not required. Turtle [[turtle]] and JSON-LD
-    [[JSON-LD]] are required instead.</p>
-
-<table class="ruled">
-<thead>
-<tr>
-  <th>Requirement</th>
-  <th>OSLC-CM 2.0 Level</th>
-  <th>OSLC-CM 3.0 Level</th>
-  <th>Comment</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-  <td>Unknown properties and content</td>
-  <td>MAY / MUST</td>
-  <td><span class="changed">MUST</span></td>
-  <td>Unknown properties and content MUST NOT be ignored by servers or clients [[LDP]].</td>
-</tr>
-<tr>
-  <td>Resource Operations</td>
-  <td>MUST</td>
-  <td>MUST</td>
-  <td>Resource operations are defined by [[LDP]].</td>
-</tr>
-<tr>
-  <td>Resource Paging</td>
-  <td>MAY</td>
-  <td>MAY</td>
-  <td>Paging in OSLC 3.0 will use Linked Data Platform Paging 1.0 [[LDPPaging]]</td>
-</tr>
-<tr>
-  <td>Partial Resource Representations</td>
-  <td>MAY / MUST</td>
-  <td>Not&nbsp;specified</td>
-  <td><code>oslc.properties</code> is not specified in OSLC 3.0.</td>
-</tr>
-<tr>
-  <td>Partial Update</td>
-  <td>MAY</td>
-  <td>Not&nbsp;specified</td>
-  <td>Partial update is not specified in OSLC 3.0. It will be replaced with
-      the Linked Data Patch Format [[LDPatch]].</td>
-</tr>
-<tr>
-  <td>Service Provider Resources</td>
-  <td>MAY / MUST</td>
-  <td>Not&nbsp;specified</td>
-  <td>Service provider resources are now simply LDP containers [[LDP]].</td>
-</tr>
-<tr>
-  <td>Creation Factories</td>
-  <td>MUST</td>
-  <td>Not&nbsp;specified</td>
-  <td>Creation factories are now simply LDP containers [[LDP]].</td>
-</tr>
-<tr>
-  <td>Query Capabilities</td>
-  <td>MUST</td>
-  <td>Not&nbsp;specified</td>
-  <td>Query capabilities are now simply LDP containers [[LDP]].</td>
-</tr>
-<tr>
-  <td>Query Syntax</td>
-  <td>MUST</td>
-  <td>Not&nbsp;specified</td>
-  <td>Query syntax is not specified in OSLC 3.0.</td>
-</tr>
-<tr>
-  <td>Delegated UI Dialogs</td>
-  <td>MUST</td>
-  <td>MAY</td>
-  <td>Dialogs are no longer required. It's a capability providers MAY
-      implement, however.</td>
-</tr>
-<tr>
-  <td>UI Preview</td>
-  <td>SHOULD</td>
-  <td>SHOULD</td>
-  <td>The mechanics of resource previews have changed in 3.0 [[OSLCPreview3]].</td>
-</tr>
-<tr>
-  <td>HTTP Basic Authentication</td>
-  <td>MAY</td>
-  <td>TBD</td>
-  <td>Evaluating requirements for authentication in OSLC 3.0.</td>
-</tr>
-<tr>
-  <td>OAuth Authentication</td>
-  <td>SHOULD</td>
-  <td>TBD</td>
-  <td>Evaluating requirements for authentication in OSLC 3.0.</td>
-</tr>
-<tr>
-  <td>Error Responses</td>
-  <td>MAY</td>
-  <td>MAY</td>
-  <td>OSLC Services MAY provide error responses using Core defined error formats</td>
-</tr>
-<tr>
-  <td>RDF/XML Representations</td>
-  <td>MUST / SHOULD</td>
-  <td>Not&nbsp;specified</td>
-  <td>XML and RDF/XML are not mentioned in OSLC 3.0. Servers can continue to support
-      RDF/XML for backwards compatibility.</td>
-</tr>
-<tr>
-  <td>XML Representations</td>
-  <td>MUST</td>
-  <td>Not&nbsp;specified</td>
-  <td>XML and RDF/XML are not mentioned in OSLC 3.0. Servers can continue to support
-      XML for backwards compatibility.</td>
-</tr>
-<tr>
-  <td>OSLC 2.0 JSON Representations</td>
-  <td>MUST</td>
-  <td>Not&nbsp;specified</td>
-  <td>The OSLC-specific JSON representation is not specified in OSLC 3.0.
-      Instead, JSON-LD is REQUIRED in OSLC 3.0. Servers can continue to support
-      the OSLC JSON format for backwards compatibility.</td>
-</tr>
-<tr>
-  <td>Turtle Representations</td>
-  <td>Not&nbsp;specified</td>
-  <td>MUST</td>
-  <td>Turtle is REQUIRED [[LDP]].</td>
-</tr>
-<tr>
-  <td>JSON-LD Representations</td>
-  <td>Not&nbsp;specified</td>
-  <td>MUST</td>
-  <td>JSON-LD is REQUIRED [[LDP]].</td>
-</tr>
-<tr>
-  <td>HTML Representations</td>
-  <td>SHOULD</td>
-  <td>SHOULD</td>
-  <td>OSLC services SHOULD provide HTML representations for HTTP GET requests</td>
-</tr>
-</tbody>
-</table>
 </section>
 
 <section id="deprecatedTerms" class="informative">
