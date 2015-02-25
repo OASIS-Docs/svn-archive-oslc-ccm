@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html xmlns='http://www.w3.org/1999/xhtml'>
 <head>
 <meta charset='utf-8'>
 <title>OSLC Configuration Management</title>
@@ -35,9 +35,9 @@
       // if this is a LCWD, uncomment and set the end of its review period
       // lcEnd: "2009-08-05",
 
-      // editors, add as many as you like
+      // chairs and editors, add as many as you like
       // only "name" is required
-      editors:  [
+	  editors:  [
           {
               name:       "Nick Crossley"
           ,   mailto:     "ncrossley@us.ibm.com"
@@ -56,27 +56,35 @@
       namespaces : [ { href: "http://open-services.net/ns/config#"} ],
 
       // name (without the @w3c.org) of the public mailing to which comments are due
-      wgPublicList: "oslc-ccm",
+      wgPublicList: "oslc-ccm@lists.oasis-open.org",
  };
 </script>
 </head>
 <body>
 <section id='abstract'>
-  <p>This document defines an RDF vocabulary and a set of REST APIs for configuration management of linked data resources from multiple domains.</p>
+  <p>OSLC Configuration Management defines an RDF vocabulary and a set of REST APIs for managing versions and configurations
+    of linked data resources from multiple domains.</p>
+</section>
+<section id="toc"></section>
+<hr>
+<section id='sotd'>Editor's working draft.</section>
+</section>
+<section id='intro' class='informative'>
   <p>Capabilities include:</p>
   <ul>
     <li>Create and update cross-domain or <em>global</em> configurations</li>
     <li>Add configurations (global, or local to a tool or domain) as contributions to a global configuration</li>
     <li>Identify the version of a given resource within the context of a configuration (global or local)</li>
-    <li>Establish a baseline (snapshot) of a global configuration</li>
+    <li>Establish a baseline of a global configuration</li>
   </ul>
-  <p>The specification allows but does not mandate creation and updating of configurations local to a tool or domain.</p>
-  <p>The specification allows but does not mandate capabilities for creation, deletion, and other management of versions of resources other than configurations themselves.</p>
+  <p>The specification:</p>
+  <ul>
+    <li> defines RDF representations of configurations and versioned resources</li>
+    <li>The specification allows but does not mandate creation and updating of configurations local to a tool or domain</li>
+    <li>The specification allows but does not mandate capabilities for creation, deletion, and other management of versions of resources other than configurations themselves.</li>
+  </ul>
   <p>While the scope of this specification does not include all of ITIL or IT Service Management, a configuration as defined by this specification shall be able to contain or reference a set of Configuration Items (CIs) and their specific versions, and hence participate in the Identification, Control, and Monitoring activities of ITIL.</p>
 </section>
-<section id="toc"></section>
-<hr>
-<section id='sotd'>Editor's working draft.</section>
 <section id="notation">
   <h2>Notation and Conventions</h2>
   <p>The key words &#8220;MUST&#8221;, &#8220;MUST NOT&#8221;, &#8220;REQUIRED&#8221;, &#8220;SHALL&#8221;, &#8220;SHALL NOT&#8221;, &#8220;SHOULD&#8221;, &#8220;SHOULD NOT&#8221;, &#8220;RECOMMENDED&#8221;, &#8220;MAY&#8221;, and &#8220;OPTIONAL&#8221; in this document are to be interpreted as described in <a href="http://www.ietf.org/rfc/rfc2119.txt">RFC&#8211;2119</a>. This document is a mixture of normative and informative text.</p>
@@ -110,7 +118,7 @@
 <section id='compatibility'>
   <h2>Compatibility with Other Standards</h2>
   <p>Configuration Management providers MUST provide a single <a href="http://www.w3.org/TR/ldp/#ldpc">Linked Data Platform Container</a> for all components in that provider.</p>
-  <p>Configuration Management providers MUST provide one  <a href="http://www.w3.org/TR/ldp/#ldpc">Linked Data Platform Container</a> for each component, containing the configurations of that component.  </p>
+  <p>Configuration Management providers MUST provide one <a href="http://www.w3.org/TR/ldp/#ldpc">Linked Data Platform Container</a> for each component, containing the configurations of that component. </p>
   <p>All other Configuration Management resources SHOULD be compliant with the <a href="http://www.w3.org/TR/ldp/">Linked Data Platform 1.0</a>.</p>
 </section>
 <section id='namespaces'>
@@ -174,7 +182,7 @@
   <h2>Vocabulary</h2>
   <p>Classes - <a href="#Class_Component">Component</a>, <a href="#Class_Configuration">Configuration</a>, <a href="#Class_ConfigurationMatch">ConfigurationMatch</a>, <a href="#Class_Contribution">Contribution</a>, <a href="#Class_Selections">Selections</a>, <a href="#Class_VersionResource">VersionResource</a></p>
   <p>Properties - <code>accepts</code>, <code>acceptedBy</code>, <code>actions</code>, <code>component</code>, <code>configuration</code>, <code>contribution</code>, <code>contributionOrder</code>, <code>selections</code>, <code>selects</code>, <code>immutable</code>, <code>matchOrder</code>, <code>versionId</code></p>
-  <p>Individuals - <code>AllMAtches</code>, <code>FirstMatch</code>  </p>
+  <p>Individuals - <code>AllMAtches</code>, <code>FirstMatch</code> </p>
   <h2>Shapes</h2>
   <h3>Configuration Item and Version Resource</h3>
   <p>Resources of any type may appear as configuration items - resources that appear as members of configurations or change sets. Configuration items MAY have any of the common properties shown above, and MAY have any other properties. Configuration items that represent versions of a concept resource MUST have an <code>rdf:type</code> triple whose subject is the version resource URI and who object is <code>oslc_config:VersionResource</code>, and a single <code>dcterms:isVersionOf</code> triple whose subject is the version resource and whose object is the concept resource.</p>
@@ -247,7 +255,7 @@
       <td>ConfigurationMatch</td>
       <td>Inline</td>
       <td>A URI used as the subject for triples identifying one match for a configuration of a component containing this resource. Triples with this predicate are returned only when a concept resource is requested in a configuration context, and the request includes the header<br>
-          <code>Prefer: return=representation; include=&quot;http://open-services.net/ns/config#AllMatches&quot;</code>.</td>
+        <code>Prefer: return=representation; include=&quot;http://open-services.net/ns/config#AllMatches&quot;</code>.</td>
     </tr>
   </table>
   <h3 id="Class_Component">Component</h3>
@@ -489,7 +497,7 @@
       <td>Resource</td>
       <td>Reference</td>
       <td><p><span class="red">Updated: please review.</span> For a stream or a baseline, a link to the most recent baseline of the same stream. When creating a non-empty stream using <code>oslc_config:derivedFrom</code> to copy from another stream of the same component, the initial value of the <code>previousBaseline</code> property of the new stream should be copied from the value of <code>previousBaseline</code> on the stream being copied. When creating a non-empty stream using <code>oslc_config:derivedFrom</code> to copy from another baseline of the same component, the <code>previousBaseline</code> property of the new stream should be the same as the <code>oslc_config:derivedFrom</code> value, referencing the baseline being copied. When creating a new empty stream, the <code>previousBaseline</code> need not be set, or MAY be set to reference an empty baseline of the component.</p>
-      <p> When creating a new baseline from a stream, the <code>previousBaseline</code> property of the new baseline should be copied from the previous value of <code>previousBaseline</code> on the stream, and the <code>previousBaseline</code> value on the stream should be updated to refer to the newly created baseline. The chain of <code>previousBaseline</code> links thus shows the history of baselines of a stream. Multiple values of <code>previousBaseline</code> may indicate a merge of several baselines into one stream, though this specification does not define how that is achieved.</p></td>
+        <p> When creating a new baseline from a stream, the <code>previousBaseline</code> property of the new baseline should be copied from the previous value of <code>previousBaseline</code> on the stream, and the <code>previousBaseline</code> value on the stream should be updated to refer to the newly created baseline. The chain of <code>previousBaseline</code> links thus shows the history of baselines of a stream. Multiple values of <code>previousBaseline</code> may indicate a merge of several baselines into one stream, though this specification does not define how that is achieved.</p></td>
     </tr>
     <tr>
       <td><code>oslc_config:baselineOfStream</code></td>
@@ -740,7 +748,7 @@
   <p>Since concept resource URIs for versioned resources do not inherently identify a specific version of that resource, a client SHOULD provide a configuration context for any HTTP request.</p>
   <p>The client is responsible for providing the correct configuration context to every request issued by that client, at least where the relevant resource might be a configuration item (a versioned resource appearing in a configuration). If a resource returned from such a request contains links, the client MUST NOT assume the server has returned version-specific or configuration-specific links, and the client MUST continue to provide the correct configuration context to fetch those related resources. Only in cases where the client knows that a resource is not versioned may the configuration context be omitted. The <a href="#compact">compact rendering</a> returned for UI Previews is an exception to this rule.</p>
   <p>If a configuration contest is not provided, the server MAY provide a default configuration, or MAY fail the request.</p>
-  <p>Where a configuration context is provided in a request, but the resource does not need a context (e.g., the resource is not versioned, or explicitly identifies a specific version of a versioned resource), the server MUST ignore the context.</p>
+  <p>Where a configuration context is provided in a request, but the resource does not need a context (e.g., the resource is not versioned, or explicitly identifies a specific version of a versioned resource), the server MAY ignore the context, or MAY remember the context for use when retrieving associated resources. For example, a GET on an unversioned oslc:Component resource with a configuration context MAY cause the server to remember that context when performing a GET with no configuration context on a versioned resources within that component.</p>
   <p>Where a configuration context is provided in a request, and the resource is a concept resource for a versioned resource, but the configuration context is unknown or the concept resource has no version in that configuration, the request MUST fail with a 404 status. </p>
   <p>The initial configuration context is to be established by the user and the system in an appropriate manner - possibly stored in a preference, picked up from an initial resource, selected from a dialog, etc.</p>
   <p>While navigating between resources, resources or links of certain types MAY indicate that a different context is to be used when following links from that resource. Any such semantics are defined by the vocabulary for such resource and link types (RDF predicates); none are defined by this specification.</p>
@@ -840,7 +848,7 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
     <li>HEAD and OPTIONS: Retrieve information about the container</li>
     <li>POST to the component LDPC to create a new component</li>
     <li>GET on the component LDPC to find all components</li>
-    <li>POST to the configuration LDPC for a component to create a new stream for that component, optionally specifying an initial baseline</li>
+    <li>POST to the configuration LDPC for a component to create a new stream for that component, optionally specifying an initial baseline; if an initial baseline is not specified, a real or notional empty baseline is implied as the starting point for the stream</li>
     <li>GET on the configuration LDPC for a component to find all configurations (baselines and streams) of that component</li>
   </ul>
   <p>A configuration provider SHOULD support, and a global configuration provider MUST support, the following operations on configurations:</p>
@@ -878,13 +886,21 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
   <p>A global configuration provider MUST provide actions that:</p>
   <ul>
     <li>Operating on a global configuration, find the contribution (searching recursively) that has the given component</li>
-    <li>Operating on a global baseline or global stream, create a copy of that global configuration, wherein each global baseline contribution (recursively top down) is replaced by a global stream with the same initial state as the global baseline.</li>
+    <li>Operating on a global baseline, create a new global stream that is a copy of that global baseline, wherein each global baseline contribution (recursively top down) is replaced by a global stream with the same initial state as the global baseline; each non-global contribution is copied unaltered</li>
     <li>Operating on a global stream, commit a baseline (with optional tags), wherein each global stream contribution (recursively bottom up) is converted into a global baseline if and only if all its contributions are baselines.</li>
   </ul>
-  <p>A configuration provider MAY support actions that:</p>
+  <p>A global configuration provider MAY provide actions that:</p>
   <ul>
+    <li>Operating on a global stream, create a copy of that global configuration, wherein each global configuration contribution (recursively top down) is replaced by a new global stream with the same initial state as the global baseline or stream being copied; each non-global contribution is copied unaltered</li>
+  </ul>
+  <p>A configuration provider MUST support actions that:</p>
+  <ul>
+    <li>Operating on a baseline, create a new stream that is a copy of that  baseline, wherein each baseline contribution (recursively top down) is replaced by a stream with the same initial state as the baseline</li>
     <li>Operating on a stream, create a new baseline (with optional tags) that captures the current state of (and configuration item versions in) that stream. This operation MAY operate recursively on sub-configurations, or MAY fail or not complete if any sub-configuration is not already a baseline.</li>
-    <li>Operating on a baseline or stream, create a copy of that configuration (with optional tags), wherein each baseline sub-configuration (recursively top down) is replaced by a stream with the same initial state as the baseline.</li>
+  </ul>
+  <p>A  configuration provider MAY provide actions that:</p>
+  <ul>
+    <li>Operating on a  stream, create a copy of that  configuration, wherein each  configuration contribution (recursively top down) is replaced by a new  stream with the same initial state as the  baseline or stream being copied</li>
   </ul>
 </section>
 <section id='skew'>
