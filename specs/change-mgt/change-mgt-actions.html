@@ -8,7 +8,7 @@
       // specification status (e.g. WD, LCWD, WG-NOTE, etc.). If in doubt use ED.
       specStatus:           "WD",
       edDraftURI:           "http://tools.oasis-open.org/version-control/browse/wsvn/oslc-ccm/trunk/specs/change-mgt-actions.html",
-      
+
       // the specification's short name, as in http://www.w3.org/TR/short-name/
       shortName:            "OSLC Change Management Actions 3.0",
 
@@ -41,7 +41,7 @@
           ,   company:    "IBM"
           ,   companyURL: "http://ibm.com/"
           },
-          { 
+          {
               name:       "Steve Speicher"
           ,   url:        "http://stevespeicher.me/"
           ,   mailto:     "sspeiche@us.ibm.com"
@@ -52,13 +52,13 @@
 
       // name of the WG
       wg:           "OASIS OSLC Lifecycle Integration Change and Configuration Management (OSLC CCM) TC",
-      
+
       // URI of the public WG page
       wgURI:        "https://www.oasis-open.org/apps/org/workgroup/oslc-ccm/",
-      
+
       // name (without the @w3c.org) of the public mailing to which comments are due
       wgPublicList: "oslc-ccm",
-      
+
       // URI of the patent status for this WG, for Rec-track documents
       // !!!! IMPORTANT !!!!
       // This is important for Rec-track documents, do not copy a patent URI from a random
@@ -70,15 +70,15 @@
           "OSLCCore3": {
               title:    "OSLC Core Overview v3.0",
               href:     "http://tools.oasis-open.org/version-control/browse/wsvn/oslc-core/specs/oslc-core-overview-v3.html",
-              authors:  [	"Steve Speicher"],
+              authors:  [    "Steve Speicher"],
               publisher:  "OASIS",
           }
       }
   };
 </script>
 <title>Open Services for Lifecycle Collaboration Change Management Actions Specification 3.0</title>
-<link rel="stylesheet" type="text/css" href="table-styles.css">
-<link rel="stylesheet" type="text/css" href="definition-styles.css">
+<link rel="stylesheet" type="text/css" href="../../styles/table-styles.css">
+<link rel="stylesheet" type="text/css" href="../../styles/definition-styles.css">
 </head>
 
 <body>
@@ -171,7 +171,7 @@
    oslc:resourceShape &lt;http://example.com/bugs/action/resolve/shape&gt;;
    oslc_cm:targetState &lt;http://open-services.net/ns/cm#Resolved-state&gt;.
 
-&lt;http://example.com/bugs/action/start&gt; 
+&lt;http://example.com/bugs/action/start&gt;
    a oslc_cm:Action;
    dcterms:description "Indicates work is beginning on the change request.";
    dcterms:identifier "24";
@@ -194,7 +194,7 @@
 @prefix oslc_cm: &lt;http://open-services.net/ns/cm#&gt;.
 @prefix rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;.
 @prefix dcterms: &lt;http://purl.org/dc/terms/&gt;.
-&lt;http://example.com/bugs/2314&gt; 
+&lt;http://example.com/bugs/2314&gt;
   a oslc_cm:ChangeRequest;
   oslc_cm:state &lt;http://open-services.net/ns/cm#In-progress-state&gt;;
   dcterms:identifier "2314";
