@@ -424,7 +424,7 @@
       <td>unspecified</td>
       <td>Resource</td>
       <td>Reference</td>
-      <td>The resource type URIs. A configuration MUST have a resource type of <code>oslc_config:Configuration</code>. Other types may be added, including types that are used in <code>oslc_config:accepts</code> and <code>oslc_config:acceptedBy</code> properties to define which <a href="../matching_contribs">matching configurations</a> may be added as contributions to this configuration, or to which this configuration may be added as a contribution. Providers MAY treat this property as read-only.</td>
+      <td>The resource type URIs. A configuration MUST have a resource type of <code>oslc_config:Configuration</code>. Other types may be added, including types that are used in <code>oslc_config:accepts</code> and <code>oslc_config:acceptedBy</code> properties to define which <a href="#matching_contribs">matching configurations</a> may be added as contributions to this configuration, or to which this configuration may be added as a contribution. Providers MAY treat this property as read-only.</td>
     </tr>
     <tr>
       <td><code>oslc_config:component</code></td>
@@ -440,7 +440,7 @@
       <td>false</td>
       <td>Contribution</td>
       <td>Typically inline</td>
-      <td>A contribution to this configuration. The set of resource versions identified by this configuration includes the set determined by the <code>oslc_config:selections</code> resource, and each of the sets of resource versions identified by the contributed configurations. A user may request an update to a configuration to change the set of contributions; servers MUST deny such requests if any added contributions do not <a href="../matching_contribs">match</a> this configuration.</td>
+      <td>A contribution to this configuration. The set of resource versions identified by this configuration includes the set determined by the <code>oslc_config:selections</code> resource, and each of the sets of resource versions identified by the contributed configurations. A user may request an update to a configuration to change the set of contributions; servers MUST deny such requests if any added contributions do not <a href="#matching_contribs">match</a> this configuration.</td>
     </tr>
     <tr>
       <td><code>oslc_config:selections</code></td>
@@ -480,7 +480,7 @@
       <td>unspecified</td>
       <td>Resource</td>
       <td>Reference</td>
-      <td>A type of configuration that <a href="../matching_contribs">accepts</a> this configuration as a contribution. A configuration with no value for this predicate may not be used as a contribution to any other configuration - that is, it can only be a root of a configuration hierarchy (or a stand-alone configuration if there is also no value for <code>oslc_config:accepts</code>). Such configurations should be rare. Providers MAY treat this property as read-only.</td>
+      <td>A type of configuration that <a href="#matching_contribs">accepts</a> this configuration as a contribution. A configuration with no value for this predicate may not be used as a contribution to any other configuration - that is, it can only be a root of a configuration hierarchy (or a stand-alone configuration if there is also no value for <code>oslc_config:accepts</code>). Such configurations should be rare. Providers MAY treat this property as read-only.</td>
     </tr>
     <tr>
       <td><code>oslc_config:derivedFrom</code></td>
