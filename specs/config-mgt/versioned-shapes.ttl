@@ -2,10 +2,172 @@
 @prefix foaf:           <http://http://xmlns.com/foaf/0.1/> .
 @prefix oslc:           <http://open-services.net/ns/core#> .
 @prefix oslc_config:    <http://open-services.net/ns/config#> .
+@prefix prov:           <http://www.w3.org/ns/prov#> .
 @prefix rdf:            <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml:            <http://www.w3.org/2001/XMLSchema#> .
 
-<#versionResource>
-    a               oslc:ResourceShape .
+<#VersionResource>
+    a               oslc:ResourceShape ;
     oslc:describes  oslc_config:VersionResource ;
-    dcterms:title   "The shape of a versioned resource." .
+    dcterms:title   "The shape of a versioned resource." ;
+    oslc:property
+        <#vtype> ,
+        <#isVersionOf> ,
+        <#versionId> ,
+        <#derivedFrom> ,
+        <#wasDerivedFrom> ,
+        <#wasRevisionOf> ,
+        <#match> .
+
+<#vtype>
+    a                        oslc:Property ;
+    oslc:name                "type" ;
+    oslc:occurs              oslc:One-or-many ;
+    oslc:propertyDefinition  rdf:type ;
+    oslc:representation      oslc:Reference ;
+    oslc:valueType           oslc:Resource ;
+    dcterms:description      """A resource type URI. The subject of this property MUST be the version resource URI.
+A version resource MUST have a resource type of <code>oslc_config:VersionResource</code>.
+Other types for the concept resource of which this is a version SHOULD use the concept resource URI as the subject."""^^rdf:XMLLiteral .
+
+<#isVersionOf>
+    a                        oslc:Property ;
+    oslc:name                "isVersionOf" ;
+    oslc:occurs              oslc:Exactly-one ;
+    oslc:propertyDefinition  dcterms:isVersionOf ;
+    oslc:representation      oslc:Reference ;
+    oslc:valueType           oslc:Resource ;
+    dcterms:description      "The concept resource of which this resource is a version. The subject of this property MUST be the version resource URI."^^rdf:XMLLiteral .
+
+<#versionId>
+    a                        oslc:Property ;
+    oslc:name                "versionId" ;
+    oslc:occurs              oslc:Zero-or-many ;
+    oslc:propertyDefinition  oslc_config:versionId ;
+    oslc:valueType           xml:string ;
+    dcterms:description      """A short human-readable identifier for the version of a resource.
+All versioned resources SHOULD have this property;
+where the property is present, this identifier MUST be unique amongst all currently existing versions of the same concept resource.
+The subject of this property SHOULD be the concept resource URI."""^^rdf:XMLLiteral .
+
+<#derivedFrom>
+    a                        oslc:Property ;
+    oslc:name                "derivedFrom" ;
+    oslc:occurs              oslc:Zero-or-many ;
+    oslc:propertyDefinition  oslc_config:derivedFrom ;
+    oslc:representation      oslc:Reference ;
+    oslc:valueType           oslc:Resource ;
+    dcterms:description      """The resource from which this version was derived.
+This is likely to reference a different concept resource;
+use of <code>prov:wasRevisionOf</code> is recommended to indicate an earlier version of the same concept resource.
+The subject of each instance of this property MUST be the concept resource URI;
+the object may be a version resource URI, or a concept resource URI (possibly for a non-versioned resource).
+Providers SHOULD use either <code>oslc_config:derivedFrom</code> or <code>prov:wasDerivedFrom</code> but not both."""^^rdf:XMLLiteral .
+
+<#wasDerivedFrom>
+    a                        oslc:Property ;
+    oslc:name                "wasDerivedFrom" ;
+    oslc:occurs              oslc:Zero-or-many ;
+    oslc:propertyDefinition  prov:wasDerivedFrom ;
+    oslc:representation      oslc:Reference ;
+    oslc:valueType           oslc:Resource ;
+    dcterms:description      """The resource from which this version was derived.
+This is likely to reference a different concept resource;
+use of <code>prov:wasRevisionOf</code> is recommended to indicate an earlier version of the same concept resource.
+The subject of each instance of this property MUST be the concept resource URI;
+the object may be a version resource URI, or a concept resource URI (possibly for a non-versioned resource).
+Providers SHOULD use either <code>oslc_config:derivedFrom</code> or <code>prov:wasDerivedFrom</code> but not both."""^^rdf:XMLLiteral .
+
+<#wasRevisionOf>
+    a                        oslc:Property ;
+    oslc:name                "wasRevisionOf" ;
+    oslc:occurs              oslc:Zero-or-many ;
+    oslc:propertyDefinition  prov:wasRevisionOf ;
+    oslc:representation      oslc:Reference ;
+    oslc:valueType           oslc:Resource ;
+    dcterms:description      """The resource from which this version was derived.
+This is likely to reference an earlier version of the same concept resource;
+use of <code>oslc_config:derivedFrom</code> or <code>prov:wasDerivedFrom</code> is recommended to indicate an earlier version of the same concept resource.
+The subject of each instance of this property MUST be the concept resource URI; the object is likely to be a version resource URI."""^^rdf:XMLLiteral .
+
+<#match>
+    a                        oslc:Property ;
+    oslc:name                "match" ;
+    oslc:occurs              oslc:Zero-or-many ;
+    oslc:readOnly            true ;
+    oslc:propertyDefinition  oslc_config:match ;
+    oslc:representation      oslc:Inline ;
+    oslc:valueType           oslc:Resource ;
+    oslc:valueShape          <#configurationMatch> ;
+    dcterms:description      """A URI used as the subject for triples identifying one match for a configuration of a component containing this resource.
+Triples with this subject are returned only when a concept resource is requested in a configuration context, and the request includes the header<br />
+   <code>Prefer: return=representation; include=&quot;http://open-services.net/ns/config﹟AllMatches&quot;</code>."""^^rdf:XMLLiteral .
+
+
+<#ConfigurationMatch>
+    a               oslc:ResourceShape ;
+    oslc:describes  oslc_config:ConfigurationMatch ;
+    dcterms:title   "The shape of a ConfigurationMatch resource, decribing one possible resoltion of a concept resource in a configuration context." ;
+    oslc:property
+        <#matchType> ,
+        <#component> ,
+        <#configuration> ,
+        <#matchOrder> ,
+        <#selects> .
+
+<#matchType>
+    a                        oslc:Property ;
+    oslc:name                "type" ;
+    oslc:occurs              oslc:Zero-or-many ;
+    oslc:readOnly            true ;
+    oslc:propertyDefinition  rdf:type ;
+    oslc:representation      oslc:Reference ;
+    oslc:valueType           oslc:Resource ;
+    dcterms:description      """A resource type URI.
+The matches returned with a <code>ConfigurationMatches</code> response each have a resource type of <code>oslc_config:ConfigurationMatch</code>,
+but this type need not be explicitly represented in the RDF."""^^rdf:XMLLiteral .
+
+<#component>
+    a                        oslc:Property ;
+    oslc:name                "component" ;
+    oslc:occurs              oslc:Exactly-one ;
+    oslc:readOnly            true ;
+    oslc:propertyDefinition  oslc_config:component ;
+    oslc:representation      oslc:Reference ;
+    oslc:valueType           oslc:Resource ;
+    dcterms:description      """A reference to a component that contains the requested resource,
+where the context configuration is a configuration of this component,
+or where some configuration in the recursive contribution set of the context configuration is a configuration of this component."""^^rdf:XMLLiteral .
+
+<#configuration>
+    a                        oslc:Property ;
+    oslc:name                "configuration" ;
+    oslc:occurs              oslc:Exactly-one ;
+    oslc:readOnly            true ;
+    oslc:propertyDefinition  oslc_config:configuration ;
+    oslc:representation      oslc:Reference ;
+    oslc:valueType           oslc:Resource ;
+    dcterms:description      """A reference to a configuration of a component that contains the requested concept resource."""^^rdf:XMLLiteral .
+
+<#matchOrder>
+    a                        oslc:Property ;
+    oslc:name                "matchOrder" ;
+    oslc:occurs              oslc:Exactly-one ;
+    oslc:readOnly            true ;
+    oslc:propertyDefinition  oslc_config:matchOrder ;
+    oslc:valueType           xml:integer ;
+    dcterms:description      """The ordinal value for this match, starting at 1 for the first match."""^^rdf:XMLLiteral .
+
+<#selects>
+    a                        oslc:Property ;
+    oslc:name                "selects" ;
+    oslc:occurs              oslc:Exactly-one ;
+    oslc:readOnly            true ;
+    oslc:propertyDefinition  oslc_config:selects ;
+    oslc:representation      oslc:Reference ;
+    oslc:valueType           oslc:Resource ;
+    dcterms:description      """The version resource that would be selected by this match, or <code>rdf:nil</code> if no version would be selected
+(the concept resource is not selected in the corresponding configuration).
+If the property is missing, the version selected is unknown,
+or the concept resource might not be selected in the corresponding configuration."""^^rdf:XMLLiteral .
 
