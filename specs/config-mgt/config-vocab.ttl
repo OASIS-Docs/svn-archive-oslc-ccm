@@ -37,35 +37,35 @@ oslc_config:Configuration
     a rdfs:Class ;
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
-    rdfs:label "Component" ;
+    rdfs:label "Configuration" ;
     rdfs:comment "A unit of organization consisting of a set of versioned resources. Components are the units of configurability, and form reusable assets or building blocks." .
 
 oslc_config:ConfigurationMatch
     a rdfs:Class ;
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
-    rdfs:label "Component" ;
+    rdfs:label "ConfigurationMatch" ;
     rdfs:comment "A unit of organization consisting of a set of versioned resources. Components are the units of configurability, and form reusable assets or building blocks." .
 
 oslc_config:Contribution
     a rdfs:Class ;
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
-    rdfs:label "Component" ;
+    rdfs:label "Contribution" ;
     rdfs:comment "A unit of organization consisting of a set of versioned resources. Components are the units of configurability, and form reusable assets or building blocks." .
 
 oslc_config:Selections
     a rdfs:Class ;
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
-    rdfs:label "Component" ;
+    rdfs:label "Selections" ;
     rdfs:comment "A unit of organization consisting of a set of versioned resources. Components are the units of configurability, and form reusable assets or building blocks." .
 
 oslc_config:VersionResource
     a rdfs:Class ;
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
-    rdfs:label "Component" ;
+    rdfs:label "VersionResource" ;
     rdfs:comment "This type is used as a marker for any version resource. The resource MUST match the shape <a href="./config-shapes.html#VersionResource">oslc-config-shapes:VersionResource</a>." .
 
 # Properties
@@ -74,14 +74,14 @@ oslc_config:accepts
     a rdf:Property ;
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
-    rdfs:label "Component" ;
+    rdfs:label "accepts" ;
     rdfs:comment "A unit of organization consisting of a set of versioned resources. Components are the units of configurability, and form reusable assets or building blocks." .
 
 oslc_config:acceptedBy
     a rdf:Property ;
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
-    rdfs:label "Component" ;
+    rdfs:label "acceptedBy" ;
     rdfs:comment "A unit of organization consisting of a set of versioned resources. Components are the units of configurability, and form reusable assets or building blocks." .
 
 
@@ -89,72 +89,77 @@ oslc:config:actions
     a rdf:Property ;
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
-    rdfs:label "Component" ;
+    rdfs:label "actions" ;
     rdfs:comment "A unit of organization consisting of a set of versioned resources. Components are the units of configurability, and form reusable assets or building blocks." .
 
 oslc_config:component
     a rdf:Property ;
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
-    rdfs:label "Component" ;
+    rdfs:label "component" ;
     rdfs:comment "A unit of organization consisting of a set of versioned resources. Components are the units of configurability, and form reusable assets or building blocks." .
 
 oslc_config:configuration
     a rdf:Property ;
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
-    rdfs:label "Component" ;
+    rdfs:label "onfiguration" ;
     rdfs:comment "A unit of organization consisting of a set of versioned resources. Components are the units of configurability, and form reusable assets or building blocks." .
 
 oslc_config:contribution
     a rdf:Property ;
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
-    rdfs:label "Component" ;
+    rdfs:label "contribution" ;
     rdfs:comment "A unit of organization consisting of a set of versioned resources. Components are the units of configurability, and form reusable assets or building blocks." .
 
 oslc_config:contributionOrder
     a rdf:Property ;
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
-    rdfs:label "Component" ;
+    rdfs:label "contributionOrder" ;
     rdfs:comment "A unit of organization consisting of a set of versioned resources. Components are the units of configurability, and form reusable assets or building blocks." .
 
 oslc_config:derivedFrom
+    a rdf:Property ;
+    vs:term_status "stable" ;
+    rdfs:isDefinedBy oslc_config: ;
+    rdfs:label "derivedFrom" ;
+    rdfs:comment "A unit of organization consisting of a set of versioned resources. Components are the units of configurability, and form reusable assets or building blocks." .
 
 oslc_config:immutable
     a rdf:Property ;
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
-    rdfs:label "Component" ;
+    rdfs:label "immutable" ;
     rdfs:comment "A unit of organization consisting of a set of versioned resources. Components are the units of configurability, and form reusable assets or building blocks." .
 
 oslc_config:matchOrder
     a rdf:Property ;
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
-    rdfs:label "Component" ;
+    rdfs:label "matchOrder" ;
     rdfs:comment "A unit of organization consisting of a set of versioned resources. Components are the units of configurability, and form reusable assets or building blocks." .
 
 oslc_config:selections
     a rdf:Property ;
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
-    rdfs:label "Component" ;
+    rdfs:label "selections" ;
     rdfs:comment "A unit of organization consisting of a set of versioned resources. Components are the units of configurability, and form reusable assets or building blocks." .
 
 oslc_config:selects
     a rdf:Property ;
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
-    rdfs:label "Component" ;
+    rdfs:label "selects" ;
     rdfs:comment "A unit of organization consisting of a set of versioned resources. Components are the units of configurability, and form reusable assets or building blocks." .
 
 oslc_config:versionId
     a rdf:Property ;
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
-    rdfs:label "Component" ;
+    rdfs:label "versionId" ;
     rdfs:comment "A unit of organization consisting of a set of versioned resources. Components are the units of configurability, and form reusable assets or building blocks." .
 
 # Individuals
@@ -163,8 +168,13 @@ oslc_config:AllMAtches
     a rdf:Property ;
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
-    rdfs:label "Component" ;
+    rdfs:label "AllMAtches" ;
     rdfs:comment "A unit of organization consisting of a set of versioned resources. Components are the units of configurability, and form reusable assets or building blocks." .
 
 oslc_config:FirstMatch
+    a rdf:Property ;
+    vs:term_status "stable" ;
+    rdfs:isDefinedBy oslc_config: ;
+    rdfs:label "FirstMatch" ;
+    rdfs:comment "A unit of organization consisting of a set of versioned resources. Components are the units of configurability, and form reusable assets or building blocks." .
 
