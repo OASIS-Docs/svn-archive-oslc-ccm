@@ -12,78 +12,7 @@
   <h2>Shapes</h2>
   <h3>Configuration Item and Version Resource</h3>
   <p>Resources of any type may appear as configuration items - resources that appear as members of configurations or change sets. Configuration items MAY have any of the common properties shown above, and MAY have any other properties. Configuration items that represent versions of a concept resource MUST have an <code>rdf:type</code> triple whose subject is the version resource URI and who object is <code>oslc_config:VersionResource</code>, and a single <code>dcterms:isVersionOf</code> triple whose subject is the version resource and whose object is the concept resource.</p>
-  <h3 id="Class_VersionResource">VersionResource</h3>
-  <p>There are two mandatory properties for a version resource that use the the version resource URI as their subject, and one recommended property that uses the concept resource URI as its subject.</p>
-  <table class="ruled">
-    <tr>
-      <th colspan="6">Properties of a VersionResource</th>
-    </tr>
-    <tr>
-      <th>Prefixed Name</th>
-      <th>Occurs</th>
-      <th>Read-only</th>
-      <th>Value-type</th>
-      <th>Representation</th>
-      <th>Description</th>
-    </tr>
-    <tr>
-      <td><code>rdf:type</code></td>
-      <td>one-or-many</td>
-      <td>unspecified</td>
-      <td>Resource</td>
-      <td>Reference</td>
-      <td>The resource type URIs. The subject of this property MUST be the version resource URI. A version resource MUST have a resource type of <code>oslc_config:VersionResource</code>. Other types for the concept resource of which this is a version SHOULD use the concept resource URI as the subject. Providers MAY treat this property as read-only.</td>
-    </tr>
-    <tr>
-      <td><code>dcterms:isVersionOf</code></td>
-      <td>exactly-one</td>
-      <td>unspecified</td>
-      <td>Resource</td>
-      <td>Reference</td>
-      <td>The concept resource of which this resource is a version. The subject of this property MUST be the version resource URI.</td>
-    </tr>
-    <tr>
-      <td><code>oslc_config:versionId</code></td>
-      <td>zero-or-one</td>
-      <td>unspecified</td>
-      <td>String</td>
-      <td>n/a</td>
-      <td>A short human-readable identifier for the version of a resource. All versioned resources SHOULD have this property; where the property is present, this identifier MUST be unique amongst all currently existing versions of the same concept resource. The subject of this property SHOULD be the concept resource URI.</td>
-    </tr>
-    <tr>
-      <td><code>oslc_config:derivedFrom</code></td>
-      <td>zero-or-many</td>
-      <td>unspecified</td>
-      <td>Resource</td>
-      <td>Reference</td>
-      <td>The resource from which this version was derived. This is likely to reference a different concept resource; use of <code>prov:wasRevisionOf</code> is recommended to indicate an earlier version of the same concept resource. The subject of each instance of this property MUST be the concept resource URI; the object is likely to be a version resource URI. Providers SHOULD use either <code>oslc_config:derivedFrom</code> or <code>prov:wasDerivedFrom</code> but not both.</td>
-    </tr>
-    <tr>
-      <td><code>prov:wasDerivedFrom</code></td>
-      <td>zero-or-many</td>
-      <td>unspecified</td>
-      <td>Resource</td>
-      <td>Reference</td>
-      <td>The resource from which this version was derived. This is likely to reference a different concept resource; use of <code>prov:wasRevisionOf</code> is recommended to indicate an earlier version of the same concept resource. The subject of each instance of this property MUST be the concept resource URI; the object is likely to be a version resource URI. Providers SHOULD use either <code>oslc_config:derivedFrom</code> or <code>prov:wasDerivedFrom</code> but not both.</td>
-    </tr>
-    <tr>
-      <td><code>prov:wasRevisionOf</code></td>
-      <td>zero-or-many</td>
-      <td>unspecified</td>
-      <td>Resource</td>
-      <td>Reference</td>
-      <td>The resource from which this version was derived. This is likely to reference an earlier version of the same concept resource; use of <code>oslc_config:derivedFrom</code> or <code>prov:wasDerivedFrom</code> is recommended to indicate an earlier version of the same concept resource. The subject of each instance of this property MUST be the concept resource URI; the object is likely to be a version resource URI.</td>
-    </tr>
-    <tr>
-      <td><code>oslc_config:match</code></td>
-      <td>zero-or-many </td>
-      <td>true</td>
-      <td>ConfigurationMatch</td>
-      <td>Inline</td>
-      <td>A URI used as the subject for triples identifying one match for a configuration of a component containing this resource. Triples with this predicate are returned only when a concept resource is requested in a configuration context, and the request includes the header<br>
-        <code>Prefer: return=representation; include=&quot;http://open-services.net/ns/config#AllMatches&quot;</code>.</td>
-    </tr>
-  </table>
+
   <h3 id="Class_Component">Component</h3>
   <p> A component has at least the following properties:</p>
   <table class="ruled">
@@ -250,7 +179,7 @@
       <td>unspecified</td>
       <td>Resource</td>
       <td>Reference</td>
-      <td>The resource type URIs. A configuration MUST have a resource type of <code>oslc_config:Configuration</code>. Other types may be added, including types that are used in <code>oslc_config:accepts</code> and <code>oslc_config:acceptedBy</code> properties to define which <a href="../matching_contribs">matching configurations</a> may be added as contributions to this configuration, or to which this configuration may be added as a contribution. Providers MAY treat this property as read-only.</td>
+      <td>The resource type URIs. A configuration MUST have a resource type of <code>oslc_config:Configuration</code>. Other types may be added, including types that are used in <code>oslc_config:accepts</code> and <code>oslc_config:acceptedBy</code> properties to define which <a href="#matching_contribs">matching configurations</a> may be added as contributions to this configuration, or to which this configuration may be added as a contribution. Providers MAY treat this property as read-only.</td>
     </tr>
     <tr>
       <td><code>oslc_config:component</code></td>
@@ -266,7 +195,7 @@
       <td>false</td>
       <td>Contribution</td>
       <td>Typically inline</td>
-      <td>A contribution to this configuration. The set of resource versions identified by this configuration includes the set determined by the <code>oslc_config:selections</code> resource, and each of the sets of resource versions identified by the contributed configurations. A user may request an update to a configuration to change the set of contributions; servers MUST deny such requests if any added contributions do not <a href="../matching_contribs">match</a> this configuration.</td>
+      <td>A contribution to this configuration. The set of resource versions identified by this configuration includes the set determined by the <code>oslc_config:selections</code> resource, and each of the sets of resource versions identified by the contributed configurations. A user may request an update to a configuration to change the set of contributions; servers MUST deny such requests if any added contributions do not <a href="#matching_contribs">match</a> this configuration.</td>
     </tr>
     <tr>
       <td><code>oslc_config:selections</code></td>
@@ -306,7 +235,7 @@
       <td>unspecified</td>
       <td>Resource</td>
       <td>Reference</td>
-      <td>A type of configuration that <a href="../matching_contribs">accepts</a> this configuration as a contribution. A configuration with no value for this predicate may not be used as a contribution to any other configuration - that is, it can only be a root of a configuration hierarchy (or a stand-alone configuration if there is also no value for <code>oslc_config:accepts</code>). Such configurations should be rare. Providers MAY treat this property as read-only.</td>
+      <td>A type of configuration that <a href="#matching_contribs">accepts</a> this configuration as a contribution. A configuration with no value for this predicate may not be used as a contribution to any other configuration - that is, it can only be a root of a configuration hierarchy (or a stand-alone configuration if there is also no value for <code>oslc_config:accepts</code>). Such configurations should be rare. Providers MAY treat this property as read-only.</td>
     </tr>
     <tr>
       <td><code>oslc_config:derivedFrom</code></td>
