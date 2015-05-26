@@ -2,7 +2,7 @@
 <html xmlns='http://www.w3.org/1999/xhtml'>
 <head>
 <meta charset='utf-8'>
-<title>OSLC Configuration Management</title>
+<title>OSLC Configuration Management - Versioned Resources</title>
 <link rel="stylesheet" type="text/css" href="../../styles/oslc-ccm-styles.css">
 <link rel="stylesheet" type="text/css" href="../../styles/table-styles.css">
 <link rel="stylesheet" type="text/css" href="../../styles/definition-styles.css">
@@ -61,14 +61,29 @@
 </script>
 </head>
 <body>
-<section id='versioned-resources'>
-  <p>This part of the OSLC Configuration Management Specification defines the representation and behavior of versioned resources - resources that have multiple versions.</p>
-</section>
 <section id="toc"></section>
 <hr>
 <section id='sotd'>Editor's working draft.</section>
 </section>
-
+<section id='version-intro' class='informative'>
+<h2>Concept and Version Resources</h2>
+  <p>This part of the OSLC Configuration Management Specification defines the representation and behavior of versioned resources - resources that have multiple versions.</p>
+  <p>As described in <a href="oslc-config-mgt.html#cvresources">OSLC Configuration Management - Concept and Version Resources</a>,
+  the major &ldquo;Artifacts&rdquo; or &ldquo;Entities&rdquo; in OSLC domains are <strong><em>concept resources</em></strong>.</p>
+  <p>The state (including the properties) of a concept resource may vary over time, or for other reasons.
+    A <strong><em>versioned resource</em></strong> is a concept resource that keeps track of different states; one state of a concept resource.
+    a <strong><em>version resource</em></strong> one specific state of a versioned resource.</p>
+</section>
+<section id='version-resources'>
+<h2>Version Resources</h2>
+  <p>A version resource defines a particular version of the state of a concept resource. 
+    Not every past state is necessarily kept. A server MAY elide or discard states.</p>
+  <p>A version resource URIs identifies a specific version of a concept resource with no further configuration context required.<p>
+  <p>A version resource MUST have a type of <code>oslc_config:VersionResource</code>.<p>
+  <p>A version resource MUST be related to its concept resource using the <code>dcterms:isVersionOf</code> property.</p>
+  <p>Version resources SHOULD be compliant with the <a href="http://www.w3.org/TR/ldp/">Linked Data Platform 1.0</a>.</p>
+  <p>Version resources SHOULD have an <code>oslc_config:versionId</code> property.</p>
+</section>
 <section id='version-shapes'>
   <h2>Version Resource Shapes</h2>
 
@@ -86,6 +101,35 @@
         data-include-replace='true'
         data-include-format='html'></div>
 
+</section>
+<section id='vitemoperations'>
+  <h2>Supported Operations on Versioned Resources</h2>
+  <p>A versioned resource provider MUST support the following operations on version resources:</p>
+  <ul>
+    <li>HEAD: Retrieve information about a specific version resource.</li>
+    <li>GET: Retrieve the state of a specific version resource.</li>
+    <li>OPTIONS: Get information about the available operations on a version resource.<li>
+  </ul>
+  <p>A versioned resource provider MAY support the following operations on version resources:</p>
+  <ul>
+    <li>PUT: Update the state of a specific version resource; this operation MAY succeed for providers that offer version resources with mutable state. In many cases, a PUT operation on a version resource would fail, since version resources may be immutable, or have many immutable properties.</li>
+    <li>DELETE: Delete the specified version resource.</li>
+  </ul>
+</section>
+<section id='vdelegateduis'>
+  <h2>Delegated UIs</h2>
+  <p>A versioned resource provider MAY provide delegated user interface dialogs for creation of new concept resources or new version resources.</p>
+  <p>A versioned resource provider SHOULD provide delegated user interface dialogs for selection of concept resources.
+  A versioned resource provider MAY provide delegated user interface dialogs for selection of version resources, but such selection is typically performed in a configuration context to find the appropriate version.</p>
+</section>
+<section id="vcompact">
+  <h2>Compact Rendering</h2>
+  <p>A versioned resource provider SHOULD implement compact rendering, both for concept resources and version resources. See TBD for the handling of configuration context in such rendering.
+</section>
+<section id='vtrs'>
+  <h2>Tracked Resource Sets</h2>
+  <p>A versioned resource provider MAY publish version resources in a Tracked Resource Set; see TBD for the requirements for Tracked Resource Sets with configuration context.</p>
+</section>
 </section>
 </body>
 </html>
