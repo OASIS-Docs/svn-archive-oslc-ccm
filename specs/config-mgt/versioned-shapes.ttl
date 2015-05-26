@@ -57,7 +57,7 @@ The subject of this property SHOULD be the concept resource URI."""^^rdf:XMLLite
     oslc:propertyDefinition  oslc_config:derivedFrom ;
     oslc:representation      oslc:Reference ;
     oslc:valueType           oslc:Resource ;
-    dcterms:description      """The resource from which this version was derived.
+    dcterms:description      """A resource from which this version was derived.
 This is likely to reference a different concept resource;
 use of <code>prov:wasRevisionOf</code> is recommended to indicate an earlier version of the same concept resource.
 The subject of each instance of this property MUST be the concept resource URI;
@@ -71,7 +71,7 @@ Providers SHOULD use either <code>oslc_config:derivedFrom</code> or <code>prov:w
     oslc:propertyDefinition  prov:wasDerivedFrom ;
     oslc:representation      oslc:Reference ;
     oslc:valueType           oslc:Resource ;
-    dcterms:description      """The resource from which this version was derived.
+    dcterms:description      """A resource from which this version was derived.
 This is likely to reference a different concept resource;
 use of <code>prov:wasRevisionOf</code> is recommended to indicate an earlier version of the same concept resource.
 The subject of each instance of this property MUST be the concept resource URI;
@@ -85,7 +85,7 @@ Providers SHOULD use either <code>oslc_config:derivedFrom</code> or <code>prov:w
     oslc:propertyDefinition  prov:wasRevisionOf ;
     oslc:representation      oslc:Reference ;
     oslc:valueType           oslc:Resource ;
-    dcterms:description      """The resource from which this version was derived.
+    dcterms:description      """A resource from which this version was derived.
 This is likely to reference an earlier version of the same concept resource;
 use of <code>oslc_config:derivedFrom</code> or <code>prov:wasDerivedFrom</code> is recommended to indicate an earlier version of the same concept resource.
 The subject of each instance of this property MUST be the concept resource URI; the object is likely to be a version resource URI."""^^rdf:XMLLiteral .
