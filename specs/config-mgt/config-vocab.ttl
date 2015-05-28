@@ -1,14 +1,16 @@
 # RDF Vocabulary document for OSLC Configuration Management
 
-@prefix dcterms:    <http://purl.org/dc/terms/> .
-@prefix owl:        <http://www.w3.org/2002/07/owl#> .
-@prefix oslc:       <http://open-services.net/ns/core#> .
+@prefix dcterms:     <http://purl.org/dc/terms/> .
+@prefix owl:         <http://www.w3.org/2002/07/owl#> .
+@prefix oslc:        <http://open-services.net/ns/core#> .
 @prefix oslc_config: <http://open-services.net/ns/config#> .
-@prefix rdfs:       <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix vs:         <http://www.w3.org/2003/06/sw-vocab-status/ns#> .
+@prefix rdfs:        <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix vann:        <http://purl.org/vocab/vann/> .
+@prefix vs:          <http://www.w3.org/2003/06/sw-vocab-status/ns#> .
 
 
 # the vocabulary
+# TBD - some of the text here needs to be moved to the shapes, or even to the primer
 
 oslc_config:
     a owl:Ontology ;
@@ -16,13 +18,14 @@ oslc_config:
     dcterms:title "OSLC Configuration Management vocabulary" ;
     dcterms:description "The OSLC Configuration Management vocabulary defines terms for versioned resources and configurations of those versioned resources." ;
     rdfs:label "OSLC Configuration Management vocabulary" ;
+    vann:preferredNamespacePrefix "oslc_config" ;
 
     # TBD - where should this point in the real spec? At a tag in svn, or elsewhere?
-    dcterms:source <https://tools.oasis-open.org/version-control/browse/wsvn/oslc-ccm/trunk/specs/change-mgt-shapes.ttl> ;
+    dcterms:source <https://tools.oasis-open.org/version-control/browse/wsvn/oslc-ccm/trunk/specs/config-mgt/config-vocab.ttl> ;
 
     # TBD - what should the license and copyright info be here?
     dcterms:license "TBD" ;
-    dcterms:dateCopyrighted "2012-2014" .
+    dcterms:dateCopyrighted "2012-2015" .
 
 # Classes
 
@@ -31,42 +34,57 @@ oslc_config:Component
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "Component" ;
-    rdfs:comment "A unit of organization consisting of a set of versioned resources. Components are the units of configurability, and form reusable assets or building blocks." .
+    rdfs:comment """A unit of organization consisting of a set of versioned resources.
+Components are the units of configurability, and form reusable assets or building blocks.""" .
 
 oslc_config:Configuration
     a rdfs:Class ;
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "Configuration" ;
-    rdfs:comment "A unit of organization consisting of a set of versioned resources. Components are the units of configurability, and form reusable assets or building blocks." .
+    rdfs:comment """A configuration identifies a set of versions of resources in a component.
+Configurations commonly identify exactly one version of each resource in a component.
+The resources can be unchanging (from a baseline) or open to change (in development).
+Configurations can be hierarchical, so that they contain contributed configurations,
+identifying further sets of versions of resources in other components.
+A global configuration is a type of hierarchical configuration with a set of configurations contributed by multiple tools or configuration management providers,
+allowing you to define all the relevant resources for a system.
+Using global configurations, you can establish a configuration context across multiple tools,
+even when each tool stores its resources in otherwise unrelated configurations and repositories.""" .
 
 oslc_config:ConfigurationMatch
     a rdfs:Class ;
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "ConfigurationMatch" ;
-    rdfs:comment "A unit of organization consisting of a set of versioned resources. Components are the units of configurability, and form reusable assets or building blocks." .
+    rdfs:comment """Details of a single match for a given concept resource contained in the component of a configuration context,
+or one of the configurations contributed to that context.""" .
 
 oslc_config:Contribution
     a rdfs:Class ;
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "Contribution" ;
-    rdfs:comment "A unit of organization consisting of a set of versioned resources. Components are the units of configurability, and form reusable assets or building blocks." .
+    rdfs:comment """A contribution represents the contribution of one configuration to another.
+Contribution resources SHOULD (MUST? TBD) be returned inline with the configuration resource.
+In the set of Contribution resources for a single parent configuration,
+there SHOULD be only one Contribution resource for a given contributed configuration.""" .
 
 oslc_config:Selections
     a rdfs:Class ;
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "Selections" ;
-    rdfs:comment "A unit of organization consisting of a set of versioned resources. Components are the units of configurability, and form reusable assets or building blocks." .
+    rdfs:comment """A resource listing the version resources selected by a configuration.
+This resource MAY be a Linked Data Platform Container.""" .
 
 oslc_config:VersionResource
     a rdfs:Class ;
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "VersionResource" ;
-    rdfs:comment "This type is used as a marker for any version resource. The resource MUST match the shape <a href="./config-shapes.html#VersionResource">oslc-config-shapes:VersionResource</a>." .
+    rdfs:comment """This type is used as a marker for any version resource.
+The resource MUST match the shape <a href="./config-shapes.html#VersionResource">oslc-config-shapes:VersionResource</a>.""" .
 
 # Properties
 
@@ -75,106 +93,127 @@ oslc_config:accepts
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "accepts" ;
-    rdfs:comment "A unit of organization consisting of a set of versioned resources. Components are the units of configurability, and form reusable assets or building blocks." .
+    rdfs:comment "A type of configuration acceptable as a contribution to the subject configuration." .
 
 oslc_config:acceptedBy
     a rdf:Property ;
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "acceptedBy" ;
-    rdfs:comment "A unit of organization consisting of a set of versioned resources. Components are the units of configurability, and form reusable assets or building blocks." .
+    rdfs:comment "A type of configuration accepted as a contribution by the subject configuration." .
 
-
-oslc:config:actions
-    a rdf:Property ;
-    vs:term_status "stable" ;
-    rdfs:isDefinedBy oslc_config: ;
-    rdfs:label "actions" ;
-    rdfs:comment "A unit of organization consisting of a set of versioned resources. Components are the units of configurability, and form reusable assets or building blocks." .
 
 oslc_config:component
     a rdf:Property ;
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "component" ;
-    rdfs:comment "A unit of organization consisting of a set of versioned resources. Components are the units of configurability, and form reusable assets or building blocks." .
+    rdfs:comment "A reference to a Component resource, indicating the component from which a configuration selects versions." .
 
 oslc_config:configuration
     a rdf:Property ;
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "onfiguration" ;
-    rdfs:comment "A unit of organization consisting of a set of versioned resources. Components are the units of configurability, and form reusable assets or building blocks." .
+    rdfs:comment "A reference to a Configuration resource." .
 
 oslc_config:contribution
     a rdf:Property ;
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "contribution" ;
-    rdfs:comment "A unit of organization consisting of a set of versioned resources. Components are the units of configurability, and form reusable assets or building blocks." .
+    rdfs:comment "A reference to a Contribution resource. " .
 
 oslc_config:contributionOrder
     a rdf:Property ;
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "contributionOrder" ;
-    rdfs:comment "A unit of organization consisting of a set of versioned resources. Components are the units of configurability, and form reusable assets or building blocks." .
+    rdfs:comment "The ordering value for a contribution." .
 
 oslc_config:derivedFrom
     a rdf:Property ;
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "derivedFrom" ;
-    rdfs:comment "A unit of organization consisting of a set of versioned resources. Components are the units of configurability, and form reusable assets or building blocks." .
+    rdfs:comment "For a stream created by copying some other configuration, the stream or baseline from which this stream was first copied.
+On creation of the stream via a POST, this property defines the intial content of the stream
+(typically, but not necessarily, by copying the <code>oslc_config:selections</code> property and the associated <code>oslc_config:Selections</code> resources).
+It is an error if the baseline or stream to be copied is not one for the same component as that for the stream being created.
+This property may be absent for streams created as new empty streams.
+The property is undefined and SHOULD be absent for baselines.
+Providers SHOULD treat this property as read-only after intial creation.""" .
 
 oslc_config:immutable
     a rdf:Property ;
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "immutable" ;
-    rdfs:comment "A unit of organization consisting of a set of versioned resources. Components are the units of configurability, and form reusable assets or building blocks." .
+    rdfs:comment "True if the resource is immutable.
+An immutable configuration has an immutable set of immutable contributions and selections,
+and all the contributed configurations and all the selected version resources MUST also be immutable.""" .
 
 oslc_config:matchOrder
     a rdf:Property ;
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "matchOrder" ;
-    rdfs:comment "A unit of organization consisting of a set of versioned resources. Components are the units of configurability, and form reusable assets or building blocks." .
+    rdfs:comment "The ordering value for a configuration match." .
+
+oslc_config:previousBaseline
+    a rdf:Property ;
+    vs:term_status "stable" ;
+    rdfs:isDefinedBy oslc_config: ;
+    rdfs:label "previousBaseline" ;
+    rdfs:comment """For a stream or a baseline, a link to the most recent baseline of the same stream.
+When creating a non-empty stream using <code>oslc_config:derivedFrom</code> to copy from another stream of the same component,
+the initial value of the <code>previousBaseline</code> property of the new stream should be copied from the value of
+<code>previousBaseline</code> on the stream being copied.
+When creating a non-empty stream using <code>oslc_config:derivedFrom</code> to copy from another baseline of the same component,
+the <code>previousBaseline</code> property of the new stream should be the same as the <code>oslc_config:derivedFrom</code> value,
+referencing the baseline being copied.
+When creating a new empty stream, the <code>previousBaseline</code> need not be set, or MAY be set to reference an empty baseline of the component.
+When creating a new baseline from a stream, the <code>previousBaseline</code> property of the new baseline should be copied from
+the previous value of <code>previousBaseline</code> on the stream,
+and the <code>previousBaseline</code> value on the stream should be updated to refer to the newly created baseline.
+The chain of <code>previousBaseline</code> links thus shows the history of baselines of a stream.
+Multiple values of <code>previousBaseline</code> may indicate a merge of several baselines into one stream,
+though this specification does not define how that is achieved.""" .
 
 oslc_config:selections
     a rdf:Property ;
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "selections" ;
-    rdfs:comment "A unit of organization consisting of a set of versioned resources. Components are the units of configurability, and form reusable assets or building blocks." .
+    rdfs:comment "A reference to a Selections resource." .
 
 oslc_config:selects
     a rdf:Property ;
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "selects" ;
-    rdfs:comment "A unit of organization consisting of a set of versioned resources. Components are the units of configurability, and form reusable assets or building blocks." .
+    rdfs:comment "A reference to a selected version resource." .
 
 oslc_config:versionId
     a rdf:Property ;
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "versionId" ;
-    rdfs:comment "A unit of organization consisting of a set of versioned resources. Components are the units of configurability, and form reusable assets or building blocks." .
+    rdfs:comment "A human-readable version identifier." .
 
 # Individuals
 
-oslc_config:AllMAtches
+oslc_config:AllMatches
     a rdf:Property ;
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
-    rdfs:label "AllMAtches" ;
-    rdfs:comment "A unit of organization consisting of a set of versioned resources. Components are the units of configurability, and form reusable assets or building blocks." .
+    rdfs:label "AllMatches" ;
+    rdfs:comment "Used to request that all possible matches are found for a concept resource in one or more components in a configuration context." .
 
 oslc_config:FirstMatch
     a rdf:Property ;
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "FirstMatch" ;
-    rdfs:comment "A unit of organization consisting of a set of versioned resources. Components are the units of configurability, and form reusable assets or building blocks." .
+    rdfs:comment "Used to request that only the first match is found for a concept resource in one or more components in a configuration context." .
 
