@@ -1,11 +1,8 @@
-  <p>Configuration Management providers MUST provide a single <a href="http://www.w3.org/TR/ldp/#ldpc">Linked Data Platform Container</a> for all components in that provider.</p>
+  <p>Configuration Management providers MUST provide a single <a href="http://www.w3.org/TR/ldp/#ldpc">Linked Data Platform Container</a> for all components in that provider. TBD - where is the URI for this? Something in service discovery</p>
   <p>Configuration Management providers MUST provide one <a href="http://www.w3.org/TR/ldp/#ldpc">Linked Data Platform Container</a> for each component, containing the configurations of that component. </p>
-  <p>All other Configuration Management resources SHOULD be compliant with the <a href="http://www.w3.org/TR/ldp/">Linked Data Platform 1.0</a>.</p>
-
-  <p>The <code>dcterms:isVersionOf</code> property relates the version resource itself to its concept resource; this property is mandatory for all versioned resources.</p>
 
   <p>A GET on the URI of a concept resource with no configuration context MAY be resolved using a provider-specific default context, or MAY fail.</p>
-</section>
+
 <section id='vocabulary'>
   <h2>Vocabulary</h2>
 
@@ -157,7 +154,6 @@
   <p>A component itself MAY be a versioned resource, indicated by the RDF type <code>oslc_config:VersionResource</code> on its versions, but need not be versioned; the semantics of versioned components are not defined by this specification.</p>
   <p>Typically, components themselves are not nested - that is, typically none of the members of an <code>oslc_config:Component</code> container are themselves of type <code>oslc_config:Component</code>; any required structure and hierarchy is realized through configurations, or through the structures within the configuration items themselves (e.g., versioned folders or directories). TBD: can we make this a MUST to simplify client processing? Similarly, can we exclude sub-configurations from appearing in this flattened list of configuration items?</p>
   <h3 id="Class_Configuration">Configuration</h3>
-  <p>A configuration identifies a set of versions of resources in a component. Configurations commonly identify exactly one version of each resource in a component. The resources can be unchanging (from a baseline) or open to change (in development). In some systems, configurations can be hierarchical, so that they contain contributed configurations, identifying further sets of versions of resources in other components. A global configuration that identifies a set of configurations contributed by multiple tools or configuration management providers, allowing you to define all the relevant resources for a system. Using global configurations, you can establish a configuration context across multiple tools, even when each tool stores its resources in otherwise unrelated configurations and repositories.</p>
   <table class="ruled">
     <tr>
       <th colspan="6">Properties of a Configuration resource</th>
@@ -214,14 +210,6 @@
       <td>Whether the set of configuration items selected by this configuration, and the states of each of those configuration items themselves, can be changed. Note that this property may not be modified directly from a <code>false</code> value to a <code>true</code> value, but there are explicit operations to create mutable configurations (streams) from immutable baselines. It is unspecified whether modifying this value from <code>true</code> to <code>false</code> is permitted; again, there are explicit operations to create immutable baselines from mutable streams. Other than this flag, configurations do not have status, workflow, or lifecycle properties; instead, other resources that define such status may to link to configurations. These other resources might be Change Requests, or resources from some as-yet undefined OSLC Lifecycle or Process Domain. The title and tags of a configuration may be modified regardless of the setting of this <code>mutable</code> property.</td>
     </tr>
     <tr>
-      <td><code>oslc_config:action</code></td>
-      <td>zero-or-many</td>
-      <td>true</td>
-      <td>Resource</td>
-      <td>Either</td>
-      <td>The referenced resources MUST be of type <code>oslc_config:Action</code>. This property indicates one of the available action that may be performed on this configuration. See <a href="#actions">Automation and Actions</a>.</td>
-    </tr>
-    <tr>
       <td><code>oslc_config:accepts</code></td>
       <td>zero-or-many</td>
       <td>unspecified</td>
@@ -251,9 +239,6 @@
       <td>false</td>
       <td>Resource</td>
       <td>Reference</td>
-      <td><p><span class="red">Updated: please review.</span> For a stream or a baseline, a link to the most recent baseline of the same stream. When creating a non-empty stream using <code>oslc_config:derivedFrom</code> to copy from another stream of the same component, the initial value of the <code>previousBaseline</code> property of the new stream should be copied from the value of <code>previousBaseline</code> on the stream being copied. When creating a non-empty stream using <code>oslc_config:derivedFrom</code> to copy from another baseline of the same component, the <code>previousBaseline</code> property of the new stream should be the same as the <code>oslc_config:derivedFrom</code> value, referencing the baseline being copied. When creating a new empty stream, the <code>previousBaseline</code> need not be set, or MAY be set to reference an empty baseline of the component.</p>
-        <p> When creating a new baseline from a stream, the <code>previousBaseline</code> property of the new baseline should be copied from the previous value of <code>previousBaseline</code> on the stream, and the <code>previousBaseline</code> value on the stream should be updated to refer to the newly created baseline. The chain of <code>previousBaseline</code> links thus shows the history of baselines of a stream. Multiple values of <code>previousBaseline</code> may indicate a merge of several baselines into one stream, though this specification does not define how that is achieved.</p></td>
-    </tr>
     <tr>
       <td><code>oslc_config:baselineOfStream</code></td>
       <td>exactly-one (for a baseline)</td>
@@ -371,8 +356,6 @@
     </tr>
   </table>
   <h3 id="Class_Contribution">Contribution</h3>
-  <p>A contribution represents the contribution of one configuration to another. Contribution resources SHOULD (MUST? TBD) be returned inline with the configuration resource.</p>
-  <p>In the set of Contribution resources for a single parent configuration, there SHOULD be only one contribution for a given contributed configuration.</p>
   <table class="ruled">
     <tr>
       <th colspan="6">Properties of a Contribution resource</th>
@@ -411,7 +394,6 @@
     </tr>
   </table>
   <h3 id="Class_Selections">Selections</h3>
-  <p>A resource listing the version resources selected by this configuration. This resource MAY be a Linked Data Platform Container.</p>
   <table class="ruled">
     <tr>
       <th colspan="6">Properties of a Selections resource</th>
@@ -545,7 +527,7 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
   <p>A configuration is thus marked as a global configuration by adding an <code>oslc_config:accepts</code> property with the value <code>oslc_config:Configuration</code>. Any configuration that is suitable to be a contribution to a global configuration (including global configurations themselves) MUST have an <code>oslc_config:acceptedBy</code> property with the value <code>oslc_config:Configuration</code>. A stream may be marked as not accepting any kind of contribution (that is, it may only appear as a leaf in the configuration tree) by not having any <code>oslc_config:accepts</code> property. A configuration may be marked as ineligible as any form of contribution (that is, it may only appear as a root in the configuration tree) by not having any <code>oslc_config:acceptedBy</code> property.
   <p>Since baselines are immutable, their contributions (if any) are immutable, so the <code>oslc_config:accepts</code> property is not meaningful, and may be omitted.
   <p>Configuration providers may define their own types of configuration, and use those types in <code>oslc_config:acceptedBy</code> and <code>oslc_config:accepts</code> properties to define the allowed contributions.
-  <p>Note that providers are likely to treat the <code>oslc_config:accepts</code> and <code>oslc_config:acceptedBy</code> as provider-generated read-only properties, not modifiable by a consumer. 
+  <p>Note that providers are likely to treat the <code>oslc_config:accepts</code> and <code>oslc_config:acceptedBy</code> as provider-generated read-only properties, not modifiable by a consumer.
 </section>
 <section id='factories'>
   <h2>Creation Factories</h2>
@@ -563,8 +545,8 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
 </section>
 <section id="compact">
   <h2>Compact Rendering</h2>
-  <p>Configuration providers SHOULD implement compact rendering. Where implemented, clients MUST pass any required configuration context on the initial request for a compact resource, and the configuration provider MUST return a compact resource honoring that configuration context. Moreover, the icon reference, the large preview reference, the small preview reference, and any references directly embedded in the large and small HTML preview documents in that compact resource MUST correspond to the given configuration context, so the client need not pass a configuration context to render the icon or the HTML preview. 
-    A reference corresponds to a given configuration if it is the URI of a non-versioned resource, the version URI for a versioned resource, or 
+  <p>Configuration providers SHOULD implement compact rendering. Where implemented, clients MUST pass any required configuration context on the initial request for a compact resource, and the configuration provider MUST return a compact resource honoring that configuration context. Moreover, the icon reference, the large preview reference, the small preview reference, and any references directly embedded in the large and small HTML preview documents in that compact resource MUST correspond to the given configuration context, so the client need not pass a configuration context to render the icon or the HTML preview.
+    A reference corresponds to a given configuration if it is the URI of a non-versioned resource, the version URI for a versioned resource, or [TBD - something missing here].
 </section>
 <section id='trs'>
   <h2>Tracked Resource Sets</h2>
@@ -629,7 +611,7 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
   </ul>
   <p>Query for other properties MAY be supported.</p>
   <p>For example, this is a query for baselines of a given stream <code>http://example.com/configs/stream123</code>, with tag 'stellar', created after July 1st 2014:</p>
-  <pre class="indent">http://example.com/configs?oslc.where=oslc_config:baselineOfStream=&lt;http://example.com/configs/stream123&gt; and 
+  <pre class="indent">http://example.com/configs?oslc.where=oslc_config:baselineOfStream=&lt;http://example.com/configs/stream123&gt; and
    dc_terms:modified&gt;=&quot;2014-07-01T00:00:00&quot; and dcterms_subject=&quot;stellar&quot;</pre>
   <p>Since some of those character must be encodded, the request would be issued as:</p>
   <pre class="indent">http://example.com/configs?oslc.where=oslc_config%3AbaselineOfStream%3D%3Chttp%3A%2F%2Fexample.com%2Fconfigs%2Fstream123%3E%20and
@@ -695,20 +677,16 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
       [
          oslc_config:component :component1 ;
          oslc_config:configuration :configuration2 ;
-         oslc_config:matchOrder 2 ; 
+         oslc_config:matchOrder 2 ;
          oslc_selects rdf:nil
       ] ,
       [
          oslc_config:component :component2 ;
          oslc_config:configuration :configuration3 ;
-         oslc_config:matchOrder 3 ; 
+         oslc_config:matchOrder 3 ;
          oslc_selects :conceptResourceA-version15
       ] .
 </pre>
-</section>
-<section id='non-rdf'>
-  <h2>Non-RDF Sources</h2>
-  <p>All resources selected by configurations as described in this specification MUST be RDF resources. Configuration providers SHOULD follow the Linked Data Platform recommendation for handling <a href="https://dvcs.w3.org/hg/ldpwg/raw-file/default/ldp.html#ldpnr" target="_blank">non-RDF data sources</a>.</p>
 </section>
 <section id='issues' class='informative'>
   <h2>Issues and other TBDs</h2>
