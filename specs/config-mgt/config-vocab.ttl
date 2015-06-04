@@ -4,6 +4,7 @@
 @prefix owl:         <http://www.w3.org/2002/07/owl#> .
 @prefix oslc:        <http://open-services.net/ns/core#> .
 @prefix oslc_config: <http://open-services.net/ns/config#> .
+@prefix rdf:         <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:        <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix vann:        <http://purl.org/vocab/vann/> .
 @prefix vs:          <http://www.w3.org/2003/06/sw-vocab-status/ns#> .
@@ -102,6 +103,12 @@ oslc_config:acceptedBy
     rdfs:label "acceptedBy" ;
     rdfs:comment "A type of configuration accepted as a contribution by the subject configuration." .
 
+oslc_config:branch
+    a rdf:Property ;
+    vs:term_status "testing" ;
+    rdfs:isDefinedBy oslc_config: ;
+    rdfs:label "branch" ;
+    rdfs:comment "Identifies the configuration as one for a specific branch or variant of the component." .
 
 oslc_config:component
     a rdf:Property ;
@@ -136,12 +143,12 @@ oslc_config:derivedFrom
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "derivedFrom" ;
-    rdfs:comment "For a stream created by copying some other configuration, the stream or baseline from which this stream was first copied.
+    rdfs:comment """For a stream created by copying some other configuration, the stream or baseline from which this stream was first copied.
 On creation of the stream via a POST, this property defines the intial content of the stream
 (typically, but not necessarily, by copying the <code>oslc_config:selections</code> property and the associated <code>oslc_config:Selections</code> resources).
 It is an error if the baseline or stream to be copied is not one for the same component as that for the stream being created.
 This property may be absent for streams created as new empty streams.
-The property is undefined and SHOULD be absent for baselines.
+The property is undefined for baselines; it MAY be absent, or it MAY have the same value as <code>oslc_config:baselineOfStream</code>.
 Providers SHOULD treat this property as read-only after intial creation.""" .
 
 oslc_config:immutable
@@ -149,7 +156,7 @@ oslc_config:immutable
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "immutable" ;
-    rdfs:comment "True if the resource is immutable.
+    rdfs:comment """True if the resource is immutable.
 An immutable configuration has an immutable set of immutable contributions and selections,
 and all the contributed configurations and all the selected version resources MUST also be immutable.""" .
 
@@ -203,17 +210,23 @@ oslc_config:versionId
 
 # Individuals
 
-oslc_config:AllMatches
-    a rdf:Property ;
+oslc_config:allMatches
+    a rdfs:Resource ;
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
-    rdfs:label "AllMatches" ;
+    rdfs:label "allMatches" ;
     rdfs:comment "Used to request that all possible matches are found for a concept resource in one or more components in a configuration context." .
 
-oslc_config:FirstMatch
-    a rdf:Property ;
+oslc_config:firstMatch
+    a rdfs:Resource ;
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
-    rdfs:label "FirstMatch" ;
+    rdfs:label "firstMatch" ;
     rdfs:comment "Used to request that only the first match is found for a concept resource in one or more components in a configuration context." .
 
+oslc_config:globalConfigurationService
+    a rdfs:Resource ;
+    vs:term_status "stable" ;
+    rdfs:isDefinedBy oslc_config: ;
+    rdfs:label "globalConfigurationService" ;
+    rdfs:comment "An oslc:usage value marking a global configuration service." .
