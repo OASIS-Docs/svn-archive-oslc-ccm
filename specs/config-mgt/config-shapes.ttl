@@ -7,7 +7,7 @@
 @prefix xml:            <http://www.w3.org/2001/XMLSchema#> .
 
 <#Configuration>
-    a               oslc:ResourceShape .
+    a               oslc:ResourceShape ;
     oslc:describes  oslc_config:Configuration ;
     dcterms:title   "The shape of a configuration." ;
     oslc:property
