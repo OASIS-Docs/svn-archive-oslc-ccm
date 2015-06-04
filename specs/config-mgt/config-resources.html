@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html xmlns='http://www.w3.org/1999/xhtml'>
 <head>
-<meta charset='utf-8'>
+<meta charset='utf-8' />
 <title>OSLC Configuration Management - Configuration Resources</title>
-<link rel="stylesheet" type="text/css" href="../../styles/oslc-ccm-styles.css">
-<link rel="stylesheet" type="text/css" href="../../styles/table-styles.css">
-<link rel="stylesheet" type="text/css" href="../../styles/definition-styles.css">
+<link rel="stylesheet" type="text/css" href="../../styles/oslc-ccm-styles.css" />
+<link rel="stylesheet" type="text/css" href="../../styles/table-styles.css" />
+<link rel="stylesheet" type="text/css" href="../../styles/definition-styles.css" />
 <script src='http://sspeiche.github.io/respec/builds/oasis/respec-oasis-common.js' async class='remove'></script>
 <script class='remove'>
   var respecConfig = {
@@ -63,7 +63,7 @@
 <body>
 <section id="toc"></section>
 <section id='sotd'>Editor's working draft.</section>
-<hr>
+<hr />
 <section id='config-intro' class='informative'>
 <h2>Configuration and Related Resources</h2>
   <p>This part of the OSLC Configuration Management Specification defines the representation and behavior of components
@@ -155,15 +155,16 @@
 </section>
 <section id="compact">
   <h2>Compact Rendering</h2>
-  <p>Configuration providers SHOULD implement compact rendering.
-  Where implemented, clients MUST pass any required configuration context on the initial request for a compact resource,
+  <p>Configuration providers SHOULD implement compact rendering.</p>
+  <p>TBD - provide references to OSLC preview.</p>
+  <p>Where implemented, clients MUST pass any required configuration context on the initial request for a compact resource,
   and the configuration provider MUST return a compact resource honoring that configuration context.
   Moreover, the icon reference, the large preview reference, the small preview reference, and any references
   directly embedded in the large and small HTML preview documents in that compact resource MUST correspond to the given configuration context,
   so the client need not pass a configuration context to render the icon or the HTML preview.
   A reference corresponds to a given configuration if it is the URI of a non-versioned resource,
   the version URI for a versioned resource selected by the given configuration,
-  or a concept resource URI with a configuration query string that resolves to the versioned resource selected by the given configuration.
+  or a concept resource URI with a configuration query string that resolves to the versioned resource selected by the given configuration.</p>
 </section>
 <section id='trs'>
   <h2>Tracked Resource Sets</h2>
@@ -176,7 +177,7 @@
   <h2>Query Support</h2>
   <p>Configuration providers SHOULD support <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecQuery">OSLC 2.0 Query</a>
   for configurations and components.
-  Query for the following properties using <code>oslc.where</code> and <code>oslc.select</code> SHOULD be supported:
+  Query for the following properties using <code>oslc.where</code> and <code>oslc.select</code> SHOULD be supported:</p>
   <ul>
     <li><code>dcterms:title</code></li>
     <li><code>dcterms:created</code></li>
@@ -206,7 +207,7 @@
   <p>The acceptability of a configuration as a child contribution to a parent stream is governed by
   the <code>oslc_config:acceptedBy</code> property on the child configuration
   and the <code>oslc_config:accepts</code> property on the parent stream.
-  A configuration is a match, and thus acceptable as a contribution, if and only if:
+  A configuration is a match, and thus acceptable as a contribution, if and only if:</p>
   <ol>
     <li>The parent has an <code>oslc_config:accepts</code> property whose value is the same as one of the types of the child configuration, AND</li>
     <li>The child has an <code>oslc_config:acceptedBy</code> property whose value is the same as one of the types of the parent configuration.</li>
