@@ -11,14 +11,14 @@
   var respecConfig = {
       // specification status (e.g. WD, LCWD, WG-NOTE, etc.). If in doubt use ED.
       specStatus:           "WD",
-      edDraftURI:           "http://tools.oasis-open.org/version-control/browse/wsvn/oslc-ccm/trunk/specs/config-mgt.html",
+      edDraftURI:           "http://tools.oasis-open.org/version-control/browse/wsvn/oslc-ccm/trunk/specs/config-mgt/versioned-resources.html",
 
       // the specification's short name, as in http://www.w3.org/TR/short-name/
       shortName:            "OSLC Configuration Management 1.0",
 
       // if your specification has a subtitle that goes below the main
       // formal title, define it here
-      // subtitle:  "an excellent document",
+      subtitle:             "Versioned Resources",
 
       // if you wish the publication date to be other than the last modification, set this
       // publishDate:  "2009-08-06",
@@ -64,7 +64,6 @@
 <section id="toc"></section>
 <hr>
 <section id='sotd'>Editor's working draft.</section>
-</section>
 <section id='version-intro' class='informative'>
 <h2>Concept and Version Resources</h2>
   <p>This part of the OSLC Configuration Management Specification defines the representation and behavior of versioned resources - resources that have multiple versions.</p>
@@ -76,7 +75,7 @@
 </section>
 <section id='version-resources'>
 <h2>Version Resources</h2>
-  <p>A version resource defines a particular version of the state of a concept resource. 
+  <p>A version resource defines a particular version of the state of a concept resource.
     Not every past state is necessarily kept. A server MAY elide or discard states.</p>
   <p>A version resource URIs identifies a specific version of a concept resource with no further configuration context required.<p>
   <p>A version resource MUST have a type of <code>oslc_config:VersionResource</code>.<p>
@@ -112,7 +111,11 @@
   </ul>
   <p>A versioned resource provider MAY support the following operations on version resources:</p>
   <ul>
-    <li>PUT: Update the state of a specific version resource; this operation MAY succeed for providers that offer version resources with mutable state. In many cases, a PUT operation on a version resource would fail, since version resources may be immutable, or have many immutable properties.</li>
+    <li>PUT: Update the state of a specific version resource;
+    this operation MAY succeed by creating a new version,
+    or MAY succeed without creating a new version
+    for providers that offer version resources with mutable state.
+    A PUT operation on a version resource MAY fail, since version resources may be immutable, or have many immutable properties.</li>
     <li>DELETE: Delete the specified version resource.</li>
   </ul>
 </section>
