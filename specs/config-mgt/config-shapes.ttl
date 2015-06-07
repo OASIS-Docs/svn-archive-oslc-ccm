@@ -1,10 +1,77 @@
 @prefix dcterms:        <http://purl.org/dc/terms/> .
-@prefix foaf:           <http://http://xmlns.com/foaf/0.1/> .
+@prefix foaf:           <http://xmlns.com/foaf/0.1/> .
 @prefix oslc:           <http://open-services.net/ns/core#> .
 @prefix oslc_config:    <http://open-services.net/ns/config#> .
 @prefix prov:           <http://www.w3.org/ns/prov#> .
 @prefix rdf:            <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-@prefix xml:            <http://www.w3.org/2001/XMLSchema#> .
+@prefix xsd:            <http://www.w3.org/2001/XMLSchema#> .
+
+# ============================ Component shape ============================
+
+<#Component>
+    a                       oslc:ResourceShape ;
+    oslc:describes          oslc_config:Component ;
+    dcterms:title           "The shape of a component." ;
+    dcterms:description     """A component itself MAY be a versioned resource,
+indicated by the RDF type <code>oslc_config:VersionResource</code> on its versions, but need not be versioned;
+the semantics of versioned components are not defined by this specification.
+Typically, components themselves are not nested - that is,
+typically none of the members of an <code>oslc_config:Component</code> container are themselves of type <code>oslc_config:Component</code>;
+any required structure and hierarchy is realized through configurations,
+or through the structures within the configuration items themselves (e.g., versioned folders or directories)."""^^rdf:XMLLiteral ;
+    oslc:property
+        <#cmptype> ,
+        <#configurations> ,
+        <#streams> ,
+        <#baselines> ,
+        <#contribution> .
+
+<#cmptype>
+    a                        oslc:Property ;
+    oslc:name                "type" ;
+    oslc:occurs              oslc:One-or-many ;
+    oslc:propertyDefinition  rdf:type ;
+    oslc:representation      oslc:Reference ;
+    oslc:valueType           oslc:Resource ;
+    dcterms:description      """A resource type URI. A configuration MUST have a resource type of <code>oslc_config:Component</code>.
+A component MAY be a Linked Data Platform Container, containing the concept resources associated with this component.
+Providers MAY treat this property as read-only."""^^rdf:XMLLiteral .
+
+<#configurations>
+    a                        oslc:Property ;
+    oslc:name                "configurations" ;
+    oslc:occurs              oslc:Exactly-One ;
+    oslc:propertyDefinition  oslc_config:configurations ;
+    oslc:representation      oslc:Reference ;
+    oslc:valueType           oslc:Resource ;
+    dcterms:description      """The <a href="http://www.w3.org/TR/ldp/#ldpc">Linked Data Platform Container</a>
+that contains all the configurations (both streams and baselines) of this component.
+Providers MAY treat this property as read-only."""^^rdf:XMLLiteral .
+
+<#streams>
+    a                        oslc:Property ;
+    oslc:name                "streams" ;
+    oslc:occurs              oslc:Exactly-One ;
+    oslc:propertyDefinition  oslc_config:streams ;
+    oslc:representation      oslc:Reference ;
+    oslc:valueType           oslc:Resource ;
+    dcterms:description      """The <a href="http://www.w3.org/TR/ldp/#ldpc">Linked Data Platform Container</a>
+that contains all the streams of this component.
+A new stream is created by POSTing to this container."""^^rdf:XMLLiteral .
+
+<#baselines>
+    a                        oslc:Property ;
+    oslc:name                "configurations" ;
+    oslc:occurs              oslc:Exactly-One ;
+    oslc:propertyDefinition  oslc_config:baselines ;
+    oslc:representation      oslc:Reference ;
+    oslc:valueType           oslc:Resource ;
+    dcterms:description      """The <a href="http://www.w3.org/TR/ldp/#ldpc">Linked Data Platform Container</a>
+that contains all the baselines of this component.
+Since a new baseline is created by a POST to the baseline container of a stream,
+providers SHOULD treat this property as read-only."""^^rdf:XMLLiteral .
+
+# ============================ Configuration shape ============================
 
 <#Configuration>
     a               oslc:ResourceShape ;
