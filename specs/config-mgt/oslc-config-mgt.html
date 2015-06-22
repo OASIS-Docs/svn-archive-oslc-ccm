@@ -70,8 +70,20 @@
         "OSLCCore3": {
             title:     "OSLC Core 3.0",
             href:      "http://tools.oasis-open.org/version-control/browse/wsvn/oslc-core/specs/oslc-core-v3.html",
-            authors:   [ "Steve Speicher" ],
+            authors:   [ "Steve Speicher", "Jim Amsden" ],
             publisher: "OASIS",
+        },
+        "TRS": {
+            title:     "OSLC Tracked Resource Set",
+            href:      "http://open-services.net/wiki/core/TrackedResourceSet-2.0/",
+            authors:   [ "Steve Speicher", "Frank Budinsky", "Vivek Garg" ],
+            publisher: "http://open-services.net",
+        },
+        "ILDP": {
+            title:     "OSLC Indexable Linked Data Provider Specification",
+            href:      "http://open-services.net/wiki/core/IndexableLinkedDataProvider-2.0/",
+            authors:   [ "Jim des Rivieres" ],
+            publisher: "http://open-services.net",
         },
         "ITSM": {
             title:     "IT Service Management",
@@ -116,7 +128,7 @@
   <h2>Terminology</h2>
   <dl class="spaced">
     <dt><dfn>Version</dfn></dt>
-    <dd>A referenceable state of a resource. A resource with separateable referenceable versions is called a <em>versioned resource</em>.
+    <dd>A referenceable state of a resource. A resource with separable referenceable versions is called a <em>versioned resource</em>.
       Each version of such a resource is called a <em>version resource</em>, and can be referenced with a distinct URI.</dd>
     <dt><dfn>Revision</dfn></dt>
     <dd>This term is not used formally by the specifications, but informally it may refer to a version of a resource that is designed to replace an earlier version,
@@ -231,7 +243,7 @@
       a client needs to provide a configuration context within which the concept resource is resolved to a specific version. </p>
     <p>A client may request a specific configuration context in one of two ways:</p>
     <ul>
-      <li>When performing a GET on a concept URI, add an <code>Configuration-Context</code>header, passing the URI of a configuration resource as the value:
+      <li>When performing a GET on a concept URI, add an <code>Configuration-Context</code> header, passing the URI of a configuration resource as the value:
         <pre class='example'>GET /resources/conceptResourceA HTTP/1.1
 Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
       </li>
@@ -249,6 +261,9 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
 <section id='conformance'>
   <h2>Conformance</h2>
   <p>OSLC Configuration Management 1.0 servers MUST conform to [[!OSLCCore2]], and SHOULD conform to [[!OSLCCore3]] (and hence [[!LDP]]).</p>
+  <p>All Configuration Management resources SHOULD be compliant with [[!LDP]].</p>
+  <p>All Tracked Resource Sets for Configuration Management resources MUST be compliant with [[!TRS]],
+  and configuration servers providing such Tracked Resource Sets SHOULD follow the guidance in [[!ILDP]].</p>
 </section>
 <section id='namespaces'>
   <h2>Namespaces</h2>

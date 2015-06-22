@@ -67,9 +67,9 @@ oslc_config:Contribution
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "Contribution" ;
     rdfs:comment """A contribution represents the contribution of one configuration to another.
-Contribution resources SHOULD (MUST? TBD) be returned inline with the configuration resource.
+Contribution resources MUST be returned inline with the configuration resource.
 In the set of Contribution resources for a single parent configuration,
-there SHOULD be only one Contribution resource for a given contributed configuration.""" .
+there MUST be only one Contribution resource for a given contributed configuration.""" .
 
 oslc_config:Selections
     a rdfs:Class ;
