@@ -101,8 +101,9 @@ SHOULD include only content that is valid and suitable inside an XHTML <code>&lt
 <#identifier>
     a                       oslc:Property ;
     oslc:name               "identifier" ;
-    oslc:propertyDefinition dcterms:contributor ;
-    oslc:valueType          xsd:String ;
+    oslc:occurs             oslc:Zero-or-one ;
+    oslc:propertyDefinition dcterms:identifier ;
+    oslc:valueType          xsd:string ;
     oslc:readOnly           "true" ;
     dcterms:description     "A unique identifier for this component."^^rdf:XMLLiteral .
 
@@ -157,7 +158,7 @@ which could result in multiple values for this property."""^^rdf:XMLLiteral .
     oslc:name               "shortId" ;
     oslc:occurs             oslc:Zero-or-one ;
     oslc:propertyDefinition oslc:shortId ;
-    oslc:valueType          xsd:String ;
+    oslc:valueType          xsd:string ;
     dcterms:description     "A shorter and human-readable form of <code>dcterms:identifier</code> for the resource, such as a number."^^rdf:XMLLiteral .
 
 <#shortTitle>
@@ -174,7 +175,7 @@ SHOULD include only content that is valid inside an XHTML <code>&lt;span&gt;</co
     oslc:name               "subject" ;
     oslc:occurs             oslc:Zero-or-many ;
     oslc:propertyDefinition dcterms:modified ;
-    oslc:valueType          xsd:String ;
+    oslc:valueType          xsd:string ;
     dcterms:description     """Tag or keyword for a resource.
 Each occurrence of a <code>dcterms:subject</code> property denotes an additional tag for the resource."""^^rdf:XMLLiteral .
 

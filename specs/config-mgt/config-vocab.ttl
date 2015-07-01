@@ -15,7 +15,6 @@
 
 oslc_config:
     a owl:Ontology ;
-    vs:term_status "stable" ;
     dcterms:title "OSLC Configuration Management vocabulary" ;
     dcterms:description "The OSLC Configuration Management vocabulary defines terms for versioned resources and configurations of those versioned resources." ;
     rdfs:label "OSLC Configuration Management vocabulary" ;
@@ -105,7 +104,6 @@ oslc_config:acceptedBy
 
 oslc_config:branch
     a rdf:Property ;
-    vs:term_status "testing" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "branch" ;
     rdfs:comment "Identifies the configuration as one for a specific branch or variant of the component." .
