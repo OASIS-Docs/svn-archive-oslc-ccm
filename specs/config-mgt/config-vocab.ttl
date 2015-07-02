@@ -29,44 +29,52 @@ oslc_config:
 
 # Classes
 
+oslc_config:Baseline
+    a rdfs:Class ;
+    rdfs:isDefinedBy oslc_config: ;
+    rdfs:label "Baseline" ;
+    rdfs:subClassOf oslc_config:Configuration ;
+    rdfs:comment "An immutable configuration, with immutable contributions and immutable selections of immutable resources. All contributions to this configuration MUST be baselines." .
+
 oslc_config:Component
     a rdfs:Class ;
-    vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "Component" ;
     rdfs:comment "A unit of organization consisting of a set of versioned resources. Components are the units of configurability, and form reusable assets or building blocks." .
 
 oslc_config:Configuration
     a rdfs:Class ;
-    vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "Configuration" ;
     rdfs:comment "A configuration identifies a set of versions of resources in a component. Configurations commonly identify exactly one version of each resource in a component." .
 
 oslc_config:ConfigurationMatch
     a rdfs:Class ;
-    vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "ConfigurationMatch" ;
     rdfs:comment "Details of a single match for a given concept resource contained in the component of a configuration context, or one of the configurations contributed to that context." .
 
 oslc_config:Contribution
     a rdfs:Class ;
-    vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "Contribution" ;
     rdfs:comment "A contribution represents the contribution of one configuration to another." .
 
 oslc_config:Selections
     a rdfs:Class ;
-    vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "Selections" ;
     rdfs:comment "A resource listing the version resources selected by a configuration." .
 
+oslc_config:Stream
+    a rdfs:Class ;
+    rdfs:isDefinedBy oslc_config: ;
+    rdfs:label "Stream" ;
+    rdfs:subClassOf oslc_config:Configuration ;
+    rdfs:comment "A mutable configuration. Contributions to this configuration may be streams or baselines." .
+
 oslc_config:VersionResource
     a rdfs:Class ;
-    vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "VersionResource" ;
     rdfs:comment "This type is used as a marker for any version resource." .
@@ -75,17 +83,28 @@ oslc_config:VersionResource
 
 oslc_config:accepts
     a rdf:Property ;
-    vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "accepts" ;
     rdfs:comment "A type of configuration acceptable as a contribution to the subject configuration." .
 
 oslc_config:acceptedBy
     a rdf:Property ;
-    vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "acceptedBy" ;
     rdfs:comment "A type of configuration accepted as a contribution by the subject configuration." .
+
+oslc_config:baselineOfStream
+    a rdf:Property ;
+    rdfs:isDefinedBy oslc_config: ;
+    rdfs:label "baselineOfStream" ;
+    rdfs:comment "The stream from which a baseline was made." .
+
+
+oslc_config:baselines
+    a rdf:Property ;
+    rdfs:isDefinedBy oslc_config: ;
+    rdfs:label "baselines" ;
+    rdfs:comment "A Linked Data Platform Container for baselines of a stream." .
 
 oslc_config:branch
     a rdf:Property ;
@@ -95,28 +114,30 @@ oslc_config:branch
 
 oslc_config:component
     a rdf:Property ;
-    vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "component" ;
     rdfs:comment "A reference to a Component resource, indicating the component from which a configuration selects versions." .
 
 oslc_config:configuration
     a rdf:Property ;
-    vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "onfiguration" ;
     rdfs:comment "A reference to a Configuration resource." .
 
+oslc_config:configurations
+    a rdf:Property ;
+    rdfs:isDefinedBy oslc_config: ;
+    rdfs:label "streams" ;
+    rdfs:comment "A Linked Data Platform Container for configurations of a component." .
+
 oslc_config:contribution
     a rdf:Property ;
-    vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "contribution" ;
     rdfs:comment "A reference to a Contribution resource." .
 
 oslc_config:contributionOrder
     a rdf:Property ;
-    vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "contributionOrder" ;
     rdfs:comment "The ordering value for a contribution." .
@@ -124,42 +145,48 @@ oslc_config:contributionOrder
 # TBD - may be obsolete
 oslc_config:derivedFrom
     a rdf:Property ;
-    vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "derivedFrom" ;
     rdfs:comment "For a stream created by copying some other configuration, the stream or baseline from which this stream was first copied." .
 
-oslc_config:matchOrder
+oslc_config:match
     a rdf:Property ;
-    vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "matchOrder" ;
+    rdfs:comment "A reference to a match of a resource or component in a configuration." .
+
+oslc_config:matchOrder
+    a rdf:Property ;
+    rdfs:isDefinedBy oslc_config: ;
+    rdfs:label "match" ;
     rdfs:comment "The ordering value for a configuration match." .
 
 oslc_config:previousBaseline
     a rdf:Property ;
-    vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "previousBaseline" ;
     rdfs:comment "For a stream or a baseline, a link to the most recent baseline of the same stream." .
 
 oslc_config:selections
     a rdf:Property ;
-    vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "selections" ;
     rdfs:comment "A reference to a Selections resource." .
 
 oslc_config:selects
     a rdf:Property ;
-    vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "selects" ;
     rdfs:comment "A reference to a selected version resource." .
 
+oslc_config:streams
+    a rdf:Property ;
+    rdfs:isDefinedBy oslc_config: ;
+    rdfs:label "streams" ;
+    rdfs:comment "A Linked Data Platform Container for streams created from a baseline." .
+
 oslc_config:versionId
     a rdf:Property ;
-    vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "versionId" ;
     rdfs:comment "A human-readable version identifier." .
@@ -168,21 +195,18 @@ oslc_config:versionId
 
 oslc_config:allMatches
     a rdfs:Resource ;
-    vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "allMatches" ;
     rdfs:comment "Used to request that all possible matches are found for a concept resource in one or more components in a configuration context." .
 
 oslc_config:firstMatch
     a rdfs:Resource ;
-    vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "firstMatch" ;
     rdfs:comment "Used to request that only the first match is found for a concept resource in one or more components in a configuration context." .
 
 oslc_config:globalConfigurationService
     a rdfs:Resource ;
-    vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "globalConfigurationService" ;
     rdfs:comment "An oslc:usage value marking a global configuration service." .

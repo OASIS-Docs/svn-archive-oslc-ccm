@@ -80,7 +80,7 @@ The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>
     a                       oslc:Property ;
     oslc:name               "created" ;
     oslc:occurs             oslc:Zero-or-one ;
-    oslc:propertyDefinition dcterms:contributor ;
+    oslc:propertyDefinition dcterms:created ;
     oslc:valueType          xsd:dateTime ;
     oslc:readOnly           true ;
     dcterms:description     """Timestamp of resource creation (reference: Dublin Core).
@@ -90,7 +90,7 @@ The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>
     a                       oslc:Property ;
     oslc:name               "creator" ;
     oslc:occurs             oslc:Zero-or-many ;
-    oslc:propertyDefinition dcterms:contributor ;
+    oslc:propertyDefinition dcterms:creator ;
     oslc:representation     oslc:Either ;
     oslc:valueType          oslc:Resource ;
     oslc:readOnly           true ;
@@ -110,7 +110,7 @@ SHOULD include only content that is valid and suitable inside an XHTML <code>&lt
     a                       oslc:Property ;
     oslc:name               "identifier" ;
     oslc:occurs             oslc:Zero-or-one;
-    oslc:propertyDefinition dcterms:contributor ;
+    oslc:propertyDefinition dcterms:identifier ;
     oslc:valueType          xsd:string ;
     oslc:readOnly           true ;
     dcterms:description     "A unique identifier for this component."^^rdf:XMLLiteral .
@@ -182,7 +182,7 @@ SHOULD include only content that is valid inside an XHTML <code>&lt;span&gt;</co
     a                       oslc:Property ;
     oslc:name               "subject" ;
     oslc:occurs             oslc:Zero-or-many ;
-    oslc:propertyDefinition dcterms:modified ;
+    oslc:propertyDefinition dcterms:subject ;
     oslc:valueType          xsd:string ;
     dcterms:description     """Tag or keyword for a resource.
 Each occurrence of a <code>dcterms:subject</code> property denotes an additional tag for the resource."""^^rdf:XMLLiteral .
