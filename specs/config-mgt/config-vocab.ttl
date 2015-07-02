@@ -34,57 +34,42 @@ oslc_config:Component
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "Component" ;
-    rdfs:comment """A unit of organization consisting of a set of versioned resources.
-Components are the units of configurability, and form reusable assets or building blocks.""" .
+    rdfs:comment "A unit of organization consisting of a set of versioned resources. Components are the units of configurability, and form reusable assets or building blocks." .
 
 oslc_config:Configuration
     a rdfs:Class ;
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "Configuration" ;
-    rdfs:comment """A configuration identifies a set of versions of resources in a component.
-Configurations commonly identify exactly one version of each resource in a component.
-The resources can be unchanging (from a baseline) or open to change (in development).
-Configurations can be hierarchical, so that they contain contributed configurations,
-identifying further sets of versions of resources in other components.
-A global configuration is a type of hierarchical configuration with a set of configurations contributed by multiple tools or configuration management providers,
-allowing you to define all the relevant resources for a system.
-Using global configurations, you can establish a configuration context across multiple tools,
-even when each tool stores its resources in otherwise unrelated configurations and repositories.""" .
+    rdfs:comment "A configuration identifies a set of versions of resources in a component. Configurations commonly identify exactly one version of each resource in a component." .
 
 oslc_config:ConfigurationMatch
     a rdfs:Class ;
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "ConfigurationMatch" ;
-    rdfs:comment """Details of a single match for a given concept resource contained in the component of a configuration context,
-or one of the configurations contributed to that context.""" .
+    rdfs:comment "Details of a single match for a given concept resource contained in the component of a configuration context, or one of the configurations contributed to that context." .
 
 oslc_config:Contribution
     a rdfs:Class ;
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "Contribution" ;
-    rdfs:comment """A contribution represents the contribution of one configuration to another.
-Contribution resources MUST be returned inline with the configuration resource.
-In the set of Contribution resources for a single parent configuration,
-there MUST be only one Contribution resource for a given contributed configuration.""" .
+    rdfs:comment "A contribution represents the contribution of one configuration to another." .
 
 oslc_config:Selections
     a rdfs:Class ;
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "Selections" ;
-    rdfs:comment """A resource listing the version resources selected by a configuration.
-This resource MAY be a Linked Data Platform Container.""" .
+    rdfs:comment "A resource listing the version resources selected by a configuration." .
 
 oslc_config:VersionResource
     a rdfs:Class ;
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "VersionResource" ;
-    rdfs:comment """This type is used as a marker for any version resource.
-The resource MUST match the shape <a href="./config-shapes.html#VersionResource">oslc-config-shapes:VersionResource</a>.""" .
+    rdfs:comment "This type is used as a marker for any version resource." .
 
 # Properties
 
@@ -127,7 +112,7 @@ oslc_config:contribution
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "contribution" ;
-    rdfs:comment "A reference to a Contribution resource. " .
+    rdfs:comment "A reference to a Contribution resource." .
 
 oslc_config:contributionOrder
     a rdf:Property ;
@@ -136,27 +121,13 @@ oslc_config:contributionOrder
     rdfs:label "contributionOrder" ;
     rdfs:comment "The ordering value for a contribution." .
 
+# TBD - may be obsolete
 oslc_config:derivedFrom
     a rdf:Property ;
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "derivedFrom" ;
-    rdfs:comment """For a stream created by copying some other configuration, the stream or baseline from which this stream was first copied.
-On creation of the stream via a POST, this property defines the intial content of the stream
-(typically, but not necessarily, by copying the <code>oslc_config:selections</code> property and the associated <code>oslc_config:Selections</code> resources).
-It is an error if the baseline or stream to be copied is not one for the same component as that for the stream being created.
-This property may be absent for streams created as new empty streams.
-The property is undefined for baselines; it MAY be absent, or it MAY have the same value as <code>oslc_config:baselineOfStream</code>.
-Providers SHOULD treat this property as read-only after intial creation.""" .
-
-oslc_config:immutable
-    a rdf:Property ;
-    vs:term_status "stable" ;
-    rdfs:isDefinedBy oslc_config: ;
-    rdfs:label "immutable" ;
-    rdfs:comment """True if the resource is immutable.
-An immutable configuration has an immutable set of immutable contributions and selections,
-and all the contributed configurations and all the selected version resources MUST also be immutable.""" .
+    rdfs:comment "For a stream created by copying some other configuration, the stream or baseline from which this stream was first copied." .
 
 oslc_config:matchOrder
     a rdf:Property ;
@@ -170,20 +141,7 @@ oslc_config:previousBaseline
     vs:term_status "stable" ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "previousBaseline" ;
-    rdfs:comment """For a stream or a baseline, a link to the most recent baseline of the same stream.
-When creating a non-empty stream using <code>oslc_config:derivedFrom</code> to copy from another stream of the same component,
-the initial value of the <code>previousBaseline</code> property of the new stream should be copied from the value of
-<code>previousBaseline</code> on the stream being copied.
-When creating a non-empty stream using <code>oslc_config:derivedFrom</code> to copy from another baseline of the same component,
-the <code>previousBaseline</code> property of the new stream should be the same as the <code>oslc_config:derivedFrom</code> value,
-referencing the baseline being copied.
-When creating a new empty stream, the <code>previousBaseline</code> need not be set, or MAY be set to reference an empty baseline of the component.
-When creating a new baseline from a stream, the <code>previousBaseline</code> property of the new baseline should be copied from
-the previous value of <code>previousBaseline</code> on the stream,
-and the <code>previousBaseline</code> value on the stream should be updated to refer to the newly created baseline.
-The chain of <code>previousBaseline</code> links thus shows the history of baselines of a stream.
-Multiple values of <code>previousBaseline</code> may indicate a merge of several baselines into one stream,
-though this specification does not define how that is achieved.""" .
+    rdfs:comment "For a stream or a baseline, a link to the most recent baseline of the same stream." .
 
 oslc_config:selections
     a rdf:Property ;

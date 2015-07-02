@@ -74,7 +74,7 @@ The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>
     oslc:occurs             oslc:Zero-or-one ;
     oslc:propertyDefinition dcterms:contributor ;
     oslc:valueType          xsd:dateTime ;
-    oslc:readOnly           "true" ;
+    oslc:readOnly           true ;
     dcterms:description     """Timestamp of resource creation (reference: Dublin Core).
     Each resource SHOULD have one instance of this property."""^^rdf:XMLLiteral .
 
@@ -85,7 +85,7 @@ The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>
     oslc:propertyDefinition dcterms:contributor ;
     oslc:representation     oslc:Either ;
     oslc:valueType          oslc:Resource ;
-    oslc:readOnly           "true" ;
+    oslc:readOnly           true ;
     dcterms:description     """Creator or creators of resource (reference: Dublin Core).
 The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>, but could be any type."""^^rdf:XMLLiteral .
 
@@ -104,7 +104,7 @@ SHOULD include only content that is valid and suitable inside an XHTML <code>&lt
     oslc:occurs             oslc:Zero-or-one ;
     oslc:propertyDefinition dcterms:identifier ;
     oslc:valueType          xsd:string ;
-    oslc:readOnly           "true" ;
+    oslc:readOnly           true ;
     dcterms:description     "A unique identifier for this component."^^rdf:XMLLiteral .
 
 <#instanceShape>
@@ -114,7 +114,7 @@ SHOULD include only content that is valid and suitable inside an XHTML <code>&lt
     oslc:propertyDefinition oslc:instanceShape ;
     oslc:representation     oslc:Reference ;
     oslc:valueType          oslc:Resource ;
-    oslc:readOnly           "true" ;
+    oslc:readOnly           true ;
     dcterms:description     """The URI of a Resource Shape that describes the possible properties, occurrence, value types, allowed values and labels.
 This shape information is useful in displaying the subject resource as well as guiding clients in performing modifications.
 Instance shapes may be specific to the authenticated user associated with the request that retrieved the resource,
@@ -126,7 +126,7 @@ the current state of the resource and other factors and thus should not be cache
     oslc:occurs             oslc:Zero-or-one ;
     oslc:propertyDefinition dcterms:modified ;
     oslc:valueType          xsd:dateTime ;
-    oslc:readOnly           "true" ;
+    oslc:readOnly           true ;
     dcterms:description     """Timestamp of latest resource modification (reference: Dublin Core).
     Each resource SHOULD have one instance of this property."""^^rdf:XMLLiteral .
 
@@ -137,7 +137,7 @@ the current state of the resource and other factors and thus should not be cache
     oslc:propertyDefinition oslc:modifiedBy ;
     oslc:representation     oslc:Either ;
     oslc:valueType          oslc:Resource ;
-    oslc:readOnly           "true" ;
+    oslc:readOnly           true ;
     dcterms:description     """The entity that most recently modified the subject resource.
 The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>, but could be any type."""^^rdf:XMLLiteral .
 
@@ -148,7 +148,7 @@ The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>
     oslc:propertyDefinition oslc:serviceProvider ;
     oslc:representation     oslc:Reference ;
     oslc:valueType          oslc:Resource ;
-    oslc:readOnly           "true" ;
+    oslc:readOnly           true ;
     dcterms:description     """A link to the resource's OSLC Service Provider.
 There may be cases when the subject resource is available from a service provider that implements multiple domain specifications,
 which could result in multiple values for this property."""^^rdf:XMLLiteral .
@@ -236,7 +236,7 @@ or to which this configuration may be added as a contribution. Providers MAY tre
     a                        oslc:Property ;
     oslc:name                "acceptedBy" ;
     oslc:occurs              oslc:Zero-or-many ;
-    oslc:readOnly           "true" ;
+    oslc:readOnly            true ;
     oslc:propertyDefinition  oslc_config:acceptedBy ;
     oslc:representation      oslc:Reference ;
     oslc:valueType           oslc:Resource ;
@@ -249,7 +249,7 @@ that is, it can only be a root of a configuration hierarchy
     a                        oslc:Property ;
     oslc:name                "baselineOfStream" ;
     oslc:occurs              oslc:Exactly-one ;
-    oslc:readOnly           "true" ;
+    oslc:readOnly            true ;
     oslc:propertyDefinition  oslc_config:baselineOfStream ;
     oslc:representation      oslc:Reference ;
     oslc:valueType           oslc:Resource ;
@@ -261,7 +261,7 @@ but this property remains valuable to relate all baselines of the same stream.""
     a                        oslc:Property ;
     oslc:name                "component" ;
     oslc:occurs              oslc:Exactly-one ;
-    oslc:readOnly           "true" ;
+    oslc:readOnly            true ;
     oslc:propertyDefinition  oslc_config:component ;
     oslc:representation      oslc:Reference ;
     oslc:valueType           oslc:Resource ;
@@ -279,7 +279,10 @@ The component is an invariant relating the different configurations of the same 
 The set of resource versions identified by this configuration includes the set determined by the
 <code>oslc_config:selections</code> resource, and each of the sets of resource versions identified by the contributed configurations.
 A user may request an update to a configuration to change the set of contributions;
-servers MUST deny such requests if any added contributions do not <a href="oslc-config-mgt.html#matching_contribs">match</a> this configuration."""^^rdf:XMLLiteral .
+servers MUST deny such requests if any added contributions do not <a href="oslc-config-mgt.html#matching_contribs">match</a> this configuration.
+Contribution resources MUST be returned inline with the configuration resource.
+In the set of Contribution resources for a single parent configuration,
+there MUST be only one Contribution resource for a given contributed configuration."""^^rdf:XMLLiteral .
 
 <#previousBaseline>
     a                        oslc:Property ;
@@ -310,7 +313,8 @@ The target is likely to be of type <code>oslc_config:Selections</code>."""^^rdf:
     oslc:valueType           oslc:Resource ;
     dcterms:description      """The <a href="http://www.w3.org/TR/ldp/#ldpc">Linked Data Platform Container</a>
 that contains all the streams derived from this baseline.
-A new stream derived from this baseline is created by a POST to this container."""^^rdf:XMLLiteral .
+A new stream derived from this baseline is created by a POST to this container;
+a <code>previousBaseline</code> property of the new stream MUST be set to refer to this baseline."""^^rdf:XMLLiteral .
 
 
 # ============================ Stream shape ============================
@@ -361,7 +365,7 @@ or to which this configuration may be added as a contribution. Providers MAY tre
     a                        oslc:Property ;
     oslc:name                "accepts" ;
     oslc:occurs              oslc:Zero-or-many ;
-    oslc:readOnly           "true" ;
+    oslc:readOnly            true ;
     oslc:propertyDefinition  oslc_config:accepts ;
     oslc:representation      oslc:Reference ;
     oslc:valueType           oslc:Resource ;
@@ -378,17 +382,25 @@ that is, it can only be a leaf in a configuration hierarchy."""^^rdf:XMLLiteral 
     oslc:valueType           oslc:Resource ;
     dcterms:description      """The <a href="http://www.w3.org/TR/ldp/#ldpc">Linked Data Platform Container</a>
 that contains all the baselines of this stream.
-A new baseline of this stream is created by a POST to this container."""^^rdf:XMLLiteral .
+A new baseline of this stream is created by a POST to this container.
+When creating a new baseline from a stream, the <code>previousBaseline</code> property of the new baseline MUST be copied from
+the previous value of <code>previousBaseline</code> on the stream,
+and the <code>previousBaseline</code> value on the stream MUST be updated to refer to the newly created baseline.
+The chain of <code>previousBaseline</code> links thus shows the history of baselines of a stream."""^^rdf:XMLLiteral .
 
 <#derivedFrom>
     a                        oslc:Property ;
     oslc:name                "derivedFrom" ;
     oslc:occurs              oslc:Zero-or-many ;
-    oslc:readOnly           "true" ;
+    oslc:readOnly            true ;
     oslc:propertyDefinition  oslc_config:derivedFrom ;
     oslc:representation      oslc:Reference ;
     oslc:valueType           oslc:Resource ;
-    dcterms:description      "A stream or baseline from which this stream was first copied."^^rdf:XMLLiteral .
+    dcterms:description      """A stream or baseline from which this stream was first copied.
+This property may be absent for streams created as new empty streams.
+Multiple instances of this property imply the stream was initially formed from a merge from one or more baselines.
+The property is undefined for baselines; it MAY be absent, or it MAY have the same value as <code>oslc_config:baselineOfStream</code>.
+Providers SHOULD treat this property as read-only after intial creation."""^^rdf:XMLLiteral .
 
 <#spreviousBaseline>
     a                        oslc:Property ;
@@ -400,3 +412,4 @@ A new baseline of this stream is created by a POST to this container."""^^rdf:XM
     dcterms:description      """A reference to the immediately preceeding baseline of this stream.
 Multiple instances of this property imply the stream was merged from one or more baselines,
 and no baseline of the merged result has yet been taken."""^^rdf:XMLLiteral .
+

@@ -140,11 +140,13 @@
     <dt><dfn>Component</dfn></dt>
     <dd>A unit of organization consisting of a set of versioned resources (not a set of versions of those resources).
       Components are the units of configurability, and form reusable assets or building blocks.
-      The granularity of a component varies between providers, but typically it contains the set of resources used in some product, project, or a subdivision of such a set. </dd>
+      The granularity of a component varies between providers, but typically it contains the set of resources used in some product, project, or a subdivision of such a set.</dd>
     <dt><dfn>Configuration</dfn></dt>
-    <dd>A set of versions of resources in a component. Configurations commonly identify exactly one version of each resource in a component.
+    <dd>A configuration identifies a set of versions of resources in a component.
+    Configurations commonly identify exactly one version of each resource in a component.
     The resources can be unchanging (from a baseline) or open to change (in development).
-    In some systems, configurations can be hierarchical, so that they contain contributed configurations, identifying further sets of versions of resources in other components.</dd>
+    In some systems, configurations can be hierarchical, so that they contain contributed configurations,
+    identifying further sets of versions of resources in other components.</dd>
     <dt><dfn>Global Configuration</dfn></dt>
     <dd>A configuration that identifies a set of configurations contributed by multiple tools or configuration management servers,
     allowing you to define all the relevant resources for a system.

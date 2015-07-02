@@ -9,7 +9,7 @@
 <#VersionResource>
     a                       oslc:ResourceShape ;
     oslc:describes          oslc_config:VersionResource ;
-    dcterms:title           "The shape of a versioned resource." ;
+    dcterms:title           "The shape of a versioned resource: all versioned resources MUST match this shape</a>." ;
     oslc:property
 
 # Properties with the version resource URI as the subject
@@ -82,7 +82,7 @@ The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>
     oslc:occurs             oslc:Zero-or-one ;
     oslc:propertyDefinition dcterms:contributor ;
     oslc:valueType          xsd:dateTime ;
-    oslc:readOnly           "true" ;
+    oslc:readOnly           true ;
     dcterms:description     """Timestamp of resource creation (reference: Dublin Core).
     Each resource SHOULD have one instance of this property."""^^rdf:XMLLiteral .
 
@@ -93,7 +93,7 @@ The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>
     oslc:propertyDefinition dcterms:contributor ;
     oslc:representation     oslc:Either ;
     oslc:valueType          oslc:Resource ;
-    oslc:readOnly           "true" ;
+    oslc:readOnly           true ;
     dcterms:description     """Creator or creators of resource (reference: Dublin Core).
 The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>, but could be any type."""^^rdf:XMLLiteral .
 
@@ -109,9 +109,10 @@ SHOULD include only content that is valid and suitable inside an XHTML <code>&lt
 <#identifier>
     a                       oslc:Property ;
     oslc:name               "identifier" ;
+    oslc:occurs             oslc:Zero-or-one;
     oslc:propertyDefinition dcterms:contributor ;
-    oslc:valueType          xsd:String ;
-    oslc:readOnly           "true" ;
+    oslc:valueType          xsd:string ;
+    oslc:readOnly           true ;
     dcterms:description     "A unique identifier for this component."^^rdf:XMLLiteral .
 
 <#instanceShape>
@@ -121,7 +122,7 @@ SHOULD include only content that is valid and suitable inside an XHTML <code>&lt
     oslc:propertyDefinition oslc:instanceShape ;
     oslc:representation     oslc:Reference ;
     oslc:valueType          oslc:Resource ;
-    oslc:readOnly           "true" ;
+    oslc:readOnly           true ;
     dcterms:description     """The URI of a Resource Shape that describes the possible properties, occurrence, value types, allowed values and labels.
 This shape information is useful in displaying the subject resource as well as guiding clients in performing modifications.
 Instance shapes may be specific to the authenticated user associated with the request that retrieved the resource,
@@ -133,7 +134,7 @@ the current state of the resource and other factors and thus should not be cache
     oslc:occurs             oslc:Zero-or-one ;
     oslc:propertyDefinition dcterms:modified ;
     oslc:valueType          xsd:dateTime ;
-    oslc:readOnly           "true" ;
+    oslc:readOnly           true ;
     dcterms:description     """Timestamp of latest resource modification (reference: Dublin Core).
     Each resource SHOULD have one instance of this property."""^^rdf:XMLLiteral .
 
@@ -144,7 +145,7 @@ the current state of the resource and other factors and thus should not be cache
     oslc:propertyDefinition oslc:modifiedBy ;
     oslc:representation     oslc:Either ;
     oslc:valueType          oslc:Resource ;
-    oslc:readOnly           "true" ;
+    oslc:readOnly           true ;
     dcterms:description     """The entity that most recently modified the subject resource.
 The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>, but could be any type."""^^rdf:XMLLiteral .
 
@@ -155,7 +156,7 @@ The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>
     oslc:propertyDefinition oslc:serviceProvider ;
     oslc:representation     oslc:Reference ;
     oslc:valueType          oslc:Resource ;
-    oslc:readOnly           "true" ;
+    oslc:readOnly           true ;
     dcterms:description     """A link to the resource's OSLC Service Provider.
 There may be cases when the subject resource is available from a service provider that implements multiple domain specifications,
 which could result in multiple values for this property."""^^rdf:XMLLiteral .
@@ -165,7 +166,7 @@ which could result in multiple values for this property."""^^rdf:XMLLiteral .
     oslc:name               "shortId" ;
     oslc:occurs             oslc:Zero-or-one ;
     oslc:propertyDefinition oslc:shortId ;
-    oslc:valueType          xsd:String ;
+    oslc:valueType          xsd:string ;
     dcterms:description     "A shorter and human-readable form of <code>dcterms:identifier</code> for the resource, such as a number."^^rdf:XMLLiteral .
 
 <#shortTitle>
@@ -182,7 +183,7 @@ SHOULD include only content that is valid inside an XHTML <code>&lt;span&gt;</co
     oslc:name               "subject" ;
     oslc:occurs             oslc:Zero-or-many ;
     oslc:propertyDefinition dcterms:modified ;
-    oslc:valueType          xsd:String ;
+    oslc:valueType          xsd:string ;
     dcterms:description     """Tag or keyword for a resource.
 Each occurrence of a <code>dcterms:subject</code> property denotes an additional tag for the resource."""^^rdf:XMLLiteral .
 
