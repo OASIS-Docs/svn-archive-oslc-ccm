@@ -9,7 +9,7 @@
 <#VersionResource>
     a                       oslc:ResourceShape ;
     oslc:describes          oslc_config:VersionResource ;
-    dcterms:title           "The shape of a versioned resource: all versioned resources MUST match this shape</a>." ;
+    dcterms:title           "The shape of a versioned resource: all versioned resources MUST match this shape." ;
     oslc:property
 
 # Properties with the version resource URI as the subject
@@ -246,7 +246,6 @@ This is likely to reference an earlier version of the same concept resource;
 use of <code>oslc_config:derivedFrom</code> or <code>prov:wasDerivedFrom</code> is recommended to indicate an earlier version of the same concept resource.
 The subject of each instance of this property MUST be the concept resource URI; the object is likely to be a version resource URI."""^^rdf:XMLLiteral .
 
-# Match property of a VersionResource shape returned from AllMatch search
 
 <#match>
     a                       oslc:Property ;
@@ -256,10 +255,10 @@ The subject of each instance of this property MUST be the concept resource URI; 
     oslc:propertyDefinition oslc_config:match ;
     oslc:representation     oslc:Inline ;
     oslc:valueType          oslc:Resource ;
-    oslc:valueShape         <#configurationMatch> ;
+    oslc:valueShape         <#ConfigurationMatch> ;
     dcterms:description     """A URI used as the subject for triples identifying one match for a configuration of a component containing this resource.
-Triples with this subject are returned only when a concept resource is requested in a configuration context, and the request includes the header
-   <code>Prefer: return=representation; include=&amp;quot;http://open-services.net/ns/config﹟AllMatches&amp;quot;</code>."""^^rdf:XMLLiteral .
+This property itself, and the triples with this subject are returned only when a concept resource is requested in a configuration context, and the request includes the header
+   <code>Prefer: return=representation; include=&amp;quot;http://open-services.net/ns/config﹟allMatches&amp;quot;</code>."""^^rdf:XMLLiteral .
 
 # The ConfigurationMatch shape referenced by the above match property
 
