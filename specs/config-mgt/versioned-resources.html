@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html xmlns='http://www.w3.org/1999/xhtml'>
 <head>
-<meta charset='utf-8'>
+<meta charset='utf-8' />
 <title>OSLC Configuration Management - Versioned Resources</title>
-<link rel="stylesheet" type="text/css" href="../../styles/oslc-ccm-styles.css">
-<link rel="stylesheet" type="text/css" href="../../styles/table-styles.css">
-<link rel="stylesheet" type="text/css" href="../../styles/definition-styles.css">
+<link rel="stylesheet" type="text/css" href="../../styles/oslc-ccm-styles.css" />
+<link rel="stylesheet" type="text/css" href="../../styles/table-styles.css" />
+<link rel="stylesheet" type="text/css" href="../../styles/definition-styles.css" />
 <script src='http://sspeiche.github.io/respec/builds/oasis/respec-oasis-common.js' async class='remove'></script>
 <script class='remove'>
   var respecConfig = {
@@ -62,7 +62,7 @@
 </head>
 <body>
 <section id="toc"></section>
-<hr>
+<hr />
 <section id='sotd'>Editor's working draft.</section>
 <section id='version-intro' class='informative'>
 <h2>Concept and Version Resources</h2>
@@ -77,8 +77,8 @@
 <h2>Version Resources</h2>
   <p>A version resource defines a particular version of the state of a concept resource.
     Not every past state is necessarily kept. A server MAY elide or discard states.</p>
-  <p>A version resource URIs identifies a specific version of a concept resource with no further configuration context required.<p>
-  <p>A version resource MUST have a type of <code>oslc_config:VersionResource</code>.<p>
+  <p>A version resource URIs identifies a specific version of a concept resource with no further configuration context required.</p>
+  <p>A version resource MUST have a type of <code>oslc_config:VersionResource</code>.</p>
   <p>A version resource MUST be related to its concept resource using the <code>dcterms:isVersionOf</code> property.</p>
   <p>Version resources SHOULD be compliant with the <a href="http://www.w3.org/TR/ldp/">Linked Data Platform 1.0</a>.</p>
   <p>Version resources SHOULD have an <code>oslc_config:versionId</code> property.</p>
@@ -107,7 +107,7 @@
   <ul>
     <li>HEAD: Retrieve information about a specific version resource.</li>
     <li>GET: Retrieve the state of a specific version resource.</li>
-    <li>OPTIONS: Get information about the available operations on a version resource.<li>
+    <li>OPTIONS: Get information about the available operations on a version resource.</li>
   </ul>
   <p>A versioned resource provider MAY support the following operations on version resources:</p>
   <ul>
@@ -128,13 +128,12 @@
 <section id="vcompact">
   <h2>Compact Rendering</h2>
   <p>A versioned resource provider SHOULD implement compact rendering, both for concept resources and version resources.
-    See TBD for the handling of configuration context in such rendering.
+    See TBD for the handling of configuration context in such rendering.</p>
 </section>
 <section id='vtrs'>
   <h2>Tracked Resource Sets</h2>
   <p>A versioned resource provider MAY publish version resources in a Tracked Resource Set;
   see TBD for the requirements for Tracked Resource Sets with configuration context.</p>
-</section>
 </section>
 </body>
 </html>
