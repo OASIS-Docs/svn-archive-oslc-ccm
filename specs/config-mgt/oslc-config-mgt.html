@@ -127,50 +127,64 @@
 <section id='terminology'>
   <h2>Terminology</h2>
   <dl class="spaced">
-    <dt><dfn>Version</dfn></dt>
-    <dd>A referenceable state of a resource. A resource with separable referenceable versions is called a <em>versioned resource</em>.
-      Each version of such a resource is called a <em>version resource</em>, and can be referenced with a distinct URI.</dd>
-    <dt><dfn>Revision</dfn></dt>
-    <dd>This term is not used formally by the specifications, but informally it may refer to a version of a resource that is designed to replace an earlier version,
-    such as an edited version of a source file, or a modified requirement.</dd>
-    <dt><dfn>Variant</dfn></dt>
-    <dd>This term is not used formally by the specifications, but informally it may refer to a version of a resource that is identified by
-    a specific set of characteristics that distinguish it from other versions of that resource,
-    where each variant can exist at the same time as those other versions of the resource.</dd>
+
+    <dt><dfn>Baseline</dfn></dt>
+    <dd>An immutable configuration of one or more components that corresponds to some meaningful state of its resources.
+    The set of configuration items in a baseline cannot be changed; the state of each of those items cannot be changed.
+    Some of the metadata on the baseline itself may be changed, such as tags, comments, etc.
+    Baselines are useful for recording deliverables, enabling a team to work with a known configuration, or as an initial state for some new stream of work.</dd>
+
+    <dt><dfn>Branch</dfn></dt>
+    <dd>(<em>verb</em>) to create a configuration for parallel or insulated development.<br />
+      (<em>noun</em>) the result of parallel or insulated development after branching - that is, a sequence of baselines, usually with a stream at the end of the branch.</dd>
+
     <dt><dfn>Component</dfn></dt>
     <dd>A unit of organization consisting of a set of versioned resources (not a set of versions of those resources).
       Components are the units of configurability, and form reusable assets or building blocks.
       The granularity of a component varies between providers, but typically it contains the set of resources used in some product, project, or a subdivision of such a set.</dd>
+
     <dt><dfn>Configuration</dfn></dt>
     <dd>A configuration identifies a set of versions of resources in a component.
     Configurations commonly identify exactly one version of each resource in a component.
     The resources can be unchanging (from a baseline) or open to change (in development).
     In some systems, configurations can be hierarchical, so that they contain contributed configurations,
     identifying further sets of versions of resources in other components.</dd>
+
+    <dt><dfn>Container</dfn></dt>
+    <dd>A <a href="http://www.w3.org/TR/ldp/#ldpc">Linked Data Platform Container</a>, often abbreviated to <em><strong>LDPC</strong></em>.</dd>
+
+    <dt><dfn>Contribution</dfn></dt>
+    <dd>A configuration that is a member of the set of configurations making up a configuration.
+    The set of versioned resources in a configuration is the union of the set of versioned resources in that configuration and all its contributions;
+    contributions are ordered to resolve any conflicts between that set.</dd>
+
     <dt><dfn>Global Configuration</dfn></dt>
     <dd>A configuration that identifies a set of configurations contributed by multiple tools or configuration management servers,
     allowing you to define all the relevant resources for a system.
     Using global configurations, you can establish a configuration context across multiple tools,
     even when each tool stores its resources in otherwise unrelated configurations and repositories.</dd>
-    <dt><dfn>Contribution</dfn></dt>
-    <dd>A configuration that is a member of the set of configurations making up a configuration.
-    The set of versioned resources in a configuration is the union of the set of versioned resources in that configuration and all its contributions;
-    contributions are ordered to resolve any conflicts between that set.</dd>
-    <dt><dfn>Branch</dfn></dt>
-    <dd>(verb) to create a configuration for parallel or insulated development.<br />
-      (noun) the result of parallel or insulated development after branching - that is, a sequence of baselines, usually with a stream at the end of the branch.</dd>
-    <dt><dfn>Baseline</dfn></dt>
-    <dd>An immutable configuration of one or more components that corresponds to some meaningful state of its resources.
-    The set of configuration items in a baseline cannot be changed; the state of each of those items cannot be changed.
-    Some of the metadata on the baseline itself may be changed, such as tags, comments, etc.
-    Baselines are useful for recording deliverables, enabling a team to work with a known configuration, or as an initial state for some new stream of work.</dd>
+
+    <dt><dfn>Revision</dfn></dt>
+    <dd>This term is not used formally by the specifications, but informally it may refer to a version of a resource that is designed to replace an earlier version,
+    such as an edited version of a source file, or a modified requirement.</dd>
+
     <dt><dfn>Stream</dfn></dt>
     <dd>A modifiable configuration of resources. For example, team members deliver to a stream when they want to make their changes visible to other team members.
     In many systems, changes to versioned resources may only be made in a stream.</dd>
-    <dt><dfn><Tag</dfn></dt>
+
+    <dt><dfn>Tag</dfn></dt>
     <dd>A short string used to find, mark, qualify, or indentify some resource.
     Resources may have multiple tags.
     Tags may be used to indicate the intended purpose of a resource, or to flag it for some intention.</dd>
+
+    <dt><dfn>Variant</dfn></dt>
+    <dd>This term is not used formally by the specifications, but informally it may refer to a version of a resource that is identified by
+    a specific set of characteristics that distinguish it from other versions of that resource,
+    where each variant can exist at the same time as those other versions of the resource.</dd>
+
+    <dt><dfn>Version</dfn></dt>
+    <dd>A referenceable state of a resource. A resource with separable referenceable versions is called a <em><strong>versioned resource</strong></em>.
+      Each version of such a resource is called a <em><strong>version resource</strong></em>, and can be referenced with a distinct URI.</dd>
   </dl>
 </section>
 <section id='concepts' class='informative'>
