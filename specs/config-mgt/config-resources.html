@@ -70,7 +70,7 @@
 <hr />
 <section id='componentcontainer'>
   <h2>Component Container</h2>
-    <p>Configuration Management providers MUST provide a single <a href="http://www.w3.org/TR/ldp/#ldpc">Linked Data Platform Container</a> for all components in that provider.</p>
+    <p>Configuration Management providers MUST provide a single <a href="http://www.w3.org/TR/ldp/#ldpc">Linked Data Platform Container (LDPC)</a> for all components in that provider.</p>
     <p>This component container MUST be advertised as an <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Creation_Factories">OSLC 2.0 Creation Factory</a>
     in the <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Resource_Service">Service resource</a> for the configuration server.
 </p>
@@ -168,7 +168,7 @@
     set to the baseline owning the <code>oslc_config:streams</code> container.</p>
     <p>A new baseline of a stream is created by POSTing to the <code>oslc_config:baselines</code> container for that stream.
     The new baseline MUST have the property <code>oslc_config:baselineOfStream</code> set to reference that stream.
-    The new baseline inherits (MUST copy) the following properties of the stream:
+    The new baseline inherits (MUST copy) the following properties of the stream:</p>
     <ul>
     <li>component</li>
     <li>contribution</li>
