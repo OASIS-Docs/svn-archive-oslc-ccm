@@ -11,7 +11,6 @@
 
 
 # the vocabulary
-# TBD - some of the text here needs to be moved to the shapes, or even to the primer
 
 oslc_config:
     a owl:Ontology ;
@@ -47,6 +46,12 @@ oslc_config:Configuration
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "Configuration" ;
     rdfs:comment "A configuration identifies a set of versions of resources in a component. Configurations commonly identify exactly one version of each resource in a component." .
+
+oslc_config:ConfigurationMatches
+    a rdfs:Class ;
+    rdfs:isDefinedBy oslc_config: ;
+    rdfs:label "ConfigurationMatches" ;
+    rdfs:comment "Information about the matches for configurations of a component containing a resource." .
 
 oslc_config:ConfigurationMatch
     a rdfs:Class ;
@@ -102,7 +107,6 @@ oslc_config:baselineOfStream
     rdfs:range oslc_config:Stream ;
     rdfs:comment "The stream from which a baseline was made." .
 
-
 oslc_config:baselines
     a rdf:Property ;
     rdfs:isDefinedBy oslc_config: ;
@@ -145,13 +149,6 @@ oslc_config:contributionOrder
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "contributionOrder" ;
     rdfs:comment "The ordering value for a contribution." .
-
-# TBD - may be obsolete
-oslc_config:derivedFrom
-    a rdf:Property ;
-    rdfs:isDefinedBy oslc_config: ;
-    rdfs:label "derivedFrom" ;
-    rdfs:comment "For a stream created by copying some other configuration, the stream or baseline from which this stream was first copied." .
 
 oslc_config:match
     a rdf:Property ;
@@ -197,6 +194,23 @@ oslc_config:versionId
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "versionId" ;
     rdfs:comment "A human-readable version identifier." .
+
+# Obsolete terms
+
+oslc_config:derivedFrom
+    a rdf:Property ;
+    rdfs:isDefinedBy oslc_config: ;
+    rdfs:label "derivedFrom" ;
+    vs:term_status "archaic" ;
+    rdfs:comment "A resource from which this resource was derived; the use of prov:wasDerivedFrom is preferred." .
+
+oslc_config:mutable
+    a rdf:Property ;
+    rdfs:isDefinedBy oslc_config: ;
+    rdfs:label "mutable" ;
+    vs:term_status "archaic" ;
+    rdfs:comment "A boolean property indicating whether or not a resource is modifiable." .
+
 
 # Individuals
 

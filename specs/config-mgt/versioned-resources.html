@@ -57,6 +57,21 @@
 
       // name (without the @w3c.org) of the public mailing to which comments are due
       wgPublicList: "oslc-ccm@lists.oasis-open.org",
+
+      localBiblio : {
+        "TRS": {
+            title:     "OSLC Tracked Resource Set",
+            href:      "http://open-services.net/wiki/core/TrackedResourceSet-2.0/",
+            authors:   [ "Steve Speicher", "Frank Budinsky", "Vivek Garg" ],
+            publisher: "http://open-services.net",
+        },
+        "ILDP": {
+            title:     "OSLC Indexable Linked Data Provider Specification",
+            href:      "http://open-services.net/wiki/core/IndexableLinkedDataProvider-2.0/",
+            authors:   [ "Jim des Rivieres" ],
+            publisher: "http://open-services.net",
+        },
+      },
  };
 </script>
 </head>
@@ -133,7 +148,9 @@
 <section id='vtrs'>
   <h2>Tracked Resource Sets</h2>
   <p>A versioned resource provider MAY publish version resources in a Tracked Resource Set;
-  see TBD for the requirements for Tracked Resource Sets with configuration context.</p>
+  the URIs in the base and change log MUST be the version resource URIs, not the concept resource URIs.
+  All Tracked Resource Sets for version resources MUST be compliant with [[!TRS]],
+  and servers providing such Tracked Resource Sets SHOULD follow the guidance in [[!ILDP]].</p>
 </section>
 </body>
 </html>
