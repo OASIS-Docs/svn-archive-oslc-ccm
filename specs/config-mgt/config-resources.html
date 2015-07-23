@@ -98,6 +98,34 @@
     data-include-replace='true'
     data-include-format='html'>
   </div>
+  <div title='Resource shape for Contribution'
+    data-include='./config-shapes.ttl#Contribution'
+    data-oninclude='shapeToSpec'
+    data-include-sync='true'
+    data-include-replace='true'
+    data-include-format='html'>
+  </div>
+  <div title='Resource shape for Selections'
+    data-include='./config-shapes.ttl#Selections'
+    data-oninclude='shapeToSpec'
+    data-include-sync='true'
+    data-include-replace='true'
+    data-include-format='html'>
+  </div>
+  <div title='Resource shape for ConfigurationMatches'
+    data-include='./config-shapes.ttl#ConfigurationMatches'
+    data-oninclude='shapeToSpec'
+    data-include-sync='true'
+    data-include-replace='true'
+    data-include-format='html'>
+  </div>
+  <div title='Resource shape for ConfigurationMatch'
+    data-include='./config-shapes.ttl#ConfigurationMatch'
+    data-oninclude='shapeToSpec'
+    data-include-sync='true'
+    data-include-replace='true'
+    data-include-format='html'>
+  </div>
 </section>
 <section id='componentoperations'>
   <h2>Supported Operations on Components</h2>
@@ -178,6 +206,10 @@
     </ul>
     <p>By default, the tags (<code>dcterms:subject</code>) properties MUST also be copied,
     but if any tags are provided in the POST data these completely replace the tags from the stream.</p>
+    <p>Since all contributions to a baseline must themselves be baselines,
+    creation of a baseline requires that a server MUST first create or obtain baselines for the current state of all stream contributions,
+    recursively downward through the contribution graph.
+    See <a href="#longoperations">Long Operations</a>.</p>
 </section>
 <section id='delegateduis'>
   <h2>Delegated UIs</h2>
@@ -269,6 +301,34 @@
   and use those types in <code>oslc_config:acceptedBy</code> and <code>oslc_config:accepts</code> properties to define the allowed contributions.</p>
   <p>Servers MAY  treat the <code>oslc_config:accepts</code> and <code>oslc_config:acceptedBy</code>
   as server-generated read-only properties, not modifiable by a client.</p>
+</section>
+<section id='longoperations'>
+  <h2>Long Operations</h2>
+  <p>Some operations (for example, creating a baseline from a large hierarchy of streams) may take a long time to complete.
+  Servers MAY use the standard HTTP response 202 Request Accepted to indicate that a request has been accepted, but may not yet be complete.
+  The content and location header of this 202 response MUST be that of an <code>oslc_config:Activity</code> resource, indicating the progress
+  or result of that activity. Clients SHOULD poll the Activity resource periodically until the state indicates it has finished.
+  <div title='Resource shape for Activity'
+    data-include='./activity-shapes.ttl#Activity'
+    data-oninclude='shapeToSpec'
+    data-include-sync='true'
+    data-include-replace='true'
+    data-include-format='html'>
+  </div>
+  <div title='Resource shape for ActivityProgress'
+    data-include='./activity-shapes.ttl#ActivityProgress'
+    data-oninclude='shapeToSpec'
+    data-include-sync='true'
+    data-include-replace='true'
+    data-include-format='html'>
+  </div>
+  <div title='Resource shape for ActivityResult'
+    data-include='./activity-shapes.ttl#ActivityResult'
+    data-oninclude='shapeToSpec'
+    data-include-sync='true'
+    data-include-replace='true'
+    data-include-format='html'>
+  </div>
 </section>
 <section id='skew'>
   <h2>Version and Component Skew</h2>

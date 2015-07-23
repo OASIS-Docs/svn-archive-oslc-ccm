@@ -64,7 +64,7 @@ Providers MAY treat this property as read-only."""^^rdf:XMLLiteral .
     oslc:propertyDefinition  dcterms:contributor ;
     oslc:occurs              oslc:Zero-or-many ;
     oslc:representation      oslc:Either ;
-    oslc:valueType           oslc:Resource ;
+    oslc:valueType           oslc:AnyResource ;
     dcterms:description      """Contributor or contributors to resource (reference: Dublin Core).
 The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>, but could be any type."""^^rdf:XMLLiteral .
 
@@ -84,7 +84,7 @@ The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>
     oslc:propertyDefinition  dcterms:creator ;
     oslc:occurs              oslc:Zero-or-many ;
     oslc:representation      oslc:Either ;
-    oslc:valueType           oslc:Resource ;
+    oslc:valueType           oslc:AnyResource ;
     oslc:readOnly            true ;
     dcterms:description      """Creator or creators of resource (reference: Dublin Core).
 The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>, but could be any type."""^^rdf:XMLLiteral .
@@ -136,7 +136,7 @@ the current state of the resource and other factors and thus should not be cache
     oslc:propertyDefinition  oslc:modifiedBy ;
     oslc:occurs              oslc:Zero-or-many ;
     oslc:representation      oslc:Either ;
-    oslc:valueType           oslc:Resource ;
+    oslc:valueType           oslc:AnyResource ;
     oslc:readOnly            true ;
     dcterms:description      """The entity that most recently modified the subject resource.
 The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>, but could be any type."""^^rdf:XMLLiteral .

@@ -8,6 +8,7 @@
 @prefix rdfs:        <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix vann:        <http://purl.org/vocab/vann/> .
 @prefix vs:          <http://www.w3.org/2003/06/sw-vocab-status/ns#> .
+@prefix xsd:         <http://www.w3.org/2001/XMLSchema#> .
 
 
 # the vocabulary
@@ -20,7 +21,7 @@ oslc_config:
     vann:preferredNamespacePrefix "oslc_config" ;
 
     # TBD - where should this point in the real spec? At a tag in svn, or elsewhere?
-    dcterms:source <https://tools.oasis-open.org/version-control/browse/wsvn/oslc-ccm/trunk/specs/config-mgt/config-vocab.ttl> ;
+    #dcterms:source <https://tools.oasis-open.org/version-control/browse/wsvn/oslc-ccm/trunk/specs/config-mgt/config-vocab.ttl> ;
 
     # TBD - what should the license and copyright info be here?
     dcterms:license "TBD" ;
@@ -154,7 +155,7 @@ oslc_config:match
     a rdf:Property ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "matchOrder" ;
-    rdfs:range oslc_config:Match ;
+    rdfs:range oslc_config:ConfigurationMatch ;
     rdfs:comment "A reference to a match of a resource or component in a configuration." .
 
 oslc_config:matchOrder
@@ -231,3 +232,43 @@ oslc_config:globalConfigurationService
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "globalConfigurationService" ;
     rdfs:comment "An oslc:usage value marking a global configuration service." .
+
+
+# New additions for long-running operations
+
+oslc_config:Activity
+    a rdfs:Class ;
+    rdfs:isDefinedBy oslc_config: ;
+    rdfs:label "Activity" ;
+    rdfs:comment "An activity is a read-only resource representing a long-running operation, such as recursive baseline or stream creation." .
+
+oslc_config:ActivityProgress
+    a rdfs:Class ;
+    rdfs:isDefinedBy oslc_config: ;
+    rdfs:label "ActivityProgress" ;
+    rdfs:comment "The progress of a long-running operation, such as recursive baseline or stream creation." .
+
+oslc_config:ActivityResult
+    a rdfs:Class ;
+    rdfs:isDefinedBy oslc_config: ;
+    rdfs:label "ActivityResult" ;
+    rdfs:comment "The result of a long-running operation, such as recursive baseline or stream creation." .
+
+oslc_config:progress
+    a rdf:Property ;
+    rdfs:isDefinedBy oslc_config: ;
+    rdfs:label "progress" ;
+    rdfs:comment "Reference to the progreass of a long-running operation, such as recursive baseline or stream creation." .
+
+oslc_config:result
+    a rdf:Property ;
+    rdfs:isDefinedBy oslc_config: ;
+    rdfs:label "result" ;
+    rdfs:comment "Reference to the result of a long-running operation, such as recursive baseline or stream creation." .
+
+oslc_config:percentage
+    a rdf:Property ;
+    rdfs:isDefinedBy oslc_config: ;
+    rdfs:label "percentage" ;
+    rdfs:range xsd:integer ;
+    rdfs:comment "The percentage (0-100) of completion, if known." .
