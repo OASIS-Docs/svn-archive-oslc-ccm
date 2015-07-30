@@ -85,14 +85,14 @@
   <p>As described in <a href="oslc-config-mgt.html#cvresources">OSLC Configuration Management - Concept and Version Resources</a>,
   the major &ldquo;Artifacts&rdquo; or &ldquo;Entities&rdquo; in OSLC domains are <strong><em>concept resources</em></strong>.</p>
   <p>The state (including the properties) of a concept resource may vary over time, or for other reasons.
-    A <strong><em>versioned resource</em></strong> is a concept resource that keeps track of different states; one state of a concept resource.
-    a <strong><em>version resource</em></strong> one specific state of a versioned resource.</p>
+    A <strong><em>versioned resource</em></strong> is a concept resource that keeps track of different states;
+    a <strong><em>version resource</em></strong> is one specific state of a versioned resource.</p>
 </section>
 <section id='version-resources'>
 <h2>Version Resources</h2>
   <p>A version resource defines a particular version of the state of a concept resource.
     Not every past state is necessarily kept. A server MAY elide or discard states.</p>
-  <p>A version resource URIs identifies a specific version of a concept resource with no further configuration context required.</p>
+  <p>A version resource URI identifies a specific version of a concept resource with no further configuration context required.</p>
   <p>A version resource MUST have a type of <code>oslc_config:VersionResource</code>.</p>
   <p>A version resource MUST be related to its concept resource using the <code>dcterms:isVersionOf</code> property.</p>
   <p>Version resources SHOULD be compliant with the <a href="http://www.w3.org/TR/ldp/">Linked Data Platform 1.0</a>.</p>
@@ -131,7 +131,8 @@
     or MAY succeed without creating a new version
     for providers that offer version resources with mutable state.
     A PUT operation on a version resource MAY fail, since version resources may be immutable, or have many immutable properties.</li>
-    <li>DELETE: Delete the specified version resource.</li>
+    <li>DELETE: Delete the specified version resource.
+    Deletion of immutable versions, or versions used in configurations, MAY fail or MAY require specific privileges.</li>
   </ul>
 </section>
 <section id='vdelegateduis'>

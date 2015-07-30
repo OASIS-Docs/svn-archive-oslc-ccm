@@ -287,7 +287,7 @@
   </ol>
   <p>A configuration type matches another type if they are the same type, or if the parent type is <code>oslc_config:Configuration</code> and the child type is either <code>oslc_config:Baseline</code> or <code>oslc_config:Stream</code>.
   No other form of inference is required, but servers MAY use inference through properties such as <code>owl:sameAs</code> and <code>rdfs:subClassOf</code> to extend the definition of matching configuration types. </p>
-  <p>A configuration may thus marked as a global configuration by adding an <code>oslc_config:accepts</code> property with the value <code>oslc_config:Configuration</code>.
+  <p>A configuration is marked as a global configuration by adding an <code>oslc_config:accepts</code> property with the value <code>oslc_config:Configuration</code>.
   Any configuration that is suitable to be a contribution to a global configuration (including global configurations themselves)
   MUST have an <code>oslc_config:acceptedBy</code> property with the value <code>oslc_config:Configuration</code>.
   A stream may be marked as not accepting any kind of contribution (that is, it may only appear as a leaf in the configuration tree)
