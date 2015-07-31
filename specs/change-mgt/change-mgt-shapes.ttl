@@ -151,7 +151,8 @@
         oslc:occurs              oslc:Zero-or-many ;
         oslc:propertyDefinition  oslc_cm:action ;
         oslc:range               oslc_cm:Action ;
-        oslc:valueType           oslc:Resource ;
+        oslc:valueType           oslc:AnyResource ;
+        oslc:representation      oslc:Either ;
         dcterms:description      "An action to change the state of this change request."^^rdf:XMLLiteral .
 
 # TODO: Is oslc_cm:affectedByDefect an inverse of oslc_cm:affectsPlanItem? Should one be removed?
@@ -189,14 +190,15 @@
         oslc:name                "attachment" ;
         oslc:occurs              oslc:Zero-or-many ;
         oslc:propertyDefinition  oslc_cm:attachment ;
-        oslc:valueType           oslc:Resource ;
+        oslc:valueType           oslc:AnyResource ;
+        oslc:representation      oslc:Either ;
         dcterms:description      "An attachment associated with this change request."^^rdf:XMLLiteral .
 
 <#closeDate>  a                  oslc:Property ;
         oslc:name                "closeDate" ;
         oslc:occurs              oslc:Zero-or-one ;
         oslc:propertyDefinition  oslc_cm:closeDate ;
-        oslc:readOnly            "true" ;
+        oslc:readOnly            true ;
         oslc:valueType           <http://www.w3.org/2001/XMLSchema#dateTime> ;
         dcterms:description      "The date at which no further activity or work is intended to be conducted."^^rdf:XMLLiteral .
 
@@ -213,7 +215,7 @@
         oslc:name                "created" ;
         oslc:occurs              oslc:Zero-or-one ;
         oslc:propertyDefinition  dcterms:created ;
-        oslc:readOnly            "true" ;
+        oslc:readOnly            true ;
         oslc:valueType           <http://www.w3.org/2001/XMLSchema#dateTime> ;
         dcterms:description      "Timestamp of resource creation (reference: Dublin Core)."^^rdf:XMLLiteral .
 
@@ -246,7 +248,7 @@
         oslc:name                "identifier" ;
         oslc:occurs              oslc:Exactly-one ;
         oslc:propertyDefinition  dcterms:identifier ;
-        oslc:readOnly            "true" ;
+        oslc:readOnly            true ;
         oslc:valueType           <http://www.w3.org/2001/XMLSchema#string> ;
         dcterms:description      "A unique identifier for a resource. Assigned by the service provider when a resource is created. Not intended for end-user display."^^rdf:XMLLiteral .
 
@@ -273,7 +275,7 @@
         oslc:name                "modified" ;
         oslc:occurs              oslc:Zero-or-one ;
         oslc:propertyDefinition  dcterms:modified ;
-        oslc:readOnly            "true" ;
+        oslc:readOnly            true ;
         oslc:valueType           <http://www.w3.org/2001/XMLSchema#dateTime> ;
         dcterms:description      "Timestamp of latest resource modification (reference: Dublin Core)."^^rdf:XMLLiteral .
 
@@ -282,7 +284,8 @@
         oslc:occurs              oslc:Zero-or-many ;
         oslc:propertyDefinition  oslc_cm:priority ;
         oslc:range               oslc_cm:Priority ;
-        oslc:valueType           oslc:Resource ;
+        oslc:valueType           oslc:AnyResource ;
+        oslc:representation      oslc:Either ;
         dcterms:description      "Priority of this change request."^^rdf:XMLLiteral .
 
 <#relatedChangeRequest>  a       oslc:Property ;
@@ -299,14 +302,15 @@
         oslc:occurs              oslc:Zero-or-many ;
         oslc:propertyDefinition  oslc_cm:severity ;
         oslc:range               oslc_cm:Severity ;
-        oslc:valueType           oslc:Resource ;
+        oslc:valueType           oslc:AnyResource ;
+        oslc:representation      oslc:Either ;
         dcterms:description      "Severity or criticality of this change request."^^rdf:XMLLiteral .
 
 <#shortTitle>  a                 oslc:Property ;
         oslc:name                "shortTitle" ;
         oslc:occurs              oslc:Zero-or-one ;
         oslc:propertyDefinition  oslc:shortTitle ;
-        oslc:valueType           <http://www.w3.org/2001/XMLSchema#XMLLiteral> ;
+        oslc:valueType           rdf:XMLLiteral ;
         dcterms:description      "Short name identifying a resource, often used as an abbreviated identifier for presentation to end-users. SHOULD include only content that is valid inside an XHTML &lt;span&gt; element."^^rdf:XMLLiteral ;
         dcterms:title            "Short title" .
 
