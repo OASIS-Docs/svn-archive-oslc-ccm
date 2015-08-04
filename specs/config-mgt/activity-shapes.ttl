@@ -20,9 +20,10 @@
         <#creator> ,
         <#modified> ,
         <#progress> ,
-        <#result> ,
+        <#references> ,
         <#state> ,
-        <#title> .
+        <#title> ,
+        <#verdict> .
 
 <#acttype>
     a                        oslc:Property ;
@@ -68,28 +69,24 @@ The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>
 <#progress>
     a                        oslc:Property ;
     oslc:name                "progress" ;
-    oslc:propertyDefinition  oslc_config:progress ;
+    oslc:propertyDefinition  oslc_auto:progress ;
     oslc:occurs              oslc:Zero-or-one ;
     oslc:readOnly            true ;
-    oslc:valueType           oslc:LocalResource ;
-    oslc:valueShape          <#ActivityProgress> ;
-    oslc:range               oslc_config:ActivityProgress ;
-    oslc:representation      oslc:Inline ;
-    dcterms:description      """Reference to an inline resource indicating the progress of this activity;
-present if and only if the status is anything other than <code>oslc_auto:canceled</code> or <code>oslc_auto:complete</code>."""^^rdf:XMLLiteral .
+    oslc:valueType           xsd:integer ;
+    dcterms:description      "The percentage (0-100) of completion, if known."^^rdf:XMLLiteral .
 
-<#result>
+<#references>
     a                        oslc:Property ;
-    oslc:name                "result" ;
-    oslc:propertyDefinition  oslc_config:result ;
+    oslc:name                "references" ;
+    oslc:propertyDefinition  dcterms:references ;
     oslc:occurs              oslc:Zero-or-one ;
     oslc:readOnly            true ;
-    oslc:valueType           oslc:LocalResource ;
-    oslc:valueShape          <#ActivityResult> ;
-    oslc:range               oslc_config:ActivityResult ;
-    oslc:representation      oslc:Inline ;
-    dcterms:description      """Reference to an inline resource indicating the result of this activity;
-present if and only if the status is <code>oslc_auto:canceled</code> or <code>oslc_auto:complete</code>."""^^rdf:XMLLiteral .
+    oslc:valueType           oslc:Resource ;
+    oslc:representation      oslc:Reference ;
+    dcterms:description      """A reference to a resource providing more details about the progress or result of the activity.
+For successful baseline and stream creation, this property MUST be present, providing a link to the configuration that was created.
+For unsuccessful activities, this SHOULD be a reference to a resource providing further information.
+For activities still in progress, this MAY be a reference to a resource providing further information."""^^rdf:XMLLiteral .
 
 <#state>
     a                        oslc:Property ;
@@ -115,91 +112,20 @@ present if and only if the status is <code>oslc_auto:canceled</code> or <code>os
     oslc:occurs              oslc:Exactly-one ;
     oslc:readOnly            true ;
     oslc:valueType           rdf:XMLLiteral ;
-    dcterms:description      "A name for the activity."^^rdf:XMLLiteral .
+    dcterms:description      "A name for the activity, or current phase of the activity."^^rdf:XMLLiteral .
 
-
-# ============================ Inline progress and result resource shapes ============================
-
-<#ActivityProgress>
-    a                       oslc:ResourceShape ;
-    oslc:describes          oslc_config:ActivityProgress ;
-    dcterms:title           "The shape of an activity progress resource." ;
-    dcterms:description     """An inline resource indicating the progress of a long-running operation, such as recursive baseline or stream creation."""^^rdf:XMLLiteral ;
-    oslc:property
-        [
-            a                       oslc:Property ;
-            oslc:name               "title" ;
-            oslc:propertyDefinition dcterms:title ;
-            oslc:occurs             oslc:Exactly-one ;
-            oslc:readOnly           true ;
-            oslc:valueType          rdf:XMLLiteral ;
-            dcterms:description     "A label for the current phase of the activity."^^rdf:XMLLiteral
-        ] ,
-
-        [
-            a                       oslc:Property ;
-            oslc:name               "references" ;
-            oslc:propertyDefinition dcterms:references ;
-            oslc:occurs             oslc:Zero-or-one ;
-            oslc:readOnly           true ;
-            oslc:valueType          oslc:Resource ;
-            oslc:representation     oslc:Reference ;
-            dcterms:description     "A reference to a resource providing more details about the progress."^^rdf:XMLLiteral
-        ] ,
-
-        [
-            a                       oslc:Property ;
-            oslc:name               "percentage" ;
-            oslc:propertyDefinition oslc_config:percentage ;
-            oslc:occurs             oslc:Zero-or-one ;
-            oslc:readOnly           true ;
-            oslc:valueType          xsd:integer ;
-            dcterms:description     "The percentage (0-100) of completion, if known."^^rdf:XMLLiteral
-        ] .
-
-
-<#ActivityResult>
-    a                       oslc:ResourceShape ;
-    oslc:describes          oslc_config:ActivityResult ;
-    dcterms:title           "The shape of an activity result resource." ;
-    dcterms:description     """An inline resource indicating the result of a long-running operation, such as recursive baseline or stream creation."""^^rdf:XMLLiteral ;
-    oslc:property
-        [
-            a                       oslc:Property ;
-            oslc:name               "title" ;
-            oslc:propertyDefinition dcterms:title ;
-            oslc:occurs             oslc:Exactly-one ;
-            oslc:readOnly           true ;
-            oslc:valueType          rdf:XMLLiteral ;
-            dcterms:description     "A label for the completion of the activity."^^rdf:XMLLiteral
-        ] ,
-
-        [
-            a                       oslc:Property ;
-            oslc:name               "references" ;
-            oslc:propertyDefinition dcterms:references ;
-            oslc:occurs             oslc:Zero-or-one ;
-            oslc:readOnly           true ;
-            oslc:valueType          oslc:Resource ;
-            oslc:representation     oslc:Reference ;
-            dcterms:description     """A reference to a resource providing more details about the result;
-for successful baseline and stream creation, this MUST be a reference to the configuration that was created."""^^rdf:XMLLiteral
-        ] ,
-
-        [
-            a                       oslc:Property ;
-            oslc:name               "verdict" ;
-            oslc:propertyDefinition oslc_auto:verdict ;
-            oslc:occurs             oslc:Exactly-one ;
-            oslc:readOnly           true ;
-            oslc:valueType          oslc:Resource ;
-            oslc:representation     oslc:Reference ;
-            oslc:allowedValue
-                oslc_auto:error ,
-                oslc_auto:fail ,
-                oslc_auto:passed ,
-                oslc_auto:unavailable ,
-                oslc_auto:warning ;
-            dcterms:description     "The result of the activity, as defined by OSLC Automation verdicts."^^rdf:XMLLiteral
-        ] .
-
+<#verdict>
+    a                        oslc:Property ;
+    oslc:name                "verdict" ;
+    oslc:propertyDefinition  oslc_auto:verdict ;
+    oslc:occurs              oslc:Exactly-one ;
+    oslc:readOnly            true ;
+    oslc:valueType           oslc:Resource ;
+    oslc:representation      oslc:Reference ;
+    oslc:allowedValue
+        oslc_auto:error ,
+        oslc_auto:fail ,
+        oslc_auto:passed ,
+        oslc_auto:unavailable ,
+        oslc_auto:warning ;
+    dcterms:description      "The result of the activity, as defined by OSLC Automation verdicts."^^rdf:XMLLiteral .
