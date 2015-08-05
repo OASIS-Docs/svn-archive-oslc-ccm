@@ -81,12 +81,13 @@ The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>
     oslc:propertyDefinition  dcterms:references ;
     oslc:occurs              oslc:Zero-or-one ;
     oslc:readOnly            true ;
-    oslc:valueType           oslc:Resource ;
-    oslc:representation      oslc:Reference ;
+    oslc:valueType           oslc:AnyResource ;
+    oslc:representation      oslc:Either ;
     dcterms:description      """A reference to a resource providing more details about the progress or result of the activity.
 For successful baseline and stream creation, this property MUST be present, providing a link to the configuration that was created.
 For unsuccessful activities, this SHOULD be a reference to a resource providing further information.
-For activities still in progress, this MAY be a reference to a resource providing further information."""^^rdf:XMLLiteral .
+For activities still in progress, this MAY be a reference to a resource providing further information.
+The resource providing further information about in progress or unsuccessful activities MAY be provided inline."""^^rdf:XMLLiteral .
 
 <#state>
     a                        oslc:Property ;
