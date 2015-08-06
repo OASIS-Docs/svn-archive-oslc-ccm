@@ -188,24 +188,42 @@
     and added to the <code>oslc_config:configurations</code> container for that component.
     The empty baseline has no contributions, no selections, and no branch.</p>
     <p>A new stream may be created by POSTing to the <code>oslc_config:streams</code> container for a baseline.
-    By default, the new stream inherits (MUST copy) the contributions and selections of the baseline,
+    By default, the new stream inherits (MUST copy) the component, contributions, and selections of the baseline,
     but does not inherit (MUST NOT copy) the branch property.
-    Any values for contributions and selections, and any value for the branch property,
-    specified in the POSTed data MUST override the above default values.
-    The new stream has both the <code>oslc_config:previousBaseline</code> and <code>prov:wasDerivedFrom</code> properties
-    set to the baseline owning the <code>oslc_config:streams</code> container.</p>
+    Other properties MAY be inherited (copied) from the baseline, or MAY be set to server defaults.
+    The POSTed data MAY include any of the following properties; values for these properties MUST completely replace any default or inherited values:</p>
+    <ul>
+    <li><code>oslc_config:acceptedBy</code></li>
+    <li><code>oslc_config:accepts</code></li>
+    <li><code>oslc_config:branch</code></li>
+    <li><code>oslc_config:contribution</code></li>
+    <li><code>oslc_config:description</code></li>
+    <li><code>oslc_config:selections</code></li>
+    <li><code>oslc_config:shortTitle</code></li>
+    <li><code>oslc_config:subject</code></li>
+    <li><code>oslc_config:title</code></li>
+    </ul>
+    <p>The server MUST set both the <code>oslc_config:previousBaseline</code> and <code>prov:wasDerivedFrom</code> properties of the new stream
+    to reference the baseline owning the <code>oslc_config:streams</code> container.</p>
     <p>A new baseline of a stream is created by POSTing to the <code>oslc_config:baselines</code> container for that stream.
-    The new baseline MUST have the property <code>oslc_config:baselineOfStream</code> set to reference that stream.
     The new baseline inherits (MUST copy) the following properties of the stream:</p>
     <ul>
-    <li>component</li>
-    <li>contribution</li>
-    <li>selections</li>
-    <li>branch</li>
-    <li>previousBaseline</li>
+    <li><code>oslc_config:branch</code></li>
+    <li><code>oslc_config:component</code></li>
+    <li><code>oslc_config:contribution</code></li>
+    <li><code>oslc_config:selections</code></li>
+    <li><code>oslc_config:previousBaseline</code></li>
     </ul>
-    <p>By default, the tags (<code>dcterms:subject</code>) properties MUST also be copied,
-    but if any tags are provided in the POST data these completely replace the tags from the stream.</p>
+    <p>Other properties MAY be inherited (copied) from the stream, or MAY be set to server defaults.
+    The POSTed data MAY include any of the following properties; values for these properties MUST completely replace any default or inherited values:</p>
+    <ul>
+    <li><code>oslc_config:description</code></li>
+    <li><code>oslc_config:shortTitle</code></li>
+    <li><code>oslc_config:subject</code></li>
+    <li><code>oslc_config:title</code></li>
+    </ul>
+    <p>The server MUST set the <code>oslc_config:baselineOfStream</code> property of the new baseline to reference the stream owning the
+    <code>oslc_config:baselines</code> container.</p>
     <p>Since all contributions to a baseline must themselves be baselines,
     creation of a baseline requires that a server MUST first create or obtain baselines for the current state of all stream contributions,
     recursively downward through the contribution graph.
@@ -307,7 +325,7 @@
   <p>Some operations (for example, creating a baseline from a large hierarchy of streams) may take a long time to complete.
   Servers MAY use the standard HTTP response 202 Request Accepted to indicate that a request has been accepted, but may not yet be complete.
   The content and location header of this 202 response MUST be that of an <code>oslc_config:Activity</code> resource, indicating the progress
-  or result of that activity. Clients SHOULD poll the Activity resource periodically until the state indicates it has finished.
+  or result of that activity. Clients SHOULD poll the Activity resource periodically until the state indicates it has finished.</p>
   <div title='Resource shape for Activity'
     data-include='./activity-shapes.ttl#Activity'
     data-oninclude='shapeToSpec'
@@ -351,7 +369,7 @@
   referencing the <code>oslc_config:ConfigurationMatches</code> resource.
   The <code>oslc_config:ConfigurationMatch</code> resources describe each possible matching contribution and the corresponding version selection:</p>
   <pre class="indent">Preference-Applied: return=representation; include=&quot;http://open-services.net/ns/config#allMatches&quot;
-Link: <#matches>; rel=&quot;http://open-services.net/ns/config#matches&quot;
+Link: &lt;#matches&gt; rel=&quot;http://open-services.net/ns/config#matches&quot;
 
 :conceptResourceA-version17
    a oslc_config:VersionResource ;
@@ -363,7 +381,7 @@ Link: <#matches>; rel=&quot;http://open-services.net/ns/config#matches&quot;
    :color &quot;red&quot; ;
    dcterms:description &quot;Concept resource A as it appears in the state with the URI :conceptResourceA-version17&quot; .
 
- <#matches>
+ &lt;#matches&gt;
    oslc_config:match
       [
          oslc_config:component :component1 ;
