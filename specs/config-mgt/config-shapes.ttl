@@ -284,7 +284,7 @@ The component is an invariant relating the different configurations of the same 
     oslc:propertyDefinition  oslc_config:contribution ;
     oslc:occurs              oslc:Zero-or-many ;
     oslc:representation      oslc:Inline ;
-    oslc:valueType           oslc:Resource ;
+    oslc:valueType           oslc:AnyResource ;
     oslc:valueShape          <#Contribution> ;
     dcterms:description      """A contribution to this configuration.
 The set of resource versions identified by this configuration includes the set determined by the
@@ -524,7 +524,7 @@ but there is no requirement for servers to materialize this triple in the RDF re
     oslc:readOnly           true ;
     oslc:propertyDefinition oslc_config:match ;
     oslc:representation     oslc:Inline ;
-    oslc:valueType          oslc:Resource ;
+    oslc:valueType          oslc:AnyResource ;
     oslc:valueShape         <#ConfigurationMatch> ;
     dcterms:description     "Identifies one match for a configuration of a component containing a resource."^^rdf:XMLLiteral .
 
