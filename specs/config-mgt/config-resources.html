@@ -191,10 +191,10 @@
     By default, the new stream inherits (MUST copy) the component, contributions, and selections of the baseline,
     but does not inherit (MUST NOT copy) the branch property.
     Other properties MAY be inherited (copied) from the baseline, or MAY be set to server defaults.
-    The POSTed data MAY include any of the following properties; values for these properties MUST completely replace any default or inherited values:</p>
+    The POSTed data MAY include any of the following properties;
+    if these properties are supported by the server,
+    then the POSTed values for these properties MUST completely replace any default or inherited values:</p>
     <ul>
-    <li><code>oslc_config:acceptedBy</code></li>
-    <li><code>oslc_config:accepts</code></li>
     <li><code>oslc_config:branch</code></li>
     <li><code>oslc_config:contribution</code></li>
     <li><code>oslc_config:description</code></li>
@@ -203,6 +203,8 @@
     <li><code>oslc_config:subject</code></li>
     <li><code>oslc_config:title</code></li>
     </ul>
+    <p>The server MAY ignore any additional properties,
+    or MAY return an error if those properties are considered incompatible with the stream creation request.</p>
     <p>The server MUST set both the <code>oslc_config:previousBaseline</code> and <code>prov:wasDerivedFrom</code> properties of the new stream
     to reference the baseline owning the <code>oslc_config:streams</code> container.</p>
     <p>A new baseline of a stream is created by POSTing to the <code>oslc_config:baselines</code> container for that stream.
@@ -215,13 +217,17 @@
     <li><code>oslc_config:previousBaseline</code></li>
     </ul>
     <p>Other properties MAY be inherited (copied) from the stream, or MAY be set to server defaults.
-    The POSTed data MAY include any of the following properties; values for these properties MUST completely replace any default or inherited values:</p>
+    The POSTed data MAY include any of the following properties;
+    if these properties are supported by the server,
+    then the POSTed values for these properties MUST completely replace any default or inherited values:</p>
     <ul>
     <li><code>oslc_config:description</code></li>
     <li><code>oslc_config:shortTitle</code></li>
     <li><code>oslc_config:subject</code></li>
     <li><code>oslc_config:title</code></li>
     </ul>
+    <p>The server MAY ignore any additional properties,
+    or MAY return an error if those properties are considered incompatible with the baseline creation request.</p>
     <p>The server MUST set the <code>oslc_config:baselineOfStream</code> property of the new baseline to reference the stream owning the
     <code>oslc_config:baselines</code> container.</p>
     <p>Since all contributions to a baseline must themselves be baselines,
