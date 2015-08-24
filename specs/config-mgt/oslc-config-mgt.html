@@ -121,67 +121,55 @@
     <li>allows but does not mandate capabilities for creation, deletion, and other management of versions of resources other than configurations themselves.</li>
   </ul>
   <p>While the scope of this specification does not include all of [[ITIL]] or [[ITSM]],
-  a configuration as defined by this specification shall be able to contain or reference a set of Configuration Items (CIs) and their specific versions,
-  and hence participate in the Identification, Control, and Monitoring activities of ITIL.</p>
+    a configuration as defined by this specification shall be able to contain or reference a set of Configuration Items (CIs) and their specific versions,
+    and hence participate in the Identification, Control, and Monitoring activities of ITIL.</p>
 </section>
-<section id='terminology'>
+<section id='terminology' class='informative'>
   <h2>Terminology</h2>
   <dl class="spaced">
-
     <dt><dfn>Baseline</dfn></dt>
     <dd>An immutable configuration of one or more components that corresponds to some meaningful state of its resources.
-    The set of configuration items in a baseline cannot be changed; the state of each of those items cannot be changed.
-    Some of the metadata on the baseline itself may be changed, such as tags, comments, etc.
-    Baselines are useful for recording deliverables, enabling a team to work with a known configuration, or as an initial state for some new stream of work.</dd>
-
+      The set of configuration items in a baseline cannot be changed; the state of each of those items cannot be changed.
+      Some of the metadata on the baseline itself may be changed, such as tags, comments, etc.
+      Baselines are useful for recording deliverables, enabling a team to work with a known configuration, or as an initial state for some new stream of work.</dd>
     <dt><dfn>Branch</dfn></dt>
     <dd>(<em>verb</em>) to create a configuration for parallel or insulated development.<br />
       (<em>noun</em>) the result of parallel or insulated development after branching - that is, a sequence of baselines, usually with a stream at the end of the branch.</dd>
-
     <dt><dfn>Component</dfn></dt>
     <dd>A unit of organization consisting of a set of versioned resources (not a set of versions of those resources).
       Components are the units of configurability, and form reusable assets or building blocks.
       The granularity of a component varies between providers, but typically it contains the set of resources used in some product, project, or a subdivision of such a set.</dd>
-
     <dt><dfn>Configuration</dfn></dt>
     <dd>A configuration identifies a set of versions of resources in a component.
-    Configurations commonly identify exactly one version of each resource in a component.
-    The resources can be unchanging (from a baseline) or open to change (in development).
-    In some systems, configurations can be hierarchical, so that they contain contributed configurations,
-    identifying further sets of versions of resources in other components.</dd>
-
+      Configurations commonly identify exactly one version of each resource in a component.
+      The resources can be unchanging (from a baseline) or open to change (in development).
+      In some systems, configurations can be hierarchical, so that they contain contributed configurations,
+      identifying further sets of versions of resources in other components.</dd>
     <dt><dfn>Container</dfn></dt>
     <dd>A <a href="http://www.w3.org/TR/ldp/#ldpc">Linked Data Platform Container</a>, often abbreviated to <em><strong>LDPC</strong></em>.</dd>
-
     <dt><dfn>Contribution</dfn></dt>
     <dd>A configuration that is a member of the set of configurations making up a configuration.
-    The set of versioned resources in a configuration is the union of the set of versioned resources in that configuration and all its contributions;
-    contributions are ordered to resolve any conflicts between that set.</dd>
-
+      The set of versioned resources in a configuration is the union of the set of versioned resources in that configuration and all its contributions;
+      contributions are ordered to resolve any conflicts between that set.</dd>
     <dt><dfn>Global Configuration</dfn></dt>
     <dd>A configuration that identifies a set of configurations contributed by multiple tools or configuration management servers,
-    allowing you to define all the relevant resources for a system.
-    Using global configurations, you can establish a configuration context across multiple tools,
-    even when each tool stores its resources in otherwise unrelated configurations and repositories.</dd>
-
+      allowing you to define all the relevant resources for a system.
+      Using global configurations, you can establish a configuration context across multiple tools,
+      even when each tool stores its resources in otherwise unrelated configurations and repositories.</dd>
     <dt><dfn>Revision</dfn></dt>
     <dd>This term is not used formally by the specifications, but informally it may refer to a version of a resource that is designed to replace an earlier version,
-    such as an edited version of a source file, or a modified requirement.</dd>
-
+      such as an edited version of a source file, or a modified requirement.</dd>
     <dt><dfn>Stream</dfn></dt>
     <dd>A modifiable configuration of resources. For example, team members deliver to a stream when they want to make their changes visible to other team members.
-    In many systems, changes to versioned resources may only be made in a stream.</dd>
-
+      In many systems, changes to versioned resources may only be made in a stream.</dd>
     <dt><dfn>Tag</dfn></dt>
     <dd>A short string used to find, mark, qualify, or indentify some resource.
-    Resources may have multiple tags.
-    Tags may be used to indicate the intended purpose of a resource, or to flag it for some intention.</dd>
-
+      Resources may have multiple tags.
+      Tags may be used to indicate the intended purpose of a resource, or to flag it for some intention.</dd>
     <dt><dfn>Variant</dfn></dt>
     <dd>This term is not used formally by the specifications, but informally it may refer to a version of a resource that is identified by
-    a specific set of characteristics that distinguish it from other versions of that resource,
-    where each variant can exist at the same time as those other versions of the resource.</dd>
-
+      a specific set of characteristics that distinguish it from other versions of that resource,
+      where each variant can exist at the same time as those other versions of the resource.</dd>
     <dt><dfn>Version</dfn></dt>
     <dd>A referenceable state of a resource. A resource with separable referenceable versions is called a <em><strong>versioned resource</strong></em>.
       Each version of such a resource is called a <em><strong>version resource</strong></em>, and can be referenced with a distinct URI.</dd>
@@ -202,13 +190,13 @@
       Not every past state is necessarily kept. A server may elide or discard states.</p>
     <p>Not all resource types need be versioned - for example, OSLC change requests are typically not versioned. OSLC configurations and components need not be versioned.</p>
     <p>For a versioned resource, a GET on the URI of a concept resource resolves that URI to an appropriate state of (version of) that concept resource
-    for the appropriate configuration context (see later).
-    The returned http resource will contain RDF statements about both the version resource and the concept resource;
-    most statements should use the concept resource as the subject, because a version resource reflects the state of (properties of) the concept resource as it appeared at some time.
-    Using the concept resource URI as the subject of RDF statements is more consistent with the handling of non-versioned resources;
-    using the versioned resource URI as the subject of RDF statements requires more client knowledge of versioning.</p>
+      for the appropriate configuration context (see later).
+      The returned http resource will contain RDF statements about both the version resource and the concept resource;
+      most statements should use the concept resource as the subject, because a version resource reflects the state of (properties of) the concept resource as it appeared at some time.
+      Using the concept resource URI as the subject of RDF statements is more consistent with the handling of non-versioned resources;
+      using the versioned resource URI as the subject of RDF statements requires more client knowledge of versioning.</p>
     <p>Since different versions reflecting different states of the concept resource may return conflicting RDF statements about the same subject,
-    it is important for clients handling multiple versions (multiple configurations) to keep track of the relevant versions; this may be done using RDF named graphs.</p>
+      it is important for clients handling multiple versions (multiple configurations) to keep track of the relevant versions; this may be done using RDF named graphs.</p>
     <p>As an example, <code>GET http://example.com/conceptResourceA</code> in one configuration context might return:</p>
     <pre class='example'>:conceptResourceA-version23
     a oslc_config:VersionResource ;
@@ -282,12 +270,12 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
   <p>OSLC Configuration Management 1.0 servers MUST conform to [[!OSLCCore2]], and SHOULD conform to [[!OSLCCore3]] (and hence [[!LDP]]).</p>
   <p>All Configuration Management resources SHOULD be compliant with [[!LDP]].</p>
   <p>All Tracked Resource Sets for Configuration Management resources MUST be compliant with [[!TRS]],
-  and configuration servers providing such Tracked Resource Sets SHOULD follow the guidance in [[!ILDP]].</p>
+    and configuration servers providing such Tracked Resource Sets SHOULD follow the guidance in [[!ILDP]].</p>
 </section>
 <section id='namespaces'>
   <h2>Namespaces</h2>
   <p>In addition to the namespace URIs and namespace prefixes <code>oslc</code>, <code>rdf</code>, <code>dcterms</code> and <code>foaf</code> defined in the OSLC Core specification,
-  OSLC Configuration Management defines the namespace URI of <code>http://open-services.net/ns/config#</code> with a namespace prefix of <code>oslc_config</code>.</p>
+    OSLC Configuration Management defines the namespace URI of <code>http://open-services.net/ns/config#</code> with a namespace prefix of <code>oslc_config</code>.</p>
 </section>
 <section id='specparts'>
   <h2>Specification and Vocabulary Documents</h2>
@@ -297,11 +285,9 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
     <dt><a href="versioned-resources.html">Versioned Resource Specification</a></dt>
     <dd>All versioned resources, and servers providing such resources, MUST be compliant with this specification.</dd>
     <dt><a href="config-resources.html">Configuration Specification</a></dt>
-    <dd>All configuration resources, and providers of such resources, MUST be compliant with this specification. Configuration and component resources MAY be versioned;
+    <dd>All configuration resources (including global configurations), and providers of such resources, MUST be compliant with this specification.
+      Configuration and component resources MAY be versioned;
       versioned configuration and component resources MUST be compliant with both the Configuration Specification and the Versioned Resource Specification.</dd>
-    <dt><a href="global-config-resources.html">Global Configuration Specification</a></dt>
-    <dd>This specification defines the additional requirements for global configuration resources and servers.
-      Global configuration servers must be compatible with both the Configuration Specification and the Global Configuration Specification.</dd>
     <dt>Client Requirements</dt>
     <dd>TBD - This document defines the required behavior for clients of configurations and versioned resources</dd>
     <dt><a href="config-vocab.html">Configuration Vocabulary</a></dt>
