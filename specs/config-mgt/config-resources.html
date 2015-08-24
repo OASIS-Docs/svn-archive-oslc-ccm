@@ -63,20 +63,20 @@
 <body>
 <section id='abstract'>
   <p>This part of the OSLC Configuration Management Specification defines the representation and behavior of components
-  and configurations of resources in those components (typically referred to as configurations of components, or just configurations).</p>
+    and configurations of resources in those components (typically referred to as configurations of components, or just configurations).</p>
 </section>
 <section id="toc"></section>
 <section id='sotd'>Editor's working draft.</section>
 <hr />
 <section id='componentcontainer'>
   <h2>Component Container</h2>
-    <p>Configuration Management providers MUST provide a single <a href="http://www.w3.org/TR/ldp/#ldpc">Linked Data Platform Container (LDPC)</a> for all components in that provider.</p>
-    <p>This component container MUST be advertised as an <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Creation_Factories">OSLC 2.0 Creation Factory</a>
+  <p>Configuration Management providers MUST provide a single <a href="http://www.w3.org/TR/ldp/#ldpc">Linked Data Platform Container (LDPC)</a> for all components in that provider.</p>
+  <p>This component container MUST be advertised as an <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Creation_Factories">OSLC 2.0 Creation Factory</a>
     in the <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Resource_Service">Service resource</a> for the configuration server.
 </p>
 </section>
 <section id='config-resource-shapes' class='shapes'>
-<h2>Component and Configuration Resource Shapes</h2>
+  <h2>Component and Configuration Resource Shapes</h2>
   <div title='Resource shape for Component'
     data-include='./config-shapes.ttl#Component'
     data-oninclude='shapeToSpec'
@@ -137,11 +137,11 @@
     <li>GET on the configuration LDPC for a component to find all configurations (baselines and streams) of that component</li>
   </ul>
   <p>A configuration provider SHOULD support, and a global configuration provider MUST support,
-  the following operations on Linked Data Platform Containers:</p>
+    the following operations on Linked Data Platform Containers:</p>
   <ul>
     <li>POST to the component LDPC to create a new component</li>
     <li>POST to the configuration LDPC for a component to create a new stream for that component, optionally specifying an initial baseline;
-    if an initial baseline is not specified, a real or notional empty baseline is implied as the starting point for the stream</li>
+      if an initial baseline is not specified, a real or notional empty baseline is implied as the starting point for the stream</li>
   </ul>
 </section>
 <section id='configoperations'>
@@ -162,120 +162,140 @@
 <section id='citemoperations'>
   <h2>Supported Operations on Versioned Resources in a Configuration Context</h2>
   <p>A configuration provider MUST support the following operations on configuration items (versioned concept resources)
-  in the context of a global configuration,
-  or in the context of a configuration from this provider:</p>
+    in the context of a global configuration,
+    or in the context of a configuration from this provider:</p>
   <ul>
     <li>HEAD: Retrieve information including the version resource URI (if any) about the state of a specified versioned concept resource
-    in the context of a specified configuration.</li>
+      in the context of a specified configuration.</li>
     <li>GET: Retrieve the state of a specified versioned concept resource in the context of a specified configuration,
-    where this operation returns zero or one version resources matching the required state.
-    An attempt to GET a version resource URI in a configuration context where a different version of that concept resource is bound
-    MUST fail with an HTTP 404 error.</li>
+      where this operation returns zero or one version resources matching the required state.
+      An attempt to GET a version resource URI in a configuration context where a different version of that concept resource is bound
+      MUST fail with an HTTP 404 error.</li>
     <li>PUT: Update the state of a specified versioned concept resource in a specified stream;
-    this operation might or might not cause the creation of a new version of the resource.</li>
+      this operation might or might not cause the creation of a new version of the resource.</li>
   </ul>
   <p>A configuration provider MAY support the following operations on configuration items in the context of a global configuration,
-  or in the context of a configuration from this provider:</p>
+    or in the context of a configuration from this provider:</p>
   <ul>
     <li>POST to a component in the context of a stream, resulting in the creation of the first version of a new concept resource,
-    or a new version of an existing resource</li>
+      or a new version of an existing resource</li>
     <li>DELETE: Delete the current mutable version resource in a specified stream.</li>
   </ul>
 </section>
 <section id='creation'>
   <h2>Creation of Baselines and Streams</h2>
-    <p>When a new component is created by POSTing to the Component Container, an empty baseline for that component MUST be created automatically,
+  <p>When a new component is created by POSTing to the Component Container, an empty baseline for that component MUST be created automatically,
     and added to the <code>oslc_config:configurations</code> container for that component.
     The empty baseline has no contributions, no selections, and no branch.</p>
-    <p>A new stream may be created by POSTing to the <code>oslc_config:streams</code> container for a baseline.
+  <p>A new stream may be created by POSTing to the <code>oslc_config:streams</code> container for a baseline.
     By default, the new stream inherits (MUST copy) the component, contributions, and selections of the baseline,
     but does not inherit (MUST NOT copy) the branch property.
     Other properties MAY be inherited (copied) from the baseline, or MAY be set to server defaults.
     The POSTed data MAY include any of the following properties;
     if these properties are supported by the server,
     then the POSTed values for these properties MUST completely replace any default or inherited values:</p>
-    <ul>
+  <ul>
     <li><code>dcterms:subject</code></li>
-    <li><code>dcterms:title</code></li>
+    <li><code>dcterms:title</code> *</li>
     <li><code>dcterms:description</code></li>
-    <li><code>oslc:shortTitle</code></li>
+    <li><code>oslc:shortTitle</code> *</li>
     <li><code>oslc_config:branch</code></li>
     <li><code>oslc_config:contribution</code></li>
     <li><code>oslc_config:selections</code></li>
-    </ul>
-    <p>The server MAY ignore any additional properties,
+  </ul>
+  <p>* A server MAY adjust the name properties of a configuration to maintain any name uniqueness constraints;
+    a server SHOULD NOT fail creation of a baseline or stream just because the requested name is not unique.</p>
+  <p>The server MAY ignore any additional properties,
     or MAY return an error if those properties are considered incompatible with the stream creation request.</p>
-    <p>The server MUST set both the <code>oslc_config:previousBaseline</code> and <code>prov:wasDerivedFrom</code> properties of the new stream
+  <p>The server MUST set both the <code>oslc_config:previousBaseline</code> and <code>prov:wasDerivedFrom</code> properties of the new stream
     to reference the baseline owning the <code>oslc_config:streams</code> container.</p>
-    <p>A new baseline of a stream is created by POSTing to the <code>oslc_config:baselines</code> container for that stream.
+  <p>A new baseline of a stream is created by POSTing to the <code>oslc_config:baselines</code> container for that stream.
     The new baseline inherits (MUST copy) the following properties of the stream:</p>
-    <ul>
+  <ul>
     <li><code>oslc_config:branch</code></li>
     <li><code>oslc_config:component</code></li>
     <li><code>oslc_config:contribution</code></li>
     <li><code>oslc_config:selections</code></li>
     <li><code>oslc_config:previousBaseline</code></li>
-    </ul>
-    <p>Other properties MAY be inherited (copied) from the stream, or MAY be set to server defaults.
+  </ul>
+  <p>Other properties MAY be inherited (copied) from the stream, or MAY be set to server defaults.
     The POSTed data MAY include any of the following properties;
     if these properties are supported by the server,
     then the POSTed values for these properties MUST completely replace any default or inherited values:</p>
-    <ul>
+  <ul>
     <li><code>dcterms:description</code></li>
     <li><code>dcterms:subject</code></li>
     <li><code>dcterms:title</code></li>
     <li><code>oslc:shortTitle</code></li>
-    </ul>
-    <p>The server MAY ignore any additional properties,
+  </ul>
+  <p>The server MAY ignore any additional properties,
     or MAY return an error if those properties are considered incompatible with the baseline creation request.</p>
-    <p>The server MUST set the <code>oslc_config:baselineOfStream</code> property of the new baseline to reference the stream owning the
+  <p>The server MUST set the <code>oslc_config:baselineOfStream</code> property of the new baseline to reference the stream owning the
     <code>oslc_config:baselines</code> container.</p>
-    <p>Since all contributions to a baseline must themselves be baselines,
+  <p>Since all contributions to a baseline must themselves be baselines,
     creation of a baseline requires that a server MUST first create or obtain baselines for the current state of all stream contributions,
     recursively downward through the contribution graph.
     See <a href="#longoperations">Long Operations</a>.</p>
 </section>
 <section id='delegateduis'>
   <h2>Delegated UIs</h2>
-    <p>All configuration providers MUST provide a delegated user interface dialog for selection of configurations.
-     A global configuration provider MUST provide, and a local configuration provider MAY provide,
-     a delegated user interface dialog for creation of configurations.</p>
+  <p>All configuration providers MUST provide a delegated user interface dialog for selection of configurations.
+    A global configuration provider MUST provide, and a local configuration provider MAY provide,
+    a delegated user interface dialog for creation of configurations.</p>
   <p>In order to provide a good user experience when selecting configurations to be used as contributions to a parent configuration,
-  the UI Consumer SHOULD provide the URI of the parent configuration as a parameter to the Delegated UI Dialog,
-  using the parameter <code>oslc_config.parentConfiguration</code>.
-  UI Providers SHOULD use the types and <code>oslc_config:accepts</code> property values of that resource
-  to filter the list of potential contributions shown in the selection dialog.</p>
+    the UI Consumer SHOULD provide the URI of the parent configuration as a parameter to the Delegated UI Dialog,
+    using the parameter <code>oslc_config.parentConfiguration</code>.
+    UI Providers SHOULD use the types and <code>oslc_config:accepts</code> property values of that resource
+    to filter the list of potential contributions shown in the selection dialog.</p>
   <p>Syntax:</p>
   <pre class="indent">?oslc_config:parentConfiguration=<em>uri_ref_esc</em></pre>
   <p>Example:</p>
   <pre class="indent">?oslc_config:parentConfiguration=%3Chttp://example.com/configurations/globalConfig12%3E</pre>
   <p>Tools providing versioned resources using configuration management systems SHOULD provide delegated user interface dialogs
-  for selection of versioned resources in the context of a configuration,
-  and MAY provide delegated user interface dialogs for creation of versioned resources in the context of a configuration.</p>
+    for selection of versioned resources in the context of a configuration,
+    and MAY provide delegated user interface dialogs for creation of versioned resources in the context of a configuration.</p>
+</section>
+<section id="configcontext">
+  <h2>Configuration Context</h2>
+  <p>A client requests a specific configuration context in one of two ways:</p>
+  <ul>
+    <li>When performing a GET on a concept URI, add an <code>Configuration-Context</code> header, passing the URI of a configuration resource as the value:
+      <pre class='example'>GET /resources/conceptResourceA HTTP/1.1
+Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
+    </li>
+    <li>When performing a GET on a concept URI, add a query string <code>oslc_config.context</code> and the encoded configuration URI to the end of the request URI:
+      <pre class='example'>GET /resources/conceptResourceA?oslc_config.context=%3Chttp%3A//example.com/configurations/myConfiguration1%3E HTTP/1.1</pre>
+    </li>
+  </ul>
+  <p>TBD - define syntax of Configuration-Context header by referring to IETF RFC.</p>
+  <p>If a configuration context is not provided, the server MAY provide a default configuration, or the request MAY fail.</p>
+  <p class="note" title="Implicitly defined configuration contexts">While navigating between resources,
+    resources or links of certain types may indicate that a different context is to be used when following links from that resource.
+    Any such semantics should be defined by the specifications for such resource and link types; none are defined by this specification.</p>
 </section>
 <section id="compact">
   <h2>Compact Rendering</h2>
   <p>Configuration providers SHOULD implement <a href="http://open-services.net/bin/view/Main/OslcCoreUiPreview">OSLC 2.0 UI Previews and compact rendering</a>.</p>
-  <p>Where implemented, clients MUST pass any required configuration context on the initial request for a compact resource,
-  and the configuration provider MUST return a compact resource honoring that configuration context.
-  Moreover, the icon reference, the large preview reference, the small preview reference, and any references
-  directly embedded in the large and small HTML preview documents in that compact resource MUST correspond to the given configuration context,
-  so the client need not pass a configuration context to render the icon or the HTML preview.
-  A reference corresponds to a given configuration if it is the URI of a non-versioned resource,
-  the version URI for a versioned resource selected by the given configuration,
-  or a concept resource URI with a configuration query string that resolves to the versioned resource selected by the given configuration.</p>
+  <p>Where implemented, clients MUST pass any required <a href="#configcontext">configuration context</a> on the initial request for a compact resource,
+    and the configuration provider MUST return a compact resource honoring that configuration context.
+    Moreover, the icon reference, the large preview reference, the small preview reference, and any image or intra-page references
+    directly embedded in the large and small HTML preview documents in that compact resource MUST correspond to the given configuration context,
+    so the client need not pass a configuration context to render the icon or the HTML preview.
+    A reference corresponds to a given configuration if it is the URI of a non-versioned resource,
+    the version URI for a versioned resource selected by the given configuration,
+    or a concept resource URI with a configuration query string that resolves to the versioned resource selected by the given configuration.</p>
 </section>
 <section id='trs'>
   <h2>Tracked Resource Sets</h2>
   <p>A configuration provider SHOULD provide one or more Tracked Resource Sets for configurations, contributions, and components.
-  A configuration provider MAY publish selections and versioned resources in a Tracked Resource Set (TRS);
-  URIs for versioned resources in the base and change log of the TRS MUST be version resource URIs.</p>
+    A configuration provider MAY publish selections and versioned resources in a Tracked Resource Set (TRS);
+    URIs for versioned resources in the base and change log of the TRS MUST be version resource URIs.</p>
 </section>
 <section id='queries'>
   <h2>Query Support</h2>
   <p>Configuration providers MAY support <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecQuery">OSLC 2.0 Query</a>
-  for configurations and components.
-  If OSLC Query is provided, queries for the following properties using <code>oslc.where</code> and <code>oslc.select</code> SHOULD be supported:</p>
+    for configurations and components.
+    If OSLC Query is provided, queries for the following properties using <code>oslc.where</code> and <code>oslc.select</code> SHOULD be supported:</p>
   <ul>
     <li><code>dcterms:title</code></li>
     <li><code>dcterms:created</code></li>
@@ -288,7 +308,7 @@
   </ul>
   <p>Query for other properties MAY be supported.</p>
   <p>For example, this is a query for baselines of a given stream <code>http://example.com/configs/stream123</code>, with tag 'stellar',
-  created after July 1st 2014:</p>
+    created after July 1st 2014:</p>
   <pre class="indent">http://example.com/configs?oslc.where=oslc_config:baselineOfStream=&lt;http://example.com/configs/stream123&gt; and
    dc_terms:modified&gt;=&quot;2014-07-01T00:00:00&quot; and dcterms_subject=&quot;stellar&quot;</pre>
   <p>Since some of those character must be encoded, the request would be issued as:</p>
@@ -298,40 +318,40 @@
 <section id="matching_contribs">
   <h2>Matching Contributions</h2>
   <p>Certain types of streams accept only certain other types of configurations as contributions. A global stream MUST accept any suitable configuration (baseline or stream) from an arbitrary configuration provider,
-  while a stream from some non-global provider may accept only configurations from the same provider.
-  For a non-global provider, some configurations may be acceptable as contributions to global streams,
-  while other non-global configurations are valid only as a contribution to a broader scoped stream from that same provider.</p>
+    while a stream from some non-global provider may accept only configurations from the same provider.
+    For a non-global provider, some configurations may be acceptable as contributions to global streams,
+    while other non-global configurations are valid only as a contribution to a broader scoped stream from that same provider.</p>
   <p>The acceptability of a configuration as a child contribution to a parent stream is governed by
     the <code>oslc_config:acceptedBy</code> property on the child configuration
     and the <code>oslc_config:accepts</code> property on the parent stream.
-  A configuration is a match, and thus acceptable as a contribution, if and only if:</p>
+    A configuration is a match, and thus acceptable as a contribution, if and only if:</p>
   <ol>
     <li>The parent has an <code>oslc_config:accepts</code> property whose value matches one of the types of the child configuration, AND</li>
     <li>The child has an <code>oslc_config:acceptedBy</code> property whose value matches one of the types of the parent configuration.</li>
   </ol>
   <p>A configuration type matches another type if they are the same type, or if the parent type is <code>oslc_config:Configuration</code> and the child type is either <code>oslc_config:Baseline</code> or <code>oslc_config:Stream</code>.
-  No other form of inference is required, but servers MAY use inference through properties such as <code>owl:sameAs</code> and <code>rdfs:subClassOf</code> to extend the definition of matching configuration types. </p>
+    No other form of inference is required, but servers MAY use inference through properties such as <code>owl:sameAs</code> and <code>rdfs:subClassOf</code> to extend the definition of matching configuration types. </p>
   <p>A configuration is marked as a global configuration by adding an <code>oslc_config:accepts</code> property with the value <code>oslc_config:Configuration</code>.
-  Any configuration that is suitable to be a contribution to a global configuration (including global configurations themselves)
-  MUST have an <code>oslc_config:acceptedBy</code> property with the value <code>oslc_config:Configuration</code>.
-  A stream may be marked as not accepting any kind of contribution (that is, it may only appear as a leaf in the configuration tree)
-  by not having any <code>oslc_config:accepts</code> property.
-  A configuration may be marked as ineligible as any form of contribution (that is, it may only appear as a root in the configuration tree)
-  by not having any <code>oslc_config:acceptedBy</code> property.</p>
+    Any configuration that is suitable to be a contribution to a global configuration (including global configurations themselves)
+    MUST have an <code>oslc_config:acceptedBy</code> property with the value <code>oslc_config:Configuration</code>.
+    A stream may be marked as not accepting any kind of contribution (that is, it may only appear as a leaf in the configuration tree)
+    by not having any <code>oslc_config:accepts</code> property.
+    A configuration may be marked as ineligible as any form of contribution (that is, it may only appear as a root in the configuration tree)
+    by not having any <code>oslc_config:acceptedBy</code> property.</p>
   <p>A stream with an <code>oslc_config:accepts</code> property with the value <code>oslc_config:Baseline</code> accepts only baselines in changes to its set of contributions. A server MAY use this to indicate a stream being used to stage the progressive construction of a baseline, where any initial stream contributions are gradually replaced by baselines as they become available.</p>
   <p>Since baselines are immutable, their contributions (if any) are immutable, derived from the streams from which those baselines were created,
-  so the <code>oslc_config:accepts</code> property is not meaningful and may be omitted.</p>
+    so the <code>oslc_config:accepts</code> property is not meaningful and may be omitted.</p>
   <p>Configuration providers may define their own types of configuration,
-  and use those types in <code>oslc_config:acceptedBy</code> and <code>oslc_config:accepts</code> properties to define the allowed contributions.</p>
-  <p>Servers MAY  treat the <code>oslc_config:accepts</code> and <code>oslc_config:acceptedBy</code>
-  as server-generated read-only properties, not modifiable by a client.</p>
+    and use those types in <code>oslc_config:acceptedBy</code> and <code>oslc_config:accepts</code> properties to define the allowed contributions.</p>
+  <p>Servers MAY treat the <code>oslc_config:accepts</code> and <code>oslc_config:acceptedBy</code>
+    as server-generated read-only properties, not modifiable by a client.</p>
 </section>
 <section id='longoperations'>
   <h2>Long Operations</h2>
   <p>Some operations (for example, creating a baseline from a large hierarchy of streams) may take a long time to complete.
-  Servers MAY use the standard HTTP response 202 Request Accepted to indicate that a request has been accepted, but may not yet be complete.
-  The content and location header of this 202 response MUST be that of an <code>oslc_config:Activity</code> resource, indicating the progress
-  or result of that activity. Clients SHOULD poll the Activity resource periodically until the state indicates it has finished.</p>
+    Servers MAY use the standard HTTP response 202 Request Accepted to indicate that a request has been accepted, but may not yet be complete.
+    The content and location header of this 202 response MUST be that of an <code>oslc_config:Activity</code> resource, indicating the progress
+    or result of that activity. Clients SHOULD poll the Activity resource periodically until the state indicates it has finished.</p>
   <div title='Resource shape for Activity'
     data-include='./activity-shapes.ttl#Activity'
     data-oninclude='shapeToSpec'
@@ -343,37 +363,37 @@
 <section id='skew'>
   <h2>Version and Component Skew</h2>
   <p>Version skew occurs when two or more different versions of a single configuration item (same concept resource) are present in a single configuration.
-  Not all configuration management systems support version skew.
-  This specification does not address version skew other than through component skew.</p>
+    Not all configuration management systems support version skew.
+    This specification does not address version skew other than through component skew.</p>
   <p>Component skew occurs when two or more configurations (typically baselines) of the same component are used in or below a parent configuration.
-  Global configuration providers MUST support component skew, and other configuration management providers MAY support component skew.</p>
+    Global configuration providers MUST support component skew, and other configuration management providers MAY support component skew.</p>
   <p>References to versioned resources in the context of a configuration are resolved using a pre-ordered traversal of the configuration
-  and its contribution tree:</p>
+    and its contribution tree:</p>
   <ol>
     <li>The component for the context configuration itself is examined; if that component contains the given resource,
-    the reference is resolved using the selections for that configuration.</li>
+      the reference is resolved using the selections for that configuration.</li>
     <li>The contributed configurations are examined in the order determined by the <code>oslc_config:contributionOrder</code> property.
-    If that property is missing, or does not define a unique order for a contribution, then the search order for that contribution is undefined.</li>
+      If that property is missing, or does not define a unique order for a contribution, then the search order for that contribution is undefined.</li>
     <li>For each contributed configuration found in step 2, the search recurses starting at step 1.</li>
   </ol>
   <p>In the presence of component or version skew, the above algorithm may find more than one reference to a component containing the given resource.
-  A configuration provider MUST support the ability to return the version selected by the first such reference,
-  including returning a 404 error if there is no selection for the given resource in the first configuration with a matching component.
-  A configuration provider MAY also support the ability to return an ordered list of matching configurations and the versions selected (if any).</p>
+    A configuration provider MUST support the ability to return the version selected by the first such reference,
+    including returning a 404 error if there is no selection for the given resource in the first configuration with a matching component.
+    A configuration provider MAY also support the ability to return an ordered list of matching configurations and the versions selected (if any).</p>
   <p>A client MAY request a search type using a <code>Prefer</code> header. To request the default first-match search,
-  a client may omit the <code>Prefer</code> header, or include a header:</p>
+    a client may omit the <code>Prefer</code> header, or include a header:</p>
   <pre class="indent">Prefer: return=representation; include=&quot;http://open-services.net/ns/config#firstMatch&quot;</pre>
   <p>To request a full search and a list of matches, the client includes a header:</p>
   <pre class="indent">Prefer: return=representation; include=&quot;http://open-services.net/ns/config#allMatches&quot;</pre>
   <p>In either case, the server MUST return the first matched selection in the body of the response
-  (or a 404 error if the first matching component had no selection for this resource).
-  The server MUST also respond with a <code>Preference-Applied</code> header,
-  and if the <code>http://open-services.net/ns/config#allMatches</code> search was used,
-  the server MUST also include an <code>oslc_config:ConfigurationMatches</code> resource
-  and a set of <code>oslc_config:ConfigurationMatch</code> resources inline in the response,
-  together with a link header using the relation type <code>http://open-services.net/ns/config#matches</code>
-  referencing the <code>oslc_config:ConfigurationMatches</code> resource.
-  The <code>oslc_config:ConfigurationMatch</code> resources describe each possible matching contribution and the corresponding version selection:</p>
+    (or a 404 error if the first matching component had no selection for this resource).
+    The server MUST also respond with a <code>Preference-Applied</code> header,
+    and if the <code>http://open-services.net/ns/config#allMatches</code> search was used,
+    the server MUST also include an <code>oslc_config:ConfigurationMatches</code> resource
+    and a set of <code>oslc_config:ConfigurationMatch</code> resources inline in the response,
+    together with a link header using the relation type <code>http://open-services.net/ns/config#matches</code>
+    referencing the <code>oslc_config:ConfigurationMatches</code> resource.
+    The <code>oslc_config:ConfigurationMatch</code> resources describe each possible matching contribution and the corresponding version selection:</p>
   <pre class="indent">Preference-Applied: return=representation; include=&quot;http://open-services.net/ns/config#allMatches&quot;
 Link: &lt;#matches&gt; rel=&quot;http://open-services.net/ns/config#matches&quot;
 
@@ -412,11 +432,10 @@ Link: &lt;#matches&gt; rel=&quot;http://open-services.net/ns/config#matches&quot
 <section id='discovery'>
   <h2>Service Discovery</h2>
   <p>A configuration provider SHOULD implement ServiceProvider and Service resources as defined by
-  <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Service_Provider_Resources">OSLC Core 2.0</a>,
-  where an <code>oslc:domain</code> property has the value <code>https://open-services.net/ns/config#</code>.
-  A global configuration provider service resource, if provided, SHOULD include the property <code>oslc:usage</code>
-  with the value <code>https://open-services.net/ns/config#globalConfigurationService</code>.</p>
+    <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Service_Provider_Resources">OSLC Core 2.0</a>,
+    where an <code>oslc:domain</code> property has the value <code>https://open-services.net/ns/config#</code>.
+    A global configuration provider service resource, if provided, SHOULD include the property <code>oslc:usage</code>
+    with the value <code>https://open-services.net/ns/config#globalConfigurationService</code>.</p>
 </section>
-
 </body>
 </html>
