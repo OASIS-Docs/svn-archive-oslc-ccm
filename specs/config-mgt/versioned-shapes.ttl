@@ -1,3 +1,4 @@
+@prefix acc:                 <http://open-services.net/ns/core/acc#>
 @prefix dcterms:            <http://purl.org/dc/terms/> .
 @prefix foaf:               <http://xmlns.com/foaf/0.1/> .
 @prefix oslc:               <http://open-services.net/ns/core#> .
@@ -16,6 +17,7 @@
 
         <#vtype> ,
         <#isVersionOf> ,
+        <#accessContext> ,
 
 # Properties with the concept resource URI as the subject
 
@@ -59,6 +61,15 @@ Other types for the concept resource of which this is a version SHOULD use the c
     oslc:representation     oslc:Reference ;
     oslc:valueType          oslc:Resource ;
     dcterms:description     "The concept resource of which this resource is a version. The subject of this property MUST be the version resource URI."^^rdf:XMLLiteral .
+
+<#accessContext>
+    a                       oslc:Property ;
+    oslc:name               "accessContext" ;
+    oslc:occurs             oslc:Zero-or-one ;
+    oslc:propertyDefinition acc:accessContext ;
+    oslc:representation     oslc:Reference ;
+    oslc:valueType          oslc:Resource ;
+    dcterms:description     "Indicates that this resource belongs to the specified Access Context. The subject of this property MUST be the version resource URI."^^rdf:XMLLiteral .
 
 # Properties of a VersionResource shape with the concept resource URI as the subject
 
