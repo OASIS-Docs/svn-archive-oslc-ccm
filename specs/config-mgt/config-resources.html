@@ -250,7 +250,7 @@
   <p>Syntax:</p>
   <pre class="indent">?oslc_config:parentConfiguration=<em>uri_ref_esc</em></pre>
   <p>Example:</p>
-  <pre class="indent">?oslc_config:parentConfiguration=%3Chttp://example.com/configurations/globalConfig12%3E</pre>
+  <pre class="example">?oslc_config:parentConfiguration=%3Chttp://example.com/configurations/globalConfig12%3E</pre>
   <p>Tools providing versioned resources using configuration management systems SHOULD provide delegated user interface dialogs
     for selection of versioned resources in the context of a configuration,
     and MAY provide delegated user interface dialogs for creation of versioned resources in the context of a configuration.</p>
@@ -309,10 +309,10 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
   <p>Query for other properties MAY be supported.</p>
   <p>For example, this is a query for baselines of a given stream <code>http://example.com/configs/stream123</code>, with tag 'stellar',
     created after July 1st 2014:</p>
-  <pre class="indent">http://example.com/configs?oslc.where=oslc_config:baselineOfStream=&lt;http://example.com/configs/stream123&gt; and
+  <pre class="example">http://example.com/configs?oslc.where=oslc_config:baselineOfStream=&lt;http://example.com/configs/stream123&gt; and
    dc_terms:modified&gt;=&quot;2014-07-01T00:00:00&quot; and dcterms_subject=&quot;stellar&quot;</pre>
   <p>Since some of those character must be encoded, the request would be issued as:</p>
-  <pre class="indent">http://example.com/configs?oslc.where=oslc_config%3AbaselineOfStream%3D%3Chttp%3A%2F%2Fexample.com%2Fconfigs%2Fstream123%3E%20and
+  <pre class="example">http://example.com/configs?oslc.where=oslc_config%3AbaselineOfStream%3D%3Chttp%3A%2F%2Fexample.com%2Fconfigs%2Fstream123%3E%20and
    %20dc_terms%3Amodified%3E%3D%222014-07-01T00%3A00%3A00%22%20and%20dcterms_subject%3D%22stellar%22</pre>
 </section>
 <section id="matching_contribs">
@@ -382,9 +382,9 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
     A configuration provider MAY also support the ability to return an ordered list of matching configurations and the versions selected (if any).</p>
   <p>A client MAY request a search type using a <code>Prefer</code> header. To request the default first-match search,
     a client may omit the <code>Prefer</code> header, or include a header:</p>
-  <pre class="indent">Prefer: return=representation; include=&quot;http://open-services.net/ns/config#firstMatch&quot;</pre>
+  <pre class="example">Prefer: return=representation; include=&quot;http://open-services.net/ns/config#firstMatch&quot;</pre>
   <p>To request a full search and a list of matches, the client includes a header:</p>
-  <pre class="indent">Prefer: return=representation; include=&quot;http://open-services.net/ns/config#allMatches&quot;</pre>
+  <pre class="example">Prefer: return=representation; include=&quot;http://open-services.net/ns/config#allMatches&quot;</pre>
   <p>In either case, the server MUST return the first matched selection in the body of the response
     (or a 404 error if the first matching component had no selection for this resource).
     The server MUST also respond with a <code>Preference-Applied</code> header,
@@ -394,7 +394,7 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
     together with a link header using the relation type <code>http://open-services.net/ns/config#matches</code>
     referencing the <code>oslc_config:ConfigurationMatches</code> resource.
     The <code>oslc_config:ConfigurationMatch</code> resources describe each possible matching contribution and the corresponding version selection:</p>
-  <pre class="indent">Preference-Applied: return=representation; include=&quot;http://open-services.net/ns/config#allMatches&quot;
+  <pre class="example">Preference-Applied: return=representation; include=&quot;http://open-services.net/ns/config#allMatches&quot;
 Link: &lt;#matches&gt; rel=&quot;http://open-services.net/ns/config#matches&quot;
 
 :conceptResourceA-version17
