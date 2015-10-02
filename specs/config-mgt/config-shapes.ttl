@@ -43,12 +43,12 @@ or through the structures within the configuration items themselves (e.g., versi
     oslc:occurs              oslc:One-or-many ;
     oslc:representation      oslc:Reference ;
     oslc:valueType           oslc:Resource ;
-    dcterms:description      """A resource type URI. <span class='red'>A Component MUST have a resource type of <code>oslc_config:Component</code>.
+    dcterms:description      """A resource type URI. A Component MUST have a resource type of <code>oslc_config:Component</code>.
 A component MAY be a Linked Data Platform Container, containing the concept resources associated with this component.
 The members of such an <code>oslc_config:Component</code> container MUST NOT be of type <code>oslc_config:Configuration</code>;
 sub-configurations are given in the <code>oslc_config:contributions</code> property.
 No meaning is assigned to a member of type <code>oslc_config:Component</code>;
-neither client nor server is obligated to perform any recursion through nested Components.</span>
+neither client nor server is obligated to perform any recursion through nested Components.
 Providers MAY treat this property as read-only."""^^rdf:XMLLiteral .
 
 <#configurations>
@@ -509,9 +509,9 @@ but there is no requirement for servers to materialize this triple in the RDF re
     oslc:representation      oslc:Reference ;
     oslc:valueType           oslc:Resource ;
     dcterms:description      """A selected version resource.
-<span class='red'>Selected resources MUST NOT be of type <code>oslc_config:Configuration</code>;
+Selected resources MUST NOT be of type <code>oslc_config:Configuration</code>;
 sub-configurations are given in the <code>oslc_config:contributions</code> property.
-No meaning is assigned to a selected resource of type <code>oslc_config:Component</code></span>."""^^rdf:XMLLiteral .
+No meaning is assigned to a selected resource of type <code>oslc_config:Component</code>."""^^rdf:XMLLiteral .
 
 
 # ============================ Matches shape ============================
