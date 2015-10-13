@@ -38,23 +38,16 @@
       // only "name" is required
       editors:  [
           {
-              name:       "Samuel Padgett"
-          ,   url:        "http://open-services.net/bin/view/Main/SamPadgett"
-          ,   mailto:     "spadgett@us.ibm.com"
-          ,   company:    "IBM"
-          ,   companyURL: "http://ibm.com/"
-          },
-          { 
-              name:       "Steve Speicher"
-          ,   url:        "http://stevespeicher.me/"
-          ,   mailto:     "sspeiche@us.ibm.com"
+              name:       "Jim Amsden"
+          ,   url:        "https://www.linkedin.com/in/jimamsden"
+          ,   mailto:     "jamsden@us.ibm.com"
           ,   company:    "IBM"
           ,   companyURL: "http://ibm.com/"
           }
       ],
 
       previousURI: "http://open-services.net/wiki/change-management/Specification-3.0/",
-      prevED: "http://open-services.net/bin/view/Main/OslcCoreUiPreview",
+      prevED: "http://open-services.net/bin/view/Main/CmSpecificationV2",
       
       // name of the WG
       wg:           "OASIS OSLC Lifecycle Integration Change and Configuration Management (OSLC CCM) TC",
@@ -72,6 +65,15 @@
       // Team Contact.
       wgPatentURI:  "",
       // !!!! IMPORTANT !!!! MAKE THE ABOVE BLINK IN YOUR HEAD
+      localBiblio : {
+        "OSLCCore2": {
+            title:    "OSLC Core 2.0",
+            href:     "http://open-services.net/bin/view/Main/OslcCoreSpecification",
+            authors:  ["S. Speicher", "D. Johnson"],
+            status:   "Finalized",
+            publisher:  "http://open-services.net"
+        },
+      }
   };
 </script>
 <title>Open Services for Lifecycle Collaboration Change Management Specification 3.0</title>
@@ -84,19 +86,18 @@ border-style: solid;
 border-collapse: collapse;
 }
 
-td {
-min-width: 100px;
-}
+td { min-width: 100px; } 
 </style>
-</head>
-<body>
+</head> 
+<body> 
 <section id="abstract">
-<p>This specification defines a RESTful web services interface for Change
-Management, the management of product change requests, activities, tasks and
-relationships between those and related resources such as project, category,
-release and plan. To support these scenarios, this specification defines a set
-of HTTP-based RESTful interfaces in terms of HTTP methods: GET, POST, PUT and
-DELETE, HTTP response codes, content type handling and resource formats.</p>
+<p>This specification defines the OSLC Change Management domain, a RESTful web
+services interface for the management of product change requests, activities,
+tasks and relationships between those and related resources such as project,
+category, release and plan. To support these scenarios, this specification
+defines a set of HTTP-based RESTful interfaces in terms of HTTP methods: GET,
+POST, PUT and DELETE, HTTP response codes, content type handling and resource
+formats.</p>
 </section>
 
 <section id="toc"></section>
@@ -104,12 +105,13 @@ DELETE, HTTP response codes, content type handling and resource formats.</p>
 <section id="introduction" class="informative">
 <h2>Introduction</h2>
 
-<p>This specification defines a RESTful web services interface for Change
-Management, the management of product change requests, activities, tasks and
-relationships between those and related resources such as project, category,
-release and plan. To support these scenarios, this specification defines a set
-of HTTP-based RESTful interfaces in terms of HTTP methods: GET, POST, PUT and
-DELETE, HTTP response codes, content type handling and resource formats.</p>
+<p>This specification defines the OSLC Change management domain as a RESTful web
+services interface for the management of product change requests, activities,
+tasks and relationships between those and related resources such as project,
+category, release and plan. To support these scenarios, this specification
+defines a set of HTTP-based RESTful interfaces in terms of HTTP methods: GET,
+POST, PUT and DELETE, HTTP response codes, content type handling and resource
+formats.</p>
 
 <p>The intent of this specification is to define the capabilities needed to
 support integration scenarios defined by the Change Management working group
@@ -133,13 +135,16 @@ Early Working Draft
 application or product. Typically a product request for enhancement, a report
 for a resolution of a product defect or simply a bug report.</p>
 
-<p><strong>Consumer</strong> - an implementation of the OSLC Change Management
-specifications as a client. OSLC CM Consumers consume services provided by
-service providers</p>
+<p><strong>Client</strong> - an implementation of the OSLC Change Management
+specifications as a client. OSLC CM Clients consume services provided by
+service providers.</p>
 
-<p><strong>Service Provider</strong> - an implementation of the OSLC Change
-Management specifications as a server. OSLC CM clients consume these
-services</p>
+<p><strong>Server</strong> - an implementation of the OSLC Change Management
+specifications as a server. OSLC CM clients consume services provided by
+Servers. The use of the terms Client and Server are intended to distinguish
+typical consumers and providers of OSLC resources in a distributed environment
+based on REST. A particular application component could be a client for some
+OSLC domain services and a server for the same or another domain.</p>
 </section>
 
 <section id="baseRequirements">
@@ -147,26 +152,20 @@ services</p>
 
 <section id="compliance">
 <h2>Compliance</h2>
-
-<p><strong>NEEDS UPDATE</strong>: Will be based on OSLC Core 3.0. Currently
-links to the OSLC Core 2.0 specification.</p>
-
 <p>This specification is based on <a
-    href="http://open-services.net/bin/view/Main/OslcCoreSpecification">OSLC
+    href="https://tools.oasis-open.org/version-control/browse/wsvn/oslc-core/specs/oslc-core-v3.html">OSLC
     Core Specification</a>. OSLC CM consumers and service providers
 <strong>MUST</strong> be compliant with both the core specification and this CM
 specification, and SHOULD follow all the guidelines and recommendations in both
 these specifications.</p>
 
 <p>The following table summarizes the requirements from OSLC Core Specification
-as well as some additional specific to CM. Note that this specification further
-restricts some of the requirements for OSLC Core Specification. See further
-sections in this specification or the OSLC Core Specification to get further
-details on each of these requirements.</p>
-
-<p><strong>NEEDS UPDATE</strong>: Review content of this table based on what
-will change in OSLC Core 3.0. For instance, the requirement level for different
-media types will probably change. See Resource Formats below.</p>
+as well as some additional requirements specific to the CM domain. Note that
+this specification further restricts some of the requirements for OSLC Core
+Specification and makes reference to OSLC Core 2.0 capabilities that are not het
+defined in OSLC Core 3.0. See subsequent sections in this specification or the
+OSLC Core Specification to get further details on each of these
+requirements.</p>
 
 <table>
 <thead>
@@ -203,9 +202,9 @@ media types will probably change. See Resource Formats below.</p>
   <td>OSLC services MAY support partial update of resources using patch semantics</td>
 </tr>
 <tr>
-  <td>Service Provider Resources</td>
-  <td>MAY / MUST</td>
-  <td>OSLC service providers MAY provide a Service Provider Catalog and MUST provide a Service Provider resource</td>
+  <td>Discovery</td>
+  <td>MUST / MAY / SHOULD</td>
+  <td>OSLC service providers MUST support OSLC Core 3.0 Discovery, MAY provide a Service Provider Catalog and SHOULD provide a Service Provider resource for Core v2 compatibility.</td>
 </tr>
 <tr>
   <td>Creation Factories</td>
@@ -214,23 +213,23 @@ media types will probably change. See Resource Formats below.</p>
 </tr>
 <tr>
   <td>Query Capabilities</td>
-  <td>MUST</td>
-  <td>OSLC service providers MUST provide query capabilities to enable clients to query for resources</td>
+  <td>SHOULD</td>
+  <td>OSLC service providers SHOULD provide query capabilities to enable clients to query for resources</td>
 </tr>
 <tr>
   <td>Query Syntax</td>
   <td>MUST</td>
-  <td>OSLC query capabilities MUST support the OSLC Core Query Syntax and MAY use other query syntax</td>
+  <td>OSLC query capabilities SHOULD support the OSLC Core Query Syntax and MAY use other query syntax</td>
 </tr>
 <tr>
   <td>Delegated UI Dialogs</td>
-  <td>MUST</td>
-  <td>OSLC Services MUST offer delegated UI dialogs (creation and selections) specified via service provider resource</td>
+  <td>MUST / SHOULD</td>
+  <td>OSLC Services MUST offer delegated UI dialogs (creation and selections) specified via OSLC Core 3.0 Delegated Dialogs and SHOULD indluce discovery through a service provider resource for OSLC v2 compatibility</td>
 </tr>
 <tr>
   <td>UI Preview</td>
   <td>SHOULD</td>
-  <td>OSLC Services SHOULD offer UI previews for resources that may be referenced by other resources</td>
+  <td>OSLC Services SHOULD offer UI previews for resources that may be referenced by other resources specified via OSLC Core 3.0 Preview and SHOULD indluce discovery through a service provider resource for OSLC v2 compatibility</td>
 </tr>
 <tr>
   <td>HTTP Basic Authentication</td>
@@ -245,17 +244,22 @@ media types will probably change. See Resource Formats below.</p>
 <tr>
   <td>Error Responses</td>
   <td>MAY</td>
-  <td>OSLC Services MAY provide error responses using Core defined error formats</td>
+  <td>OSLC Services MAY provide error responses using OSLC Core 3.0 defined error formats</td>
+</tr>
+<tr>
+  <td>Turtle Representations</td>
+  <td>MUST</td>
+  <td>OSLC services MUST provide a Turtle representation for HTTP GET requests and SHOULD support Turtle representations on POST and PUT requests.</td>
 </tr>
 <tr>
   <td>RDF/XML Representations</td>
-  <td>MUST / SHOULD</td>
-  <td>OSLC services MUST provide an RDF/XML representation for HTTP GET requests and SHOULD support RDF/XML representations on POST and PUT requests.</td>
+  <td>SHOULD</td>
+  <td>OSLC services SHOULD provide an RDF/XML representation for HTTP GET requests and SHOULD support RDF/XML representations on POST and PUT requests</td>
 </tr>
 <tr>
   <td>XML Representations</td>
-  <td>MUST</td>
-  <td>OSLC services MUST provide a XML representation for HTTP GET, POST and PUT requests that conform to the Core Guidelines for XML.</td>
+  <td>SHOULD</td>
+  <td>OSLC services SHOULD provide a XML representation for HTTP GET, POST and PUT requests that conform to the Core 2.0 Guidelines for XML.</td>
 </tr>
 <tr>
   <td>JSON Representations</td>
