@@ -53,7 +53,7 @@ oslc_config:Configuration
     a rdfs:Class ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "Configuration" ;
-    rdfs:comment "A configuration identifies a set of versions of resources in a component. Configurations commonly identify exactly one version of each resource in a component." .
+    rdfs:comment "A configuration identifies a set of versions of resources in a component. Configurations commonly identify exactly one version of each resource in a component. Configurations may also assemble other configurations into a shared context across multiple components." .
 
 oslc_config:ConfigurationMatches
     a rdfs:Class ;
