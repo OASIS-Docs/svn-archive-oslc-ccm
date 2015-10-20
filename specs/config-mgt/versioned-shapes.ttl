@@ -73,6 +73,26 @@ Other types for the concept resource of which this is a version SHOULD use the c
 
 # Properties of a VersionResource shape with the concept resource URI as the subject
 
+<#committed>
+    a                        oslc:Property ;
+    oslc:name                "committed" ;
+    oslc:propertyDefinition  oslc_config:committed ;
+    oslc:occurs              oslc:Zero-or-one ;
+    oslc:valueType           xsd:dateTime ;
+    oslc:readOnly            true ;
+    dcterms:description      "Date and time this version resource was checked in. Absent for mutable (checked out) versions."^^rdf:XMLLiteral .
+
+<#committer>
+    a                        oslc:Property ;
+    oslc:name                "committer" ;
+    oslc:propertyDefinition  oslc_config:committer ;
+    oslc:occurs              oslc:Zero-or-many ;
+    oslc:representation      oslc:Either ;
+    oslc:valueType           oslc:AnyResource ;
+    oslc:readOnly            true ;
+    dcterms:description      """The entity that checked in this version.
+The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>, but could be any type."""^^rdf:XMLLiteral .
+
 <#contributor>
     a                       oslc:Property ;
     oslc:name               "contributor" ;

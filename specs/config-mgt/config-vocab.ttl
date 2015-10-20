@@ -126,7 +126,19 @@ oslc_config:branch
     a rdf:Property ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "branch" ;
-    rdfs:comment "Identifies the configuration as one for a specific branch or variant of the component." .
+    rdfs:comment "Identifies a resource as one for a specific branch or variant of the component." .
+
+oslc_config:committed
+    a rdf:Property ;
+    rdfs:isDefinedBy oslc_config: ;
+    rdfs:label "committed" ;
+    rdfs:comment "Date and time a resource was committed, or checked in." .
+
+oslc_config:committer
+    a rdf:Property ;
+    rdfs:isDefinedBy oslc_config: ;
+    rdfs:label "committer" ;
+    rdfs:comment "The entity that committed or checked in this resource." .
 
 oslc_config:component
     a rdf:Property ;
