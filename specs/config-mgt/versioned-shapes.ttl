@@ -21,6 +21,8 @@
 
 # Properties with the concept resource URI as the subject
 
+        <#committed> ,
+        <#committer> ,
         <#contributor> ,
         <#created> ,
         <#creator> ,
