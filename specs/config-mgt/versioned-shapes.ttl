@@ -222,7 +222,8 @@ SHOULD include only content that is valid inside an XHTML <code>&lt;span&gt;</co
     oslc:propertyDefinition  dcterms:subject ;
     oslc:valueType           xsd:string ;
     dcterms:description      """Tag or keyword for a resource.
-Each occurrence of a <code>dcterms:subject</code> property denotes an additional tag for the resource."""^^rdf:XMLLiteral .
+Each occurrence of a <code>dcterms:subject</code> property denotes an additional tag for the resource.
+Tags on versioned resources SHOULD be modifiable even if the resource is otherwise immutable (checked in)."""^^rdf:XMLLiteral .
 
 <#title>
     a                        oslc:Property ;
