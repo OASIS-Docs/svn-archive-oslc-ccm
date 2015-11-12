@@ -21,7 +21,7 @@ oslc_config:
     vann:preferredNamespacePrefix "oslc_config" ;
 
     # TBD - where should this point in the real spec? At a tag in svn, or elsewhere?
-    dcterms:source <http://tools.oasis-open.org/version-control/browse/wsvn/oslc-ccm/trunk/specs/config-mgt/config-vocab.ttl> ;
+    dcterms:source <http://tools.oasis-open.org/version-control/svn/oslc-ccm/trunk/specs/config-mgt/config-vocab.ttl> ;
 
     # TBD - what should the license and copyright info be here?
     dcterms:license "TBD" ;
