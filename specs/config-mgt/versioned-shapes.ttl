@@ -38,7 +38,6 @@
         <#subject> ,
         <#title> ,
         <#versionId> ,
-        <#derivedFrom> ,
         <#wasDerivedFrom> ,
         <#wasRevisionOf> .
 
@@ -244,20 +243,6 @@ All versioned resources SHOULD have this property;
 where the property is present, this identifier MUST be unique amongst all currently existing versions of the same concept resource.
 The subject of this property SHOULD be the concept resource URI."""^^rdf:XMLLiteral .
 
-<#derivedFrom>
-    a                        oslc:Property ;
-    oslc:name                "derivedFrom" ;
-    oslc:occurs              oslc:Zero-or-many ;
-    oslc:propertyDefinition  oslc_config:derivedFrom ;
-    oslc:representation      oslc:Reference ;
-    oslc:valueType           oslc:Resource ;
-    dcterms:description      """A resource from which this version was derived.
-This is likely to reference a different concept resource;
-use of <code>prov:wasRevisionOf</code> is recommended to indicate an earlier version of the same concept resource.
-The subject of each instance of this property MUST be the concept resource URI;
-the object may be a version resource URI, or a concept resource URI (possibly for a non-versioned resource).
-Providers SHOULD use either <code>oslc_config:derivedFrom</code> or <code>prov:wasDerivedFrom</code> but not both."""^^rdf:XMLLiteral .
-
 <#wasDerivedFrom>
     a                        oslc:Property ;
     oslc:name                "wasDerivedFrom" ;
@@ -269,8 +254,7 @@ Providers SHOULD use either <code>oslc_config:derivedFrom</code> or <code>prov:w
 This is likely to reference a different concept resource;
 use of <code>prov:wasRevisionOf</code> is recommended to indicate an earlier version of the same concept resource.
 The subject of each instance of this property MUST be the concept resource URI;
-the object may be a version resource URI, or a concept resource URI (possibly for a non-versioned resource).
-Providers SHOULD use either <code>oslc_config:derivedFrom</code> or <code>prov:wasDerivedFrom</code> but not both."""^^rdf:XMLLiteral .
+the object may be a version resource URI, or a concept resource URI (possibly for a non-versioned resource)."""^^rdf:XMLLiteral .
 
 <#wasRevisionOf>
     a                        oslc:Property ;
@@ -281,5 +265,5 @@ Providers SHOULD use either <code>oslc_config:derivedFrom</code> or <code>prov:w
     oslc:valueType           oslc:Resource ;
     dcterms:description      """A resource from which this version was derived.
 This is likely to reference an earlier version of the same concept resource;
-use of <code>oslc_config:derivedFrom</code> or <code>prov:wasDerivedFrom</code> is recommended to indicate an earlier version of the same concept resource.
+use of <code>prov:wasDerivedFrom</code> is recommended to indicate an earlier version of the same concept resource.
 The subject of each instance of this property MUST be the concept resource URI; the object is likely to be a version resource URI."""^^rdf:XMLLiteral .

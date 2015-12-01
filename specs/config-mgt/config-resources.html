@@ -214,7 +214,8 @@
     a server SHOULD NOT fail creation of a baseline or stream just because the requested name is not unique.</p>
   <p>The server MAY ignore any additional properties,
     or MAY return an error if those properties are considered incompatible with the stream creation request.</p>
-  <p>The server MUST set both the <code>oslc_config:previousBaseline</code> and <code>prov:wasDerivedFrom</code> properties of the new stream
+  <p>The server MUST set the <code>oslc_config:previousBaseline</code> property of the new stream,
+    and SHOULD set the <code>prov:wasDerivedFrom</code> property of the new stream,
     to reference the baseline owning the <code>oslc_config:streams</code> container.</p>
   <p>A new baseline of a stream is created by POSTing to the <code>oslc_config:baselines</code> container for that stream.
     The new baseline inherits (MUST copy) the following properties of the stream:</p>
