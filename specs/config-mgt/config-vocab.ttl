@@ -21,7 +21,7 @@ oslc_config:
     vann:preferredNamespacePrefix "oslc_config" ;
 
     # TBD - where should this point in the real spec? At a tag in svn, or elsewhere?
-    dcterms:source <http://tools.oasis-open.org/version-control/browse/wsvn/oslc-ccm/trunk/specs/config-mgt/config-vocab.ttl> ;
+    dcterms:source <http://tools.oasis-open.org/version-control/svn/oslc-ccm/trunk/specs/config-mgt/config-vocab.ttl> ;
 
     # TBD - what should the license and copyright info be here?
     dcterms:license "TBD" ;
@@ -43,6 +43,12 @@ oslc_config:Baseline
     rdfs:subClassOf oslc_config:Configuration ;
     rdfs:comment "An immutable configuration, with immutable contributions and immutable selections of immutable resources. All contributions to this configuration MUST be baselines." .
 
+oslc_config:ChangeSet
+    a rdfs:Class ;
+    rdfs:isDefinedBy oslc_config: ;
+    rdfs:label "ChangeSet" ;
+    rdfs:comment "A change set configuration represents a set of changes to some other configuration." .
+
 oslc_config:Component
     a rdfs:Class ;
     rdfs:isDefinedBy oslc_config: ;
@@ -53,7 +59,7 @@ oslc_config:Configuration
     a rdfs:Class ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "Configuration" ;
-    rdfs:comment "A configuration identifies a set of versions of resources in a component. Configurations commonly identify exactly one version of each resource in a component." .
+    rdfs:comment "A configuration identifies a set of versions of resources in a component. Configurations commonly identify exactly one version of each resource in a component. Configurations may also assemble other configurations into a shared context across multiple components." .
 
 oslc_config:ConfigurationMatches
     a rdfs:Class ;
@@ -126,7 +132,19 @@ oslc_config:branch
     a rdf:Property ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "branch" ;
-    rdfs:comment "Identifies the configuration as one for a specific branch or variant of the component." .
+    rdfs:comment "Identifies a resource as one for a specific branch or variant of the component." .
+
+oslc_config:committed
+    a rdf:Property ;
+    rdfs:isDefinedBy oslc_config: ;
+    rdfs:label "committed" ;
+    rdfs:comment "Date and time a resource was committed, or checked in." .
+
+oslc_config:committer
+    a rdf:Property ;
+    rdfs:isDefinedBy oslc_config: ;
+    rdfs:label "committer" ;
+    rdfs:comment "The entity that committed or checked in this resource." .
 
 oslc_config:component
     a rdf:Property ;

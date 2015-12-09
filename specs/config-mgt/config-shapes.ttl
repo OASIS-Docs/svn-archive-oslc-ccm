@@ -1,10 +1,13 @@
 @prefix dcterms:        <http://purl.org/dc/terms/> .
 @prefix foaf:           <http://xmlns.com/foaf/0.1/> .
+@prefix ldp:            <http://www.w3.org/ns/ldp#> .
 @prefix oslc:           <http://open-services.net/ns/core#> .
 @prefix oslc_config:    <http://open-services.net/ns/config#> .
 @prefix prov:           <http://www.w3.org/ns/prov#> .
 @prefix rdf:            <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:           <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:            <http://www.w3.org/2001/XMLSchema#> .
+
 
 # ============================ Component shape ============================
 
@@ -43,6 +46,7 @@ or through the structures within the configuration items themselves (e.g., versi
     oslc:occurs              oslc:One-or-many ;
     oslc:representation      oslc:Reference ;
     oslc:valueType           oslc:Resource ;
+    oslc:range               rdfs:Class ;
     dcterms:description      """A resource type URI. A Component MUST have a resource type of <code>oslc_config:Component</code>.
 A component MAY be a Linked Data Platform Container, containing the concept resources associated with this component.
 The members of such an <code>oslc_config:Component</code> container MUST NOT be of type <code>oslc_config:Configuration</code>;
@@ -58,9 +62,22 @@ Providers MAY treat this property as read-only."""^^rdf:XMLLiteral .
     oslc:occurs              oslc:Exactly-one ;
     oslc:representation      oslc:Reference ;
     oslc:valueType           oslc:Resource ;
+    oslc:range               ldp:Container ;
     dcterms:description      """The <a href="http://www.w3.org/TR/ldp/#ldpc">Linked Data Platform Container</a>
 that contains all the configurations (both streams and baselines) of this component.
 Providers MAY treat this property as read-only."""^^rdf:XMLLiteral .
+
+<#bcontributor>
+    a                        oslc:Property ;
+    oslc:name                "contributor" ;
+    oslc:propertyDefinition  dcterms:contributor ;
+    oslc:occurs              oslc:Zero-or-many ;
+    oslc:readOnly            true ;
+    oslc:representation      oslc:Either ;
+    oslc:valueType           oslc:AnyResource ;
+    oslc:range               foaf:Person, foaf:Agent ;
+    dcterms:description      """Contributor or contributors to resource (reference: Dublin Core).
+The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>, but could be any type."""^^rdf:XMLLiteral .
 
 <#contributor>
     a                        oslc:Property ;
@@ -69,6 +86,7 @@ Providers MAY treat this property as read-only."""^^rdf:XMLLiteral .
     oslc:occurs              oslc:Zero-or-many ;
     oslc:representation      oslc:Either ;
     oslc:valueType           oslc:AnyResource ;
+    oslc:range               foaf:Person, foaf:Agent ;
     dcterms:description      """Contributor or contributors to resource (reference: Dublin Core).
 The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>, but could be any type."""^^rdf:XMLLiteral .
 
@@ -80,7 +98,7 @@ The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>
     oslc:valueType           xsd:dateTime ;
     oslc:readOnly            true ;
     dcterms:description      """Timestamp of resource creation (reference: Dublin Core).
-    Each resource SHOULD have one instance of this property."""^^rdf:XMLLiteral .
+Each resource SHOULD have one instance of this property."""^^rdf:XMLLiteral .
 
 <#creator>
     a                        oslc:Property ;
@@ -89,15 +107,27 @@ The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>
     oslc:occurs              oslc:Zero-or-many ;
     oslc:representation      oslc:Either ;
     oslc:valueType           oslc:AnyResource ;
+    oslc:range               foaf:Person, foaf:Agent ;
     oslc:readOnly            true ;
     dcterms:description      """Creator or creators of resource (reference: Dublin Core).
 The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>, but could be any type."""^^rdf:XMLLiteral .
+
+<#bdescription>
+    a                        oslc:Property ;
+    oslc:name                "description" ;
+    oslc:propertyDefinition  dcterms:description ;
+    oslc:occurs              oslc:Zero-or-one ;
+    oslc:valueType           rdf:XMLLiteral ;
+    dcterms:description      """Descriptive text (reference: Dublin Core) about resource represented as rich text in XHTML content.
+SHOULD include only content that is valid and suitable inside an XHTML <code>&lt;div&gt;</code> element.
+The description of a baseline MAY be modifiable."""^^rdf:XMLLiteral .
 
 <#description>
     a                        oslc:Property ;
     oslc:name                "description" ;
     oslc:propertyDefinition  dcterms:description ;
     oslc:occurs              oslc:Zero-or-one ;
+    oslc:readOnly            false;
     oslc:valueType           rdf:XMLLiteral ;
     dcterms:description      """Descriptive text (reference: Dublin Core) about resource represented as rich text in XHTML content.
 SHOULD include only content that is valid and suitable inside an XHTML <code>&lt;div&gt;</code> element."""^^rdf:XMLLiteral .
@@ -118,6 +148,7 @@ SHOULD include only content that is valid and suitable inside an XHTML <code>&lt
     oslc:occurs              oslc:Zero-or-one ;
     oslc:representation      oslc:Reference ;
     oslc:valueType           oslc:Resource ;
+    oslc:range               oslc:ResourceShape ;
     oslc:readOnly            true ;
     dcterms:description      """The URI of a Resource Shape that describes the possible properties, occurrence, value types, allowed values and labels.
 This shape information is useful in displaying the subject resource as well as guiding clients in performing modifications.
@@ -132,7 +163,7 @@ the current state of the resource and other factors and thus should not be cache
     oslc:valueType           xsd:dateTime ;
     oslc:readOnly            true ;
     dcterms:description      """Timestamp of latest resource modification (reference: Dublin Core).
-    Each resource SHOULD have one instance of this property."""^^rdf:XMLLiteral .
+Each resource SHOULD have one instance of this property."""^^rdf:XMLLiteral .
 
 <#modifiedBy>
     a                        oslc:Property ;
@@ -141,6 +172,7 @@ the current state of the resource and other factors and thus should not be cache
     oslc:occurs              oslc:Zero-or-many ;
     oslc:representation      oslc:Either ;
     oslc:valueType           oslc:AnyResource ;
+    oslc:range               foaf:Person, foaf:Agent ;
     oslc:readOnly            true ;
     dcterms:description      """The entity that most recently modified the subject resource.
 The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>, but could be any type."""^^rdf:XMLLiteral .
@@ -152,6 +184,7 @@ The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>
     oslc:occurs              oslc:Zero-or-many ;
     oslc:representation      oslc:Reference ;
     oslc:valueType           oslc:Resource ;
+    oslc:range               oslc:ServiceProvider ;
     oslc:readOnly            true ;
     dcterms:description      """A link to the resource's OSLC Service Provider.
 There may be cases when the subject resource is available from a service provider that implements multiple domain specifications,
@@ -163,7 +196,8 @@ which could result in multiple values for this property."""^^rdf:XMLLiteral .
     oslc:propertyDefinition  oslc:shortId ;
     oslc:occurs              oslc:Zero-or-one ;
     oslc:valueType           xsd:string ;
-    dcterms:description      "A shorter and human-readable form of <code>dcterms:identifier</code> for the resource, such as a number."^^rdf:XMLLiteral .
+    dcterms:description      """A shorter and human-readable identifier for the resource, such as a number.
+This property MAY be derived by the provider from the <code>dcterms:identifer</code>."""^^rdf:XMLLiteral .
 
 <#shortTitle>
     a                        oslc:Property ;
@@ -171,25 +205,49 @@ which could result in multiple values for this property."""^^rdf:XMLLiteral .
     oslc:propertyDefinition  oslc:shortTitle ;
     oslc:occurs              oslc:Zero-or-one ;
     oslc:valueType           rdf:XMLLiteral ;
-    dcterms:description      """A shorter form of <code>dcterms:title</code> for the resource represented as rich text in XHTML content.
-SHOULD include only content that is valid inside an XHTML <code>&lt;span&gt;</code> element."""^^rdf:XMLLiteral .
+    dcterms:description      """A shorter title for the resource, represented as rich text in XHTML content.
+SHOULD include only content that is valid inside an XHTML <code>&lt;span&gt;</code> element.
+This property MAY be derived by the provider from the <code>dcterms:title</code>."""^^rdf:XMLLiteral .
+
+<#bsubject>
+    a                        oslc:Property ;
+    oslc:name                "subject" ;
+    oslc:propertyDefinition  dcterms:subject ;
+    oslc:occurs              oslc:Zero-or-many ;
+    oslc:readOnly            false;
+    oslc:valueType           xsd:string ;
+    dcterms:description      """Tag or keyword for a resource.
+Each occurrence of a <code>dcterms:subject</code> property denotes an additional tag for the resource.
+Tags on baselines MUST be modifiable."""^^rdf:XMLLiteral .
 
 <#subject>
     a                        oslc:Property ;
     oslc:name                "subject" ;
     oslc:propertyDefinition  dcterms:subject ;
     oslc:occurs              oslc:Zero-or-many ;
+    oslc:readOnly            false;
     oslc:valueType           xsd:string ;
     dcterms:description      """Tag or keyword for a resource.
 Each occurrence of a <code>dcterms:subject</code> property denotes an additional tag for the resource."""^^rdf:XMLLiteral .
+
+<#btitle>
+    a                        oslc:Property ;
+    oslc:name                "title" ;
+    oslc:propertyDefinition  dcterms:title ;
+    oslc:occurs              oslc:Zero-or-one ;
+    oslc:readOnly            false;
+    oslc:valueType           rdf:XMLLiteral ;
+    dcterms:description      """Title (reference: Dublin Core) of the resource represented as rich text in XHTML content.
+The title of a baseline SHOULD be modifiable."""^^rdf:XMLLiteral .
 
 <#title>
     a                        oslc:Property ;
     oslc:name                "title" ;
     oslc:propertyDefinition  dcterms:title ;
     oslc:occurs              oslc:Zero-or-one ;
+    oslc:readOnly            false;
     oslc:valueType           rdf:XMLLiteral ;
-    dcterms:description      """Title (reference: Dublin Core) of the resource represented as rich text in XHTML content."""^^rdf:XMLLiteral .
+    dcterms:description      "Title (reference: Dublin Core) of the resource represented as rich text in XHTML content."^^rdf:XMLLiteral .
 
 
 # ============================ Baseline shape ============================
@@ -197,31 +255,33 @@ Each occurrence of a <code>dcterms:subject</code> property denotes an additional
 <#Baseline>
     a                        oslc:ResourceShape ;
     oslc:describes           oslc_config:Baseline ;
-    dcterms:title            "The shape of a baseline." ;
+    dcterms:title            "The shape of a baseline. Properties of a baseline defined in this specification MUST be read-only unless stated otherwise." ;
     oslc:property
         <#btype> ,
         <#acceptedBy> ,
         <#baselineOfStream> ,
-        <#branch> ,
+        <#bbranch> ,
+        <#committed> ,
+        <#committer> ,
         <#component> ,
-        <#contribution> ,
-        <#contributor> ,
+        <#bcontribution> ,
+        <#bcontributor> ,
         <#created> ,
         <#creator> ,
-        <#derivedFrom> ,
-        <#description> ,
+        <#bdescription> ,
         <#identifier> ,
         <#instanceShape> ,
         <#modified> ,
         <#modifiedBy> ,
         <#previousBaseline> ,
-        <#selections> ,
+        <#bselections> ,
         <#serviceProvider> ,
         <#shortId> ,
         <#shortTitle> ,
         <#streams> ,
-        <#subject> ,
-        <#title> .
+        <#bsubject> ,
+        <#btitle> ,
+        <#wasDerivedFrom> .
 
 <#btype>
     a                        oslc:Property ;
@@ -230,6 +290,7 @@ Each occurrence of a <code>dcterms:subject</code> property denotes an additional
     oslc:occurs              oslc:One-or-many ;
     oslc:representation      oslc:Reference ;
     oslc:valueType           oslc:Resource ;
+    oslc:range               rdfs:Class ;
     dcterms:description      """A resource type URI. A baseline MUST have at least the resource type <code>oslc_config:Baseline</code>.
 Clients may infer a resource type of <code>oslc_config:Configuration</code>,
 but there is no requirement for servers to materialize this triple in the RDF representation.
@@ -244,6 +305,7 @@ or to which this configuration may be added as a contribution. Providers MAY tre
     oslc:occurs              oslc:Zero-or-many ;
     oslc:readOnly            true ;
     oslc:representation      oslc:Reference ;
+    oslc:range               rdfs:Class ;
     oslc:valueType           oslc:Resource ;
     dcterms:description      """A type of configuration that <a href="oslc-config-mgt.html#matching_contribs">accepts</a> this configuration as a contribution.
 A configuration with no value for this predicate may not be used as a contribution to any other configuration -
@@ -258,18 +320,51 @@ that is, it can only be a root of a configuration hierarchy
     oslc:readOnly            true ;
     oslc:representation      oslc:Reference ;
     oslc:valueType           oslc:Resource ;
+    oslc:range               oslc_config:Configuration ;
     dcterms:description      """Indicates the stream of which this is a baseline.
 Note that the referenced resource might no longer exist (streams are mutable so may be deleted),
 but this property remains valuable to relate all baselines of the same stream."""^^rdf:XMLLiteral .
+
+<#bbranch>
+    a                        oslc:Property ;
+    oslc:name                "branch" ;
+    oslc:propertyDefinition  oslc_config:branch ;
+    oslc:occurs              oslc:Zero-or-one ;
+    oslc:readOnly            true ;
+    oslc:representation      oslc:Reference ;
+    oslc:valueType           oslc:Resource ;
+    dcterms:description      "An indicator of the intended purpose of the baseline. "^^rdf:XMLLiteral .
 
 <#branch>
     a                        oslc:Property ;
     oslc:name                "branch" ;
     oslc:propertyDefinition  oslc_config:branch ;
     oslc:occurs              oslc:Zero-or-one ;
+    oslc:readOnly            false ;
     oslc:representation      oslc:Reference ;
     oslc:valueType           oslc:Resource ;
-    dcterms:description      "An indicator of the intended purpose of the configuration. " .
+    dcterms:description      "An indicator of the intended purpose of the configuration. "^^rdf:XMLLiteral .
+
+<#committed>
+    a                        oslc:Property ;
+    oslc:name                "committed" ;
+    oslc:propertyDefinition  oslc_config:committed ;
+    oslc:occurs              oslc:Zero-or-one ;
+    oslc:valueType           xsd:dateTime ;
+    oslc:readOnly            true ;
+    dcterms:description      "Date and time this configuration was committed as a baseline."^^rdf:XMLLiteral .
+
+<#committer>
+    a                        oslc:Property ;
+    oslc:name                "committer" ;
+    oslc:propertyDefinition  oslc_config:committer ;
+    oslc:occurs              oslc:Zero-or-many ;
+    oslc:representation      oslc:Either ;
+    oslc:valueType           oslc:AnyResource ;
+    oslc:range               foaf:Person, foaf:Agent ;
+    oslc:readOnly            true ;
+    dcterms:description      """The entity that committed this configuration as a baseline.
+The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>, but could be any type."""^^rdf:XMLLiteral .
 
 <#component>
     a                        oslc:Property ;
@@ -279,17 +374,38 @@ but this property remains valuable to relate all baselines of the same stream.""
     oslc:readOnly            true ;
     oslc:representation      oslc:Reference ;
     oslc:valueType           oslc:Resource ;
+    oslc:range               oslc_config:Component ;
     dcterms:description      """The component of which this is a configuration.
 The component is an invariant relating the different configurations of the same 'thing'."""^^rdf:XMLLiteral .
+
+<#bcontribution>
+    a                        oslc:Property ;
+    oslc:name                "contribution" ;
+    oslc:propertyDefinition  oslc_config:contribution ;
+    oslc:occurs              oslc:Zero-or-many ;
+    oslc:readOnly            true ;
+    oslc:representation      oslc:Inline ;
+    oslc:valueType           oslc:AnyResource ;
+    oslc:valueShape          <#Contribution> ;
+    oslc:range               oslc_config:Contribution ;
+    dcterms:description      """A contribution to this baseline.
+The set of resource versions identified by this baseline includes the set determined by the
+<code>oslc_config:selections</code> resource, and each of the sets of resource versions identified by the contributed baselines.
+The target MUST be of type <code>oslc_config:Contribution</code>.
+Contribution resources MUST be returned inline with the baseline resource.
+In the set of Contribution resources for a single parent baseline,
+there MUST be only one Contribution resource for a given contributed baseline."""^^rdf:XMLLiteral .
 
 <#contribution>
     a                        oslc:Property ;
     oslc:name                "contribution" ;
     oslc:propertyDefinition  oslc_config:contribution ;
     oslc:occurs              oslc:Zero-or-many ;
+    oslc:readOnly            false ;
     oslc:representation      oslc:Inline ;
     oslc:valueType           oslc:AnyResource ;
     oslc:valueShape          <#Contribution> ;
+    oslc:range               oslc_config:Contribution ;
     dcterms:description      """A contribution to this configuration.
 The set of resource versions identified by this configuration includes the set determined by the
 <code>oslc_config:selections</code> resource, and each of the sets of resource versions identified by the contributed configurations.
@@ -305,10 +421,24 @@ there MUST be only one Contribution resource for a given contributed configurati
     oslc:name                "previousBaseline" ;
     oslc:propertyDefinition  oslc_config:previousBaseline ;
     oslc:occurs              oslc:Zero-or-many ;
+    oslc:readOnly            true ;
     oslc:representation      oslc:Reference ;
     oslc:valueType           oslc:Resource ;
+    oslc:range               oslc_config:Baseline ;
     dcterms:description      """A reference to the immediately preceeding baseline of the same stream.
-Multiple instances of this property imply the stream was merged from one or more baselines before this baseline was taken."""^^rdf:XMLLiteral .
+Multiple instances of this property imply the stream was merged from one or more baselines before this baseline was taken.
+This property MAY be updated by the provider to refer to earlier baselines when intermediate baselines are deleted."""^^rdf:XMLLiteral .
+
+<#bselections>
+    a                        oslc:Property ;
+    oslc:name                "selections" ;
+    oslc:propertyDefinition  oslc_config:selections ;
+    oslc:occurs              oslc:Zero-or-one ;
+    oslc:readOnly            true ;
+    oslc:representation      oslc:Reference ;
+    oslc:valueType           oslc:Resource ;
+    oslc:range               oslc_config:Selections ;
+    dcterms:description      "A reference to the resource identifying the versions of the resources (configuration items) in the configuration."^^rdf:XMLLiteral .
 
 <#selections>
     a                        oslc:Property ;
@@ -317,20 +447,80 @@ Multiple instances of this property imply the stream was merged from one or more
     oslc:occurs              oslc:Zero-or-one ;
     oslc:representation      oslc:Reference ;
     oslc:valueType           oslc:Resource ;
+    oslc:range               oslc_config:Selections ;
     dcterms:description      """A reference to the resource identifying the versions of the resources (configuration items) in the configuration.
-The target is likely to be of type <code>oslc_config:Selections</code>."""^^rdf:XMLLiteral .
+Providers MAY treat this property as read-only."""^^rdf:XMLLiteral .
 
 <#streams>
     a                        oslc:Property ;
     oslc:name                "streams" ;
     oslc:propertyDefinition  oslc_config:streams ;
     oslc:occurs              oslc:Exactly-one ;
+    oslc:readOnly            true ;
     oslc:representation      oslc:Reference ;
     oslc:valueType           oslc:Resource ;
+    oslc:range               ldp:Container ;
     dcterms:description      """The <a href="http://www.w3.org/TR/ldp/#ldpc">Linked Data Platform Container</a>
 that contains all the streams derived from this baseline.
 A new stream derived from this baseline is created by a POST to this container;
-a <code>previousBaseline</code> property of the new stream MUST be set to refer to this baseline."""^^rdf:XMLLiteral .
+a <code>previousBaseline</code> property of the new stream MUST be set to refer to this baseline.
+Note that the <code>streams</code> property itself is immutable,
+but the container referenced by the property is not."""^^rdf:XMLLiteral .
+
+
+# ============================ ChangeSet shape ============================
+
+<#ChangeSet>
+    a                        oslc:ResourceShape ;
+    oslc:describes           oslc_config:ChangeSet ;
+    dcterms:title            "The shape of a ChangeSet." ;
+    oslc:property
+        <#cstype> ,
+        <#acceptedBy> ,
+        <#branch> ,
+        <#component> ,
+        <#contributor> ,
+        <#created> ,
+        <#creator> ,
+        <#description> ,
+        <#identifier> ,
+        <#instanceShape> ,
+        <#modified> ,
+        <#modifiedBy> ,
+        <#cselections> ,
+        <#serviceProvider> ,
+        <#shortId> ,
+        <#shortTitle> ,
+        <#subject> ,
+        <#title> .
+
+<#cstype>
+    a                        oslc:Property ;
+    oslc:name                "type" ;
+    oslc:propertyDefinition  rdf:type ;
+    oslc:occurs              oslc:One-or-many ;
+    oslc:representation      oslc:Reference ;
+    oslc:valueType           oslc:Resource ;
+    oslc:range               rdfs:Class ;
+    dcterms:description      """A resource type URI. A change set configuration MUST have at least the resource type <code>oslc_config:ChangeSet</code>.
+Clients may infer a resource type of <code>oslc_config:Configuration</code>,
+but there is no requirement for servers to materialize this triple in the RDF representation.
+Other types may be added, including types that are used in <code>oslc_config:accepts</code> properties
+to define which <a href="oslc-config-mgt.html#matching_contribs">matching configurations</a> to which this configuration may be added as a contribution.
+Providers MAY treat this property as read-only.
+Providers are not required to represent change sets as configurations."""^^rdf:XMLLiteral .
+
+<#cselections>
+    a                        oslc:Property ;
+    oslc:name                "selections" ;
+    oslc:propertyDefinition  oslc_config:selections ;
+    oslc:occurs              oslc:Exactly-one ;
+    oslc:representation      oslc:Reference ;
+    oslc:valueType           oslc:Resource ;
+    oslc:range               oslc_config:Selections ;
+    dcterms:description      """A reference to the resource identifying the versions of the resources (configuration items) in the configuration.
+This may be a delta to the selections in some other configuration, or may be an entire set of selections with the delta applied.
+Providers MAY treat this property as read-only."""^^rdf:XMLLiteral .
 
 
 # ============================ Stream shape ============================
@@ -350,7 +540,6 @@ a <code>previousBaseline</code> property of the new stream MUST be set to refer 
         <#contributor> ,
         <#created> ,
         <#creator> ,
-        <#derivedFrom> ,
         <#description> ,
         <#identifier> ,
         <#instanceShape> ,
@@ -362,7 +551,8 @@ a <code>previousBaseline</code> property of the new stream MUST be set to refer 
         <#shortTitle> ,
         <#spreviousBaseline> ,
         <#subject> ,
-        <#title> .
+        <#title> ,
+        <#wasDerivedFrom> .
 
 <#stype>
     a                        oslc:Property ;
@@ -371,6 +561,7 @@ a <code>previousBaseline</code> property of the new stream MUST be set to refer 
     oslc:occurs              oslc:One-or-many ;
     oslc:representation      oslc:Reference ;
     oslc:valueType           oslc:Resource ;
+    oslc:range               rdfs:Class ;
     dcterms:description      """A resource type URI. A stream MUST have at least the resource type <code>oslc_config:Stream</code>.
 Clients may infer a resource type of <code>oslc_config:Configuration</code>,
 but there is no requirement for servers to materialize this triple in the RDF representation.
@@ -386,6 +577,7 @@ or to which this configuration may be added as a contribution. Providers MAY tre
     oslc:readOnly            true ;
     oslc:representation      oslc:Reference ;
     oslc:valueType           oslc:Resource ;
+    oslc:range               rdfs:Class ;
     dcterms:description      """A type of configuration that is <a href="../matching_contribs">acceptable as a contribution</a> to this stream.
 A configuration with no value for this predicate accepts no contributions -
 that is, it can only be a leaf in a configuration hierarchy."""^^rdf:XMLLiteral .
@@ -395,24 +587,29 @@ that is, it can only be a leaf in a configuration hierarchy."""^^rdf:XMLLiteral 
     oslc:name                "baselines" ;
     oslc:propertyDefinition  oslc_config:baselines ;
     oslc:occurs              oslc:Exactly-one ;
+    oslc:readOnly            true ;
     oslc:representation      oslc:Reference ;
     oslc:valueType           oslc:Resource ;
+    oslc:range               ldp:Container ;
     dcterms:description      """The <a href="http://www.w3.org/TR/ldp/#ldpc">Linked Data Platform Container</a>
 that contains all the baselines of this stream.
 A new baseline of this stream is created by a POST to this container.
 When creating a new baseline from a stream, the <code>previousBaseline</code> property of the new baseline MUST be copied from
 the previous value of <code>previousBaseline</code> on the stream,
 and the <code>previousBaseline</code> value on the stream MUST be updated to refer to the newly created baseline.
-The chain of <code>previousBaseline</code> links thus shows the history of baselines of a stream."""^^rdf:XMLLiteral .
+The chain of <code>previousBaseline</code> links thus shows the history of baselines of a stream.
+Note that the <code>baselines</code> property itself is immutable,
+but the container referenced by the property is not."""^^rdf:XMLLiteral .
 
-<#derivedFrom>
+<#wasDerivedFrom>
     a                        oslc:Property ;
-    oslc:name                "derivedFrom" ;
-    oslc:propertyDefinition  oslc_config:derivedFrom ;
+    oslc:name                "wasDerivedFrom" ;
+    oslc:propertyDefinition  prov:wasDerivedFrom ;
     oslc:occurs              oslc:Zero-or-many ;
     oslc:readOnly            true ;
     oslc:representation      oslc:Reference ;
     oslc:valueType           oslc:Resource ;
+    oslc:range               oslc_config:Configuration ;
     dcterms:description      """A stream or baseline from which this stream was first copied.
 This property may be absent for streams created as new empty streams.
 Multiple instances of this property imply the stream was initially formed from a merge from one or more baselines.
@@ -424,11 +621,14 @@ Providers SHOULD treat this property as read-only after intial creation."""^^rdf
     oslc:name                "previousBaseline" ;
     oslc:propertyDefinition  oslc_config:previousBaseline ;
     oslc:occurs              oslc:Zero-or-many ;
+    oslc:readOnly            true ;
     oslc:representation      oslc:Reference ;
     oslc:valueType           oslc:Resource ;
+    oslc:range               oslc_config:Baseline ;
     dcterms:description      """A reference to the immediately preceeding baseline of this stream.
 Multiple instances of this property imply the stream was merged from one or more baselines,
-and no baseline of the merged result has yet been taken."""^^rdf:XMLLiteral .
+and no baseline of the merged result has yet been taken.
+If the property is absent, no baseline of this stream has been taken."""^^rdf:XMLLiteral .
 
 
 # ============================ Contribution shape ============================
@@ -448,12 +648,13 @@ and no baseline of the merged result has yet been taken."""^^rdf:XMLLiteral .
     oslc:name                "type" ;
     oslc:propertyDefinition  rdf:type ;
     oslc:occurs              oslc:Zero-or-many ;
+    oslc:readOnly            true ;
     oslc:representation      oslc:Reference ;
     oslc:valueType           oslc:Resource ;
+    oslc:range               rdfs:Class ;
     dcterms:description      """A resource type URI.
 Clients may infer a resource type of <code>oslc_config:Contribution</code>,
 but there is no requirement for servers to materialize this triple in the RDF representation."""^^rdf:XMLLiteral .
-
 
 <#configuration>
     a                        oslc:Property ;
@@ -462,9 +663,11 @@ but there is no requirement for servers to materialize this triple in the RDF re
     oslc:occurs              oslc:Exactly-one ;
     oslc:representation      oslc:Reference ;
     oslc:valueType           oslc:Resource ;
+    oslc:range               oslc_config:Configuration ;
     dcterms:description      """The contributed configuration.
-This contributed configuration SHOULD be unique amongst the set of configurations contributed to a given parent configuration.
-On a PUT or POST of a Configuration resource and its Contributions, a server MAY collapse multiple contributions for the same configuration to a single contribution.
+This property is read-only for contributions to a baseline, and modifiable for contributions to a stream.
+On a PUT or POST of a Stream resource and its Contributions, this contributed configuration SHOULD be unique amongst the set of configurations contributed to a given parent configuration.
+a server MAY collapse multiple contributions for the same configuration to a single contribution.
 During such a reduction of multiple Contribution resources to a single Contribution resource, this specification does not define the contributionOrder value in the merged result."""^^rdf:XMLLiteral .
 
 <#contributionOrder>
@@ -476,7 +679,8 @@ During such a reduction of multiple Contribution resources to a single Contribut
     dcterms:description      """An indication of the order of the contribution, relative to other contributions.
 Contributions are sorted lexicographically on the Unicode code points of this value to resolve component skew.
 To ensure predictable sorting regardless of implementation and locale, this string SHOULD be restricted to ASCII characters.
-Providers MUST support at least 64 characters in this string."""^^rdf:XMLLiteral .
+Providers MUST support at least 64 characters in this string.
+This property is read-only for contributions to a baseline, and modifiable for contributions to a stream."""^^rdf:XMLLiteral .
 
 
 # ============================ Selections shape ============================
@@ -497,9 +701,11 @@ Providers MUST support at least 64 characters in this string."""^^rdf:XMLLiteral
     oslc:occurs              oslc:Zero-or-many ;
     oslc:representation      oslc:Reference ;
     oslc:valueType           oslc:Resource ;
+    oslc:range               rdfs:Class ;
     dcterms:description      """A resource type URI.
 Clients may infer a resource type of <code>oslc_config:Selections</code>,
-but there is no requirement for servers to materialize this triple in the RDF representation."""^^rdf:XMLLiteral .
+but there is no requirement for servers to materialize this triple in the RDF representation.
+This property is read-only for selections of a baseline, and modifiable for selections of a stream."""^^rdf:XMLLiteral .
 
 <#selects>
     a                        oslc:Property ;
@@ -511,36 +717,38 @@ but there is no requirement for servers to materialize this triple in the RDF re
     dcterms:description      """A selected version resource.
 Selected resources MUST NOT be of type <code>oslc_config:Configuration</code>;
 sub-configurations are given in the <code>oslc_config:contributions</code> property.
-No meaning is assigned to a selected resource of type <code>oslc_config:Component</code>."""^^rdf:XMLLiteral .
+No meaning is assigned to a selected resource of type <code>oslc_config:Component</code>.
+This property is read-only for selections of a baseline, and modifiable for selections of a stream."""^^rdf:XMLLiteral .
 
 
 # ============================ Matches shape ============================
 
 
 <#ConfigurationMatches>
-    a                       oslc:ResourceShape ;
-    oslc:describes          oslc_config:ConfigurationMatches ;
-    dcterms:title           "The shape of a resource specifying the matches for configurations of a component containing a resource." ;
+    a                        oslc:ResourceShape ;
+    oslc:describes           oslc_config:ConfigurationMatches ;
+    dcterms:title            "The shape of a resource specifying the matches for configurations of a component containing a resource." ;
     oslc:property
         <#match> .
 
 <#match>
-    a                       oslc:Property ;
-    oslc:name               "match" ;
-    oslc:occurs             oslc:Zero-or-many ;
-    oslc:readOnly           true ;
-    oslc:propertyDefinition oslc_config:match ;
-    oslc:representation     oslc:Inline ;
-    oslc:valueType          oslc:AnyResource ;
-    oslc:valueShape         <#ConfigurationMatch> ;
-    dcterms:description     "Identifies one match for a configuration of a component containing a resource."^^rdf:XMLLiteral .
+    a                        oslc:Property ;
+    oslc:name                "match" ;
+    oslc:occurs              oslc:Zero-or-many ;
+    oslc:readOnly            true ;
+    oslc:propertyDefinition  oslc_config:match ;
+    oslc:representation      oslc:Inline ;
+    oslc:valueType           oslc:AnyResource ;
+    oslc:valueShape          <#ConfigurationMatch> ;
+    oslc:range               oslc_config:ConfigurationMatch ;
+    dcterms:description      "Identifies one match for a configuration of a component containing a resource."^^rdf:XMLLiteral .
 
 # The ConfigurationMatch shape referenced by the above match property
 
 <#ConfigurationMatch>
-    a                       oslc:ResourceShape ;
-    oslc:describes          oslc_config:ConfigurationMatch ;
-    dcterms:title           "The shape of a ConfigurationMatch resource, decribing one possible resolution of a concept resource in a configuration context." ;
+    a                        oslc:ResourceShape ;
+    oslc:describes           oslc_config:ConfigurationMatch ;
+    dcterms:title            "The shape of a ConfigurationMatch resource, decribing one possible resolution of a concept resource in a configuration context." ;
     oslc:property
         <#matchType> ,
         <#mcomponent> ,
@@ -549,57 +757,60 @@ No meaning is assigned to a selected resource of type <code>oslc_config:Componen
         <#mselects> .
 
 <#matchType>
-    a                       oslc:Property ;
-    oslc:name               "type" ;
-    oslc:occurs             oslc:Zero-or-many ;
-    oslc:readOnly           true ;
-    oslc:propertyDefinition rdf:type ;
-    oslc:representation     oslc:Reference ;
-    oslc:valueType          oslc:Resource ;
-    dcterms:description     """A resource type URI.
+    a                        oslc:Property ;
+    oslc:name                "type" ;
+    oslc:occurs              oslc:Zero-or-many ;
+    oslc:readOnly            true ;
+    oslc:propertyDefinition  rdf:type ;
+    oslc:representation      oslc:Reference ;
+    oslc:valueType           oslc:Resource ;
+    oslc:range               rdfs:Class ;
+    dcterms:description      """A resource type URI.
 The matches returned with a <code>ConfigurationMatches</code> response each have a resource type of <code>oslc_config:ConfigurationMatch</code>,
 but this type need not be explicitly represented in the RDF."""^^rdf:XMLLiteral .
 
 <#mcomponent>
-    a                       oslc:Property ;
-    oslc:name               "component" ;
-    oslc:occurs             oslc:Exactly-one ;
-    oslc:readOnly           true ;
-    oslc:propertyDefinition oslc_config:component ;
-    oslc:representation     oslc:Reference ;
-    oslc:valueType          oslc:Resource ;
-    dcterms:description     """A reference to a component that contains the requested resource,
+    a                        oslc:Property ;
+    oslc:name                "component" ;
+    oslc:occurs              oslc:Exactly-one ;
+    oslc:readOnly            true ;
+    oslc:propertyDefinition  oslc_config:component ;
+    oslc:representation      oslc:Reference ;
+    oslc:valueType           oslc:Resource ;
+    oslc:range               oslc_config:Component ;
+    dcterms:description      """A reference to a component that contains the requested resource,
 where the context configuration is a configuration of this component,
 or where some configuration in the recursive contribution set of the context configuration is a configuration of this component."""^^rdf:XMLLiteral .
 
 <#mconfiguration>
-    a                       oslc:Property ;
-    oslc:name               "configuration" ;
-    oslc:occurs             oslc:Exactly-one ;
-    oslc:readOnly           true ;
-    oslc:propertyDefinition oslc_config:configuration ;
-    oslc:representation     oslc:Reference ;
-    oslc:valueType          oslc:Resource ;
-    dcterms:description     """A reference to a configuration of a component that contains the requested concept resource."""^^rdf:XMLLiteral .
+    a                        oslc:Property ;
+    oslc:name                "configuration" ;
+    oslc:occurs              oslc:Exactly-one ;
+    oslc:readOnly            true ;
+    oslc:propertyDefinition  oslc_config:configuration ;
+    oslc:representation      oslc:Reference ;
+    oslc:valueType           oslc:Resource ;
+    oslc:range               oslc_config:Configuration ;
+    dcterms:description      "A reference to a configuration of a component that contains the requested concept resource."^^rdf:XMLLiteral .
 
 <#matchOrder>
-    a                       oslc:Property ;
-    oslc:name               "matchOrder" ;
-    oslc:occurs             oslc:Exactly-one ;
-    oslc:readOnly           true ;
-    oslc:propertyDefinition oslc_config:matchOrder ;
-    oslc:valueType          xsd:integer ;
-    dcterms:description     """The ordinal value for this match, starting at 1 for the first match."""^^rdf:XMLLiteral .
+    a                        oslc:Property ;
+    oslc:name                "matchOrder" ;
+    oslc:occurs              oslc:Exactly-one ;
+    oslc:readOnly            true ;
+    oslc:propertyDefinition  oslc_config:matchOrder ;
+    oslc:valueType           xsd:integer ;
+    dcterms:description      "The ordinal value for this match, starting at 1 for the first match."^^rdf:XMLLiteral .
 
 <#mselects>
-    a                       oslc:Property ;
-    oslc:name               "selects" ;
-    oslc:occurs             oslc:Exactly-one ;
-    oslc:readOnly           true ;
-    oslc:propertyDefinition oslc_config:selects ;
-    oslc:representation     oslc:Reference ;
-    oslc:valueType          oslc:Resource ;
-    dcterms:description     """The version resource that would be selected by this match, or <code>rdf:nil</code> if no version would be selected
+    a                        oslc:Property ;
+    oslc:name                "selects" ;
+    oslc:occurs              oslc:Exactly-one ;
+    oslc:readOnly            true ;
+    oslc:propertyDefinition  oslc_config:selects ;
+    oslc:representation      oslc:Reference ;
+    oslc:valueType           oslc:Resource ;
+    dcterms:description      """The version resource that would be selected by this match, or <code>rdf:nil</code> if no version would be selected
 (the concept resource is not selected in the corresponding configuration).
 If the property is missing, the version selected is unknown,
 or the concept resource might not be selected in the corresponding configuration."""^^rdf:XMLLiteral .

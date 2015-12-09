@@ -6,12 +6,12 @@
 <link rel="stylesheet" type="text/css" href="../../styles/oslc-ccm-styles.css" />
 <link rel="stylesheet" type="text/css" href="../../styles/table-styles.css" />
 <link rel="stylesheet" type="text/css" href="../../styles/definition-styles.css" />
-<script src='http://sspeiche.github.io/respec/builds/oasis/respec-oasis-common.js' async class='remove'></script>
+<script src='https://ndjc.github.io/respec/builds/oasis/respec-oasis-common.js' async class='remove'></script>
 <script class='remove'>
   var respecConfig = {
       // specification status (e.g. WD, LCWD, WG-NOTE, etc.). If in doubt use ED.
       specStatus:           "WD",
-      edDraftURI:           "http://tools.oasis-open.org/version-control/browse/wsvn/oslc-ccm/trunk/specs/config-mgt/config-resources.html",
+      edDraftURI:           "http://tools.oasis-open.org/version-control/svn/oslc-ccm/trunk/specs/config-mgt/config-resources.html",
 
       // the document's short name, as in http://www.w3.org/TR/short-name/
       shortName: "oslc-config-mgmt-cr-10",
@@ -214,7 +214,8 @@
     a server SHOULD NOT fail creation of a baseline or stream just because the requested name is not unique.</p>
   <p>The server MAY ignore any additional properties,
     or MAY return an error if those properties are considered incompatible with the stream creation request.</p>
-  <p>The server MUST set both the <code>oslc_config:previousBaseline</code> and <code>prov:wasDerivedFrom</code> properties of the new stream
+  <p>The server MUST set the <code>oslc_config:previousBaseline</code> property of the new stream,
+    and SHOULD set the <code>prov:wasDerivedFrom</code> property of the new stream,
     to reference the baseline owning the <code>oslc_config:streams</code> container.</p>
   <p>A new baseline of a stream is created by POSTing to the <code>oslc_config:baselines</code> container for that stream.
     The new baseline inherits (MUST copy) the following properties of the stream:</p>
@@ -309,8 +310,7 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
     <li><code>dcterms:subject</code></li>
     <li><code>rdf:type</code></li>
     <li><code>oslc_config:component</code></li>
-    <li><code>oslc_config:contribution{oslc_config:configuration</code>}</li>
-    <li><code>oslc_config:mutable</code></li>
+    <li><code>oslc_config:contribution{oslc_config:configuration}</code></li>
     <li><code>oslc_config:baselineOfStream</code></li>
   </ul>
   <p>Query for other properties MAY be supported.</p>
