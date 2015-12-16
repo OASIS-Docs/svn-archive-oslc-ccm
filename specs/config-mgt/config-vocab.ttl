@@ -79,6 +79,13 @@ oslc_config:Contribution
     rdfs:label "Contribution" ;
     rdfs:comment "A contribution represents the contribution of one configuration to another." .
 
+oslc_config:PersonalConfiguration
+    a rdfs:Class ;
+    rdfs:isDefinedBy oslc_config: ;
+    rdfs:label "Contribution" ;
+    vs:term_status "testing" ;
+    rdfs:comment "A configuration intended for use by a single agent, rather than shared." .
+
 oslc_config:Selections
     a rdfs:Class ;
     rdfs:isDefinedBy oslc_config: ;
