@@ -190,6 +190,13 @@ oslc_config:matchOrder
     rdfs:label "match" ;
     rdfs:comment "The ordering value for a configuration match." .
 
+oslc_config:overrides
+    a rdf:Property ;
+    rdfs:isDefinedBy oslc_config: ;
+    rdfs:label "match" ;
+    vs:term_status "testing" ;
+    rdfs:comment "A relationship between configurations, reserved for future use." .
+
 oslc_config:previousBaseline
     a rdf:Property ;
     rdfs:isDefinedBy oslc_config: ;
