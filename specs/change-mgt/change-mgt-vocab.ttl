@@ -1,0 +1,374 @@
+# RDF Vocabulary document for The OSLC Change Management Domain
+
+@prefix oslc_cm: <http://open-services.net/ns/cm#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dc: <http://purl.org/dc/terms/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix vs: <http://www.w3.org/2003/06/sw-vocab-status/ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+oslc_cm:
+  a owl:Ontology ;
+  dc:title """The OSLC Change Management(CM) Vocabulary
+        """ ;
+  dc:description """
+            All vocabulary URIs defined in the OSLC
+            Change Management (CM) namespace.
+        """^^rdf:XMLLiteral ;
+  rdfs:label "Change Management(CM)" .
+
+# ******** Classes ********
+
+oslc_cm:ChangeRequest
+  a rdfs:Class ;
+  rdfs:isDefinedBy oslc_cm: ;
+  rdfs:label "ChangeRequest" ;
+  rdfs:comment "The CM Change Request resource" .
+
+oslc_cm:Defect
+  a rdfs:Class ;
+  rdfs:subtypeOf oslc_cm:ChangeRequest ;
+  rdfs:isDefinedBy oslc_cm: ;
+  rdfs:label "Defect" ;
+  rdfs:comment "A software or product defect. Used by QM tools to report defects in testing." .
+
+oslc_cm:Enhancement
+  a rdfs:Class ;
+  rdfs:subtypeOf oslc_cm:ChangeRequest ;
+  rdfs:isDefinedBy oslc_cm: ;
+  rdfs:label "Enhancement" ;
+  rdfs:comment "A request for new functionality." .
+
+oslc_cm:ReviewTask
+  a rdfs:Class ;
+  rdfs:subtypeOf oslc_cm:ChangeRequest ;
+  rdfs:isDefinedBy oslc_cm: ;
+  rdfs:label "ReviewTask" ;
+  rdfs:comment """A request to make a changes and review the change. A review task can be 
+    used by RM tools to request and approve changes to requirements, or it might be used by 
+    QM tools to review test plans and test cases.""" .
+
+oslc_cm:Task
+  a rdfs:Class ;
+  rdfs:subtypeOf oslc_cm:ChangeRequest ;
+  rdfs:isDefinedBy oslc_cm: ;
+  rdfs:label "Task" ;
+  rdfs:comment """An executable and trackable activity. Tasks can be used in many context. A 
+    QM tool that create tasks to write test plans and test cases is one example.""" .
+
+
+# ******** Properties ********
+
+oslc_cm:closeDate
+  a rdf:Property ;
+  rdfs:isDefinedBy oslc_cm: ;
+  rdfs:label "closeDate" ;
+  rdfs:comment """The date at which no further activity or work is
+            intended to be conducted. """ ;
+  rdfs:seeAlso <http://open-services.net/bin/view/Main/CmSpecificationV2#Resource_ChangeRequest> .
+
+oslc_cm:status
+  a rdf:Property ;
+  rdfs:isDefinedBy oslc_cm: ;
+  rdfs:label "status" ;
+  rdfs:comment """Used to indicate the status of the change request based
+            on values defined by the service provider. Most often a read-only
+            property. Some possible values may include: 'Submitted', 'Done',
+            'InProgress', etc.""" .
+
+oslc_cm:priority
+  a rdf:Property ;
+  rdfs:isDefinedBy oslc_cm: ;
+  rdfs:label "priority" ;
+  rdfs:comment """Used to indicate the relative importance of ChangeRequests.""" .
+
+oslc_cm:severity
+  a rdf:Property ;
+  rdfs:isDefinedBy oslc_cm: ;
+  rdfs:label "sererity" ;
+  rdfs:comment """Used to indicate the severity or potential impact of a defect.""" .
+
+oslc_cm:relatedChangeRequest
+  a rdf:Property ;
+  rdfs:isDefinedBy oslc_cm: ;
+  rdfs:label "relatedChangeRequest" ;
+  rdfs:comment """This relationship is loosely coupled and has no specific
+            meaning. It is likely that the target resource will be an
+            oslc_cm:ChangeRequest but that is not necessarily the case.
+        """ .
+
+oslc_cm:affectsPlanItem
+  a rdf:Property ;
+  rdfs:isDefinedBy oslc_cm: ;
+  rdfs:label "affectsPlanItem" ;
+  rdfs:comment """Change request affects a plan item. It is likely that
+            the target resource will be an oslc_cm:ChangeRequest but that is not
+            necessarily the case. """ .
+
+oslc_cm:affectedByDefect
+  a rdf:Property ;
+  rdfs:isDefinedBy oslc_cm: ;
+  rdfs:label "affectedByDefect" ;
+  rdfs:comment """Change request is affected by a reported defect. It is
+            likely that the target resource will be an oslc_cm:ChangeRequest but
+            that is not necesarily the case. """ .
+
+oslc_cm:tracksRequirement
+  a rdf:Property ;
+  rdfs:isDefinedBy oslc_cm: ;
+  rdfs:label "tracksRequirement" ;
+  rdfs:comment """Tracks the associated Requirement or Requirement
+            ChangeSet resources. It is likely that the target resource will be an
+            oslc_rm:Requirement but that is not necessarily the case.
+        """ .
+
+oslc_cm:implementsRequirement
+  a rdf:Property ;
+  rdfs:isDefinedBy oslc_cm: ;
+  rdfs:label "implementsRequirement" ;
+  rdfs:comment """Implements associated Requirement. It is likely that the
+            target resource will be an oslc_rm:Requirement but that is not
+            necessarily the case. """ .
+
+oslc_cm:affectsRequirement
+  a rdf:Property ;
+  rdfs:isDefinedBy oslc_cm: ;
+  rdfs:label "affectsRequirement" ;
+  rdfs:comment """Change request affecting a Requirement. It is likely
+            that the target resource will be an oslc_rm:Requirement but that is
+            not necessarily the case. """ .
+
+oslc_cm:testedByTestCase
+  a rdf:Property ;
+  rdfs:isDefinedBy oslc_cm: ;
+  vs:term_status "archaic" ;
+  rdfs:label "testedByTestCase" ;
+  rdfs:comment """Test case by which this change request is tested. It is
+            likely that the target resource will be an oslc_qm:TestCase but that
+            is not necessarily the case. """ .
+
+oslc_cm:affectsTestResult
+  a rdf:Property ;
+  rdfs:isDefinedBy oslc_cm: ;
+  vs:term_status "archaic" ;
+  rdfs:label "affectsTestResult" ;
+  rdfs:comment """Associated QM resource that is affected by this Change
+            Request. It is likely that the target resource will be an
+            oslc_qm:TestResult but that is not necessarily the case.
+        """ .
+
+oslc_cm:blocksTestExecutionRecord
+  a rdf:Property ;
+  rdfs:isDefinedBy oslc_cm: ;
+  vs:term_status "archaic" ;
+  rdfs:label "blocksTestExecutionRecord" ;
+  rdfs:comment """Associated QM resource that is blocked by this Change
+            Request. It is likely that the target resource will be an
+            oslc_qm:TestExecutionRecord but that is not necessarily the case.
+        """ .
+
+oslc_cm:relatedTestExecutionRecord
+  a rdf:Property ;
+  rdfs:isDefinedBy oslc_cm: ;
+  vs:term_status "archaic" ;
+  rdfs:label "relatedTestExecutionRecord" ;
+  rdfs:comment """Related to a QM test execution resource. It is likely
+            that the target resource will be an oslc_qm:TestExecutionRecord but
+            that is not necessarily the case.""" .
+
+oslc_cm:relatedTestCase
+  a rdf:Property ;
+  rdfs:isDefinedBy oslc_cm: ;
+  vs:term_status "archaic" ;
+  rdfs:label "relatedTestCase" ;
+  rdfs:comment """Related QM test case resource. It is likely that the
+            target resource will be an oslc_qm:TestCase but that is not
+            necessarily the case.""" .
+
+oslc_cm:relatedTestPlan
+  a rdf:Property ;
+  rdfs:isDefinedBy oslc_cm: ;
+  vs:term_status "archaic" ;
+  rdfs:label "relatedTestPlan" ;
+  rdfs:comment """Related QM test plan resource. It is likely that the
+            target resource will be an oslc_qm:TestPlan but that is not
+            necessarily the case. """ .
+
+oslc_cm:relatedTestScript
+  a rdf:Property ;
+  rdfs:isDefinedBy oslc_cm: ;
+  vs:term_status "archaic" ;
+  rdfs:label "relatedTestScript" ;
+  rdfs:comment """Related QM test script resource. It is likely that the
+            target resource will be an oslc_qm:TestScript but that is not
+            necessarily the case.""" .
+
+oslc_cm:tracksChangeSet
+  a rdf:Property ;
+  rdfs:isDefinedBy oslc_cm: ;
+  rdfs:label "tracksChangeSet" ;
+  rdfs:comment """Tracks SCM change set resource. It is likely that the
+            target resource will be an oslc_scm:ChangeSet but that is not
+            necessarily the case.""" .
+
+# Individuals (enumerands)
+
+# Individuals for oslc:usage values to designate specific services
+
+oslc_cm:defect
+  rdfs:isDefinedBy oslc_cm: ;
+  rdfs:label "defect" ;
+  rdfs:comment """primarily used by QM tools to report defects in testing.
+        """ .
+
+oslc_cm:planItem
+  rdfs:isDefinedBy oslc_cm: ;
+  rdfs:label "planItem" ;
+  rdfs:comment """used by QM and PPM tools for associating change requests
+            into plans (project, release, sprint, etc).""" .
+
+oslc_cm:task
+  rdfs:isDefinedBy oslc_cm: ;
+  rdfs:label "task" ;
+  rdfs:comment """used by QM and PPM tools for associating change requests
+            into executable and track-able items.""" .
+
+oslc_cm:requirementsChangeRequest
+  rdfs:isDefinedBy oslc_cm: ;
+  rdfs:label "requirementsChangeRequest" ;
+  rdfs:comment """used by RM tools for associating a change request for
+            usage in tracking changes to a Requirements resource""" .
+
+# oslc_cm:status allowed values
+
+oslc_cm:Status
+  a rdfs:Class ;
+  rdfs:isDefinedBy oslc_cm: ;
+  rdfs:label "Status" ;
+  rdfs:comment "Defines the possible oslc_cm:status property values." .
+
+oslc_cm:closed
+  a oslc_cm:Status ;
+  rdfs:isDefinedBy oslc_cm: ;
+  rdfs:label "closed" ;
+  rdfs:comment """Whether or not the Change Request is completely done, no
+            further fixes or fix verification is needed.""" .
+  
+oslc_cm:inprogress
+  a oslc_cm:Status ;
+  rdfs:isDefinedBy oslc_cm: ;
+  rdfs:label "inprogress" ;
+  rdfs:comment """Whether or not the Change Request in a state indicating
+            that active work is occurring.""" .
+
+oslc_cm:fixed
+  a oslc_cm:Status ;
+  rdfs:isDefinedBy oslc_cm: ;
+  rdfs:label "fixed" ;
+  rdfs:comment """Whether or not the Change Request has been fixed.
+        """ .
+
+oslc_cm:approved
+  a oslc_cm:Status ;
+  rdfs:isDefinedBy oslc_cm: ;
+  rdfs:label "approved" ;
+  rdfs:comment """Whether or not the Change Request has been approved.
+        """ .
+
+oslc_cm:reviewed
+  a oslc_cm:Status ;
+  rdfs:isDefinedBy oslc_cm: ;
+  rdfs:label "reviewed" ;
+  rdfs:comment """Whether or not the Change Request has been reviewed.
+        """ ;
+  rdfs:domain oslc_cm:ChangeRequest .
+
+oslc_cm:verified
+  a oslc_cm:Status ;
+  rdfs:isDefinedBy oslc_cm: ;
+  rdfs:label "verified" ;
+  rdfs:comment """Whether or not the resolution or fix of the Change
+            Request has been verified.""" .
+
+
+# Priority allowed values
+
+oslc_cm:Priority
+  a rdfs:Class ;
+  rdfs:isDefinedBy oslc_cm: ;
+  rdfs:label "Priority" ;
+  rdfs:comment "Defines the possible oslc_cm:priority property values." .
+
+oslc_cm:High
+  a oslc_cm:Priority ;
+  rdfs:isDefinedBy oslc_cm: ;
+  rdfs:label "High" ;
+  rdfs:comment """Highest priority, action on the change request highly recommended.""" .
+  
+oslc_cm:Medium
+  a oslc_cm:Priority ;
+  rdfs:isDefinedBy oslc_cm: ;
+  rdfs:label "Medium" ;
+  rdfs:comment """Acting on the change request can wait, but not forever.""" .
+  
+oslc_cm:Low
+  a oslc_cm:Priority ;
+  rdfs:isDefinedBy oslc_cm: ;
+  rdfs:label "Low" ;
+  rdfs:comment """Action on the change request can be safely deferred.""" .
+  
+oslc_cm:PriorityUnassigned
+  a oslc_cm:Priority ;
+  rdfs:isDefinedBy oslc_cm: ;
+  rdfs:label "PriorityUnassigned" ;
+  rdfs:comment """The priority of the change request is intentionally not set.""" .
+  
+
+
+# Severity allowed values
+
+oslc_cm:Severity
+  a rdfs:Class ;
+  rdfs:isDefinedBy oslc_cm: ;
+  rdfs:label "Severity" ;
+  rdfs:comment "Defines the possible oslc_cm:secerity property values." .
+
+oslc_cm:Blocker
+  a oslc_cm:Severity ;
+  rdfs:isDefinedBy oslc_cm: ;
+  rdfs:label "Blocker" ;
+  rdfs:comment """Severe problem. No workaround. Blocks development, test, or usage.""" .
+  
+oslc_cm:Critical
+  a oslc_cm:Severity ;
+  rdfs:isDefinedBy oslc_cm: ;
+  rdfs:label "Critical" ;
+  rdfs:comment """Severe problem. No workaround.""" .
+  
+oslc_cm:Major
+  a oslc_cm:Severity ;
+  rdfs:isDefinedBy oslc_cm: ;
+  rdfs:label "Major" ;
+  rdfs:comment """Prevents function from being used. There is a workaround.""" .
+  
+oslc_cm:Normal
+  a oslc_cm:Severity ;
+  rdfs:isDefinedBy oslc_cm: ;
+  rdfs:label "Normal" ;
+  rdfs:comment """Affects non-critical functionality. There is a workaround.""" .
+  
+oslc_cm:Minor
+  a oslc_cm:Severity ;
+  rdfs:isDefinedBy oslc_cm: ;
+  rdfs:label "Minor" ;
+  rdfs:comment """ Minimal impact.""" .
+  
+oslc_cm:SeverityUnassigned
+  a oslc_cm:Severity ;
+  rdfs:isDefinedBy oslc_cm: ;
+  rdfs:label "SeverityUnassigned" ;
+  rdfs:comment """The severity of the change request is intentionally not set.""" .
+  
+

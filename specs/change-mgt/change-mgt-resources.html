@@ -38,6 +38,13 @@
       // only "name" is required
       editors:  [
           {
+              name:       "Jim Amsden"
+          ,   url:        "https://www.linkedin.com/in/jimamsden"
+          ,   mailto:     "jamsden@us.ibm.com"
+          ,   company:    "IBM"
+          ,   companyURL: "http://ibm.com/"
+          },
+          {
               name:       "Samuel Padgett"
           ,   url:        "http://open-services.net/bin/view/Main/SamPadgett"
           ,   mailto:     "spadgett@us.ibm.com"
@@ -72,6 +79,20 @@
       wgPatentURI:  "",
       // !!!! IMPORTANT !!!! MAKE THE ABOVE BLINK IN YOUR HEAD
       localBiblio:  {
+        "OSLCRM": {
+            title:    "Open Services for Lifecycle Collaboration Requirements Management Specification Version 2.0",
+            href:     "http://open-services.net/bin/view/Main/RmSpecificationV2",
+            authors:  ["Ian Green"],
+            status:   "Final",
+            publisher:  "http://open-services.net",
+        },
+        "OSLCQM": {
+            title:    "Open Services for Lifecycle Collaboration Quality Management Specification Version 2.0",
+            href:     "http://open-services.net/bin/view/Main/QmSpecificationV2",
+            authors:  ["Paul McMahan"],
+            status:   "Final",
+            publisher:  "http://open-services.net",
+        },
           "OSLCCore3": {
               title:    "OSLC Core Overview v3.0",
               href:     "http://tools.oasis-open.org/version-control/browse/wsvn/oslc-core/specs/oslc-core-overview-v3.html",
@@ -135,13 +156,24 @@
 <p>This specification also uses these namespace prefix definitions:</p>
 
 <ul>
-<li>oslc_rm : <code>http://open-services.net/ns/rm#</code> (Reference: OSLC RM)</li>
-<li>oslc_qm : <code>http://open-services.net/ns/qm#</code> (Reference: OSLC QM)</li>
+<li>oslc_rm : <code>http://open-services.net/ns/rm#</code> [[OSLCRM]]</li>
+<li>oslc_qm : <code>http://open-services.net/ns/qm#</code> [[OSLCQM]]</li>
 </ul>
 </section>
 
+<section id="cmVocab">
+  <h2>Change Management Vocabulary Terms</h2>
+    <div title='RDF Vocabulary for OSLC Change Management Domain'
+        data-include='change-mgt-vocab.ttl'
+        data-oninclude='vocabToSpec'
+        data-include-sync='true' 
+        data-include-replace='true'
+        data-include-format='html'></div>
+</section>
+
+
 <section id="resourceDefinitions">
-<h2>Change Management Resource Definitions</h2>
+<h2>Change Management Resource Constraints</h2>
 
 <p>Property value types that are not defined in the following sections, are
     defined in <a
@@ -390,11 +422,6 @@
 </pre>
 </section>
 
-</section>
-
-<section class='appendix informative'>
-<h2>Acknowledgements</h2>
-<p>...</p>
 </section>
 
 </body>

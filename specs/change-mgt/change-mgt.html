@@ -2,12 +2,12 @@
 <html>
 <head>
 <meta charset='utf-8'/>
-<script src='http://sspeiche.github.io/respec/builds/oasis/respec-oasis-common.js' async class='remove'></script>
-<script class='remove'>
+<script src='https://ndjc.github.io/respec/builds/oasis/respec-oasis-common.js' async class='remove'></script>
+<script type="text/javascript">
   var respecConfig = {
       // specification status (e.g. WD, LCWD, WG-NOTE, etc.). If in doubt use ED.
       specStatus:           "WD",
-      edDraftURI:           "http://tools.oasis-open.org/version-control/browse/wsvn/oslc-ccm/trunk/specs/oslc-cm-v3.html",
+      edDraftURI:           "https://tools.oasis-open.org/version-control/svn/oslc-core/trunk/specs/change-mgt/change-mgt.html",
  
       // the specification's short name, as in http://www.w3.org/TR/short-name/
       shortName:            "OSLC Change Management Specification 3.0",
@@ -33,6 +33,10 @@
 
       // if this is a LCWD, uncomment and set the end of its review period
       // lcEnd: "2009-08-05",
+      chairs : [ {
+        name : "Nick Crossley",
+        mailTo: "ncrossley@us.ibm.com"
+      }], 
 
       // editors, add as many as you like
       // only "name" is required
@@ -65,17 +69,77 @@
       // Team Contact.
       wgPatentURI:  "",
       // !!!! IMPORTANT !!!! MAKE THE ABOVE BLINK IN YOUR HEAD
+
+      namespaces : [ {
+        href : "http://open-services.net/ns/cm#",
+        prefix : "oslc_cm"
+      } ],
+
       localBiblio : {
-        "OSLCCore2": {
-            title:    "OSLC Core 2.0",
-            href:     "http://open-services.net/bin/view/Main/OslcCoreSpecification",
-            authors:  ["S. Speicher", "D. Johnson"],
+          "OSLCCore2" : {
+              title:    "OSLC Core 2.0",
+              href:     "http://open-services.net/bin/view/Main/OslcCoreSpecification",
+              authors:  ["S. Speicher", "D. Johnson"],
+              status:   "Finalized",
+              publisher:  "http://open-services.net",
+          },
+        "OSLCCore3": {
+            title:    "OSLC Core 3.0",
+            href:     "https://tools.oasis-open.org/version-control/svn/oslc-core/trunk/specs/oslc-core.html",
+            authors:  ["Jim Amsden", "S. Speicher"],
+            status:   "Draft",
+            publisher:  "OASIS",
+        },
+        "OSLCResourcePreview": {
+            title:    "OSLC Core 3.0 Resource Preview",
+            href:     "https://tools.oasis-open.org/version-control/svn/oslc-core/trunk/specs/resource-preview.html",
+            authors:  ["Jim Amsden", "S. Speicher"],
+            status:   "Draft",
+            publisher:  "OASIS",
+        },
+        "OSLCCM20" : {
+            title:    "Open Services for Lifecycle Collaboration Change Management Specification Version 2.0",
+            href:     "http://open-services.net/bin/view/Main/CmSpecificationV2",
+            authors:  ["S. Speicher"],
             status:   "Finalized",
             publisher:  "http://open-services.net"
         },
+        "OSLCRM": {
+            title:    "Open Services for Lifecycle Collaboration Requirements Management Specification Version 2.0",
+            href:     "http://open-services.net/bin/view/Main/RmSpecificationV2",
+            authors:  ["Ian Green"],
+            status:   "Final",
+            publisher:  "http://open-services.net",
+        },
+        "OSLCQM": {
+            title:    "Open Services for Lifecycle Collaboration Quality Management Specification Version 2.0",
+            href:     "http://open-services.net/bin/view/Main/QmSpecificationV2",
+            authors:  ["Paul McMahan"],
+            status:   "Final",
+            publisher:  "http://open-services.net",
+        },
+        "OpenIDConnect" : {
+            title : "OpenID Connect",
+            href : "http://openid.net/connect/",
+            publisher : "openid.net",
+        },
+        "LDPPatch" : {
+            title : "Linked Data Patch Format",
+            href : "http://www.w3.org/TR/ldpatch/",
+            status : "Working Group Note",
+            publisher : "http://www.w3.org/",
+        },
+        "OSLCCoreVocab" : {
+            title : "OSLC Core Vocabulary",
+            href : "https://tools.oasis-open.org/version-control/svn/oslc-core/trunk/specs/core-vocab.html",
+            authors : [ "Jim Amsden", "S. Padgett", "S. Speicher" ],
+            status:   "Working Draft",
+            publisher : "OASIS",
+          }
       }
   };
 </script>
+
 <title>Open Services for Lifecycle Collaboration Change Management Specification 3.0</title>
 <style type="text/css">
 table, thead, tr, td {
@@ -87,6 +151,26 @@ border-collapse: collapse;
 }
 
 td { min-width: 100px; } 
+<style type="text/css">
+.normalText {
+    color: black;
+    font-family: inherit;
+    font-size: 100%;
+    font-weight: normal;
+}
+
+code {
+    font-weight:bold;
+}
+
+.rfc2119 {
+    font-weight:bold;
+}
+
+dd {
+    padding-top: 5px;
+    padding-bottom: 10px;
+}
 </style>
 </head> 
 <body> 
@@ -114,7 +198,7 @@ POST, PUT and DELETE, HTTP response codes, content type handling and resource
 formats.</p>
 
 <p>The intent of this specification is to define the capabilities needed to
-support integration scenarios defined by the Change Management working group
+support integration scenarios defined by the Change Management Technical Committee
 and not to provide a comprehensive interface to Change Management. The resource
 formats and operations may not match exactly the native models supported by
 change management service providers but are intended to be compatible with
@@ -152,17 +236,15 @@ OSLC domain services and a server for the same or another domain.</p>
 
 <section id="compliance">
 <h2>Compliance</h2>
-<p>This specification is based on <a
-    href="https://tools.oasis-open.org/version-control/browse/wsvn/oslc-core/specs/oslc-core-v3.html">OSLC
-    Core Specification</a>. OSLC CM consumers and service providers
-<strong>MUST</strong> be compliant with both the core specification and this CM
+<p>This specification is based on [[OSLCCore3]]. OSLC CM clients and servers
+MUST be compliant with both the core specification and this CM
 specification, and SHOULD follow all the guidelines and recommendations in both
 these specifications.</p>
 
 <p>The following table summarizes the requirements from OSLC Core Specification
 as well as some additional requirements specific to the CM domain. Note that
 this specification further restricts some of the requirements for OSLC Core
-Specification and makes reference to OSLC Core 2.0 capabilities that are not het
+Specification and makes reference to OSLC capabilities that are not yet
 defined in OSLC Core 3.0. See subsequent sections in this specification or the
 OSLC Core Specification to get further details on each of these
 requirements.</p>
@@ -204,12 +286,12 @@ requirements.</p>
 <tr>
   <td>Discovery</td>
   <td>MUST / MAY / SHOULD</td>
-  <td>OSLC service providers MUST support OSLC Core 3.0 Discovery, MAY provide a Service Provider Catalog and SHOULD provide a Service Provider resource for Core v2 compatibility.</td>
+  <td>OSLC service providers MUST support OSLC Core 3.0 Discovery, MAY provide a ServiceProviderCatalog and SHOULD provide a ServiceProvider resource for Core v2 compatibility.</td>
 </tr>
 <tr>
   <td>Creation Factories</td>
   <td>MUST</td>
-  <td>OSLC service providers MUST provide creation factories to enable resource creation via HTTP POST</td>
+  <td>OSLC service providers MUST provide LDPC creation factories to enable resource creation of Change Management resources via HTTP POST</td>
 </tr>
 <tr>
   <td>Query Capabilities</td>
@@ -224,12 +306,12 @@ requirements.</p>
 <tr>
   <td>Delegated UI Dialogs</td>
   <td>MUST / SHOULD</td>
-  <td>OSLC Services MUST offer delegated UI dialogs (creation and selections) specified via OSLC Core 3.0 Delegated Dialogs and SHOULD indluce discovery through a service provider resource for OSLC v2 compatibility</td>
+  <td>OSLC Services MUST offer delegated UI dialogs (creation and selections) specified via OSLC Core 3.0 Delegated Dialogs and SHOULD include discovery through a ServiceProvider resource for OSLC v2 compatibility</td>
 </tr>
 <tr>
   <td>UI Preview</td>
   <td>SHOULD</td>
-  <td>OSLC Services SHOULD offer UI previews for resources that may be referenced by other resources specified via OSLC Core 3.0 Preview and SHOULD indluce discovery through a service provider resource for OSLC v2 compatibility</td>
+  <td>OSLC Services SHOULD offer UI previews for resources that may be referenced by other resources specified via OSLC Core 3.0 Preview and SHOULD include discovery through a service provider resource for OSLC v2 compatibility</td>
 </tr>
 <tr>
   <td>HTTP Basic Authentication</td>
@@ -239,12 +321,12 @@ requirements.</p>
 <tr>
   <td>OAuth Authentication</td>
   <td>SHOULD</td>
-  <td>OSLC Services SHOULD support OAuth and can indicate the required OAuth URLs via the service provider resource</td>
+  <td>OSLC Services SHOULD support OAuth and can indicate the required OAuth URLs via the ServiceProviderCatalog or ServiceProvider resources</td>
 </tr>
 <tr>
   <td>Error Responses</td>
-  <td>MAY</td>
-  <td>OSLC Services MAY provide error responses using OSLC Core 3.0 defined error formats</td>
+  <td>SHOULD</td>
+  <td>OSLC Services SHOULD provide error responses using OSLC Core 3.0 defined error formats</td>
 </tr>
 <tr>
   <td>Turtle Representations</td>
@@ -264,7 +346,7 @@ requirements.</p>
 <tr>
   <td>JSON Representations</td>
   <td>MUST</td>
-  <td>OSLC services MUST provide JSON representations for HTTP GET, POST and PUT requests that conform to the Core Guidelines for JSON</td>
+  <td>OSLC services MUST provide JSON-LD representations for HTTP GET, POST and PUT requests that conform to the Core Guidelines for JSON-LD</td>
 </tr>
 <tr>
   <td>HTML Representations</td>
@@ -278,60 +360,53 @@ requirements.</p>
 <section id="versioning">
 <h2 id="specificationversioningspec_versioning">Specification Versioning</h2>
 
-<p><strong>NEEDS UPDATE</strong>: Do we still need an OSLC-Core-Version header? Need guidance from OSLC Core. Compatibility with Core V2 is planned for Core V3.</p>
-
-<p>See <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Specification_Versioning">OSLC Core Specification Versioning section</a>.</p>
-
-<p>Service providers that support the resource formats and services in this specification <strong>MUST</strong> use HTTP response header of <code>OSLC-Core-Version</code> with a value of <code>3.0</code>. Consumers <strong>MAY</strong> request formats and services defined in this document by providing a HTTP request header of <code>OSLC-Core-Version</code> with a value of <code>3.0</code>. See section below on Version Compatibility with OSLC CM 1.0 Specifications.</p>
+<p>Service providers that support the resource formats and services in this specification MUST follow the specification version guidelines given in [OSLCCore3].</p>
 </section>
 
 <section id="namespaces">
 <h2>Namespaces</h2>
 
-<p>In addition to the namespace URIs and namespace prefixes <code>oslc</code>, <code>rdf</code>, <code>dcterms</code> and <code>foaf</code> defined in the <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification">OSLC Core specification</a>, OSLC CM defines the namespace URI of <code>http://open-services.net/ns/cm#</code> with a namespace prefix of <code>oslc_cm</code></p>
+<p>In addition to the namespace URIs and namespace prefixes <code>oslc</code>, <code>rdf</code>, <code>dcterms</code> and <code>foaf</code> defined in the [OSLCCore3], OSLC CM defines the namespace URI of <code>http://open-services.net/ns/cm#</code> with a namespace prefix of <code>oslc_cm</code>.</p>
 
 <p>This specification also uses these namespace prefix definitions:</p>
 
 <ul>
-<li>oslc_rm : <code>http://open-services.net/ns/rm#</code> (Reference: OSLC RM)</li>
-<li>oslc_qm : <code>http://open-services.net/ns/qm#</code> (Reference: OSLC QM)</li>
-<li>oslc_scm : <code>http://open-services.net/ns/scm#</code> (Reference: OSLC SCM)</li>
+<li>oslc_rm : <code>http://open-services.net/ns/rm#</code> [[OSLCRM]]</li>
+<li>oslc_qm : <code>http://open-services.net/ns/qm#</code> [[OSLCQM]]</li>
 </ul>
 </section>
 
 <section id="formats">
 <h2>Resource Formats</h2>
 
-<p><strong>NEEDS UPDATE</strong>: Evaluate JSON-LD in place of OSLC JSON. Add Turtle? Remove Atom? Need guidance from OSLC Core.</p>
-
-<p>In addition to the requirements for <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Resource_Formats">OSLC Core Resource Formats section</a>, this section outlines further refinements and restrictions.</p>
+<p>In addition to the requirements for resource representations in [[OSLCCore3]], this section outlines further refinements and restrictions.</p>
 
 <p>For HTTP GET requests on all OSLC CM and OSLC Core defined resource types,</p>
 
 <ul>
-<li>CM Providers <strong>MUST</strong> provide RDF/XML, XML. and JSON representations. The XML and JSON representations <strong>SHOULD</strong> follow the guidelines outlined in the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>.</li>
-<li>CM Consumers requesting RDF/XML <strong>SHOULD</strong> be prepared for any valid RDF/XML document. CM Consumers requesting XML or JSON <strong>SHOULD</strong> be prepared for representations that follow the guidelines outlined in the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>.</li>
-<li>CM Providers <strong>SHOULD</strong> support an [X]HTML representation and a user interface (UI) preview as defined by <a href="http://open-services.net/bin/view/Main/OslcCoreUiPreview">UI Preview Guidance</a></li>
+<li>CM servers MUST provide Turtle and JSON-LD, and SHOULD provide RDF/XML and XML representations. The XML and JSON representations SHOULD follow the guidelines outlined in the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a> to maintain compatibility with [[OSLCCore2]].</li>
+<li>CM clients requesting RDF/XML SHOULD be prepared for any valid RDF/XML document. CM clients requesting XML SHOULD be prepared for representations that follow the guidelines outlined in the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>.</li>
+<li>CM servers SHOULD support an [X]HTML representation and a user interface (UI) preview as defined by <a href="http://open-services.net/bin/view/Main/OslcCoreUiPreview">UI Preview Guidance</a></li>
 </ul>
 
 <p>For HTTP PUT/POST request formats for resource type of !ChangeRequest:</p>
 
 <ul>
-<li>CM Providers <strong>MUST</strong> accept XML and JSON representations and <strong>SHOULD</strong> accept RDF/XML representations. CM Providers accepting RDF/XML <strong>SHOULD</strong> be prepared for any valid RDF/XML document. For XML or JSON, CM Providers <strong>SHOULD</strong> be prepared for representations that follow the guidelines outlined in the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>.</li>
+<li>CM servers MUST accept Turtle and JSON-LD representations and SHOULD accept RDF/XML and XML representations. CM servers accepting RDF/XML SHOULD be prepared for any valid RDF/XML document. For XML CM servers SHOULD be prepared for representations that follow the guidelines outlined in the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>.</li>
 </ul>
 
 <p>For HTTP GET response formats for Query requests,</p>
 
-<p>CM Providers MUST provide RDF/XML, XML, Atom Syndication Format XML and JSON representations.</p>
+<p>CM servers MUST provide Turtle and JSON-LD, and MAY provide RDF/XML, XML, and Atom Syndication Format XML representations.</p>
 
-<p>When CM Consumers request:</p>
+<p>When CM clients request:</p>
 
 <ul>
-<li><code>application/rdf+xml</code> CM Providers <strong>MUST</strong> respond with RDF/XML representation without restrictions.</li>
-<li><code>application/json</code> CM Providers <strong>MUST</strong> respond with JSON representation as defined in the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>.</li>
-<li><code>application/xml</code> CM Provider <strong>MUST</strong> respond with OSLC-defined abbreviated XML representation as defined in the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a></li>
-<li><code>application/atom+xml</code> CM Provider <strong>MUST</strong> respond with Atom Syndication Format XML representation as defined in the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a></li>
-<li>The Atom Syndication Format XML representation <strong>SHOULD</strong> use RDF/XML representation without restrictions for the atom:content entries representing the resource representations.</li>
+<li><code>application/rdf+xml</code> CM servers MUST respond with RDF/XML representation without restrictions.</li>
+<li><code>application/ld+json</code> CM servers MUST respond with JSON-LD representation.</li>
+<li><code>application/xml</code> CM servers MUST respond with OSLC-defined abbreviated XML representation as defined in the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a></li>
+<li><code>application/atom+xml</code> CM servers MUST respond with Atom Syndication Format XML representation as defined in the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a></li>
+<li>The Atom Syndication Format XML representation SHOULD use RDF/XML representation without restrictions for the atom:content entries representing the resource representations.</li>
 </ul>
 
 <p>See Query Capabilities for additional information when Resource Shapes affect representation.</p>
@@ -339,17 +414,13 @@ requirements.</p>
 <section id="contentNegotiation">
 <h2>Content Negotiation</h2>
 
-<p><strong>NEEDS UPDATE</strong>: Resource formats are expected to change. Remove this section and defer to OSLC Core?</p>
-
-<p>OSLC Core Guidance clearly points to RDF representations (and specifically RDF/XML) as a convention that all OSLC Provider implementations minimally provide and accept. OSLC CM Provider implementations are strongly encouraged to adopt this convention. Future versions of this specification are expected to require RDF representations for all operations and relax requirements for specialized XML representations.</p>
-
-<p><strong>Representation</strong> - identified by the <code>application/xml</code> content type. Format representation rules are outlined in Core <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Resource Formats section</a></p>
+<p>[[OSLCCore3]] specifies RDF representations (and specifically Turtle and JSON-LD) as a convention that all OSLC server implementations minimally provide and accept. OSLC CM server implementations are strongly encouraged to adopt this convention. Future versions of this specification are expected to require RDF representations for all operations and relax requirements for specialized XML representations.</p>
 
 <p><strong>XML Representation</strong> - identified by the <code>application/xml</code> content type. Format representation rules are outlined in Core <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Resource Formats section</a></p>
 
-<p><strong>RDF/XML Representation</strong> - identified by the <code>application/rdf+xml</code> content type. No additional guidance is given. The OSLC Core describes an algorithm for generating consistent formats that are used as examples only.</p>
+<p><strong>RDF/XML Representation</strong> - identified by the <code>application/rdf+xml</code> content type. No additional guidance is given.</p>
 
-<p><strong>JSON Representation</strong> - identified by the <code>application/json</code> content type. Format representation rules are outlined in Core <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Resource Formats section</a>.</p>
+<p><strong>JSON-LD Representation</strong> - identified by the <code>application/ld+json</code> content type. Format representation rules are specified in <a href="http://www.w3.org/TR/json-ld/">JSON-LD 1.0</a>.</p>
 
 <p><strong>Atom Syndication Format XML Representation</strong> - identified by the <code>application/atom+xml</code> content type. Format representation rules are outlined in Core <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Resource Formats section</a>.</p>
 </section>
@@ -358,21 +429,19 @@ requirements.</p>
 <section id="authentication">
 <h2>Authentication</h2>
 
-<p><strong>NEEDS UPDATE</strong>: Adopt authentication requirements and recommendations from OSLC Core 3.0.</p>
-
-<p>See <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Authentication">OSLC Core Authentication section</a>. In addition to the OSLC Core authentication requirements, OSLC CM services providers <strong>SHOULD</strong> support OAuth.</p>
+<p>[[OSLCCore3]] specifies the recommended OSLC authentication mechanisms. In addition to the OSLC Core authentication requirements, OSLC CM services providers SHOULD support [[OpenIDConnect]].</p>
 </section>
 
 <section id="errors">
 <h2>Error Responses</h2>
 
-<p>See <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Error_Responses">OSLC Core Error Responses section</a>. OSLC CM puts no additional constraints on error responses.</p>
+<p>[[OSLCCoreVocab]] specifies the OSLC Core error responses. OSLC CM puts no additional constraints on error responses.</p>
 </section>
 
 <section id="pagination">
 <h2>Pagination</h2>
 
-<p>OSLC CM service providers <strong>SHOULD</strong> support pagination of query results and <strong>MAY</strong> support pagination of a single resource's properties as defined by the OSLC Core Specification.</p>
+<p>OSLC CM service providers SHOULD support pagination of query results and MAY support pagination of a single resource's properties as defined by [[OSLCCore3]].</p>
 </section>
 
 <section id="requestProps">
@@ -381,23 +450,23 @@ requirements.</p>
 <section id="requestSubset">
 <h4>Requesting a Subset of Properties</h4>
 
-<p>A client <strong>MAY</strong> request a subset of a resource's properties as well as properties from a referenced resource. In order to support this behavior a service provider <strong>MUST</strong> support the <code>oslc.properties</code> and <code>oslc.prefix</code> URL parameter on a HTTP GET request on individual resource request or a collection of resources by query. If the <code>oslc.properties</code> parameter is omitted on the request, then all resource properties <strong>MUST</strong> be provided in the response.</p>
+<p>A client MAY request a subset of a resource's properties as well as properties from a referenced resource. In order to support this behavior a service provider MUST support the <code>oslc.properties</code> and <code>oslc.prefix</code> URL parameter on a HTTP GET request on individual resource request or a collection of resources by query. If the <code>oslc.properties</code> parameter is omitted on the request, then all resource properties MUST be provided in the response.</p>
 </section>
 
 <section id="updateSubset">
 <h4>Updating a Subset of Properties</h4>
 
-<p><strong>NEEDS UPDATE</strong>: Adopt partial update (PATCH) from W3C LDP.</p>
+<p>A client MAY request that a subset of a resource's properties be updated by using the [[LDPPatch]] <code>PATCH</code> method.</p>
 
-<p>A client <strong>MAY</strong> request that a subset of a resource's properties be updated by identifying those properties to be modified using the <code>oslc.properties</code> URL parameter on a HTTP PUT request.</p>
+<p>For compatibility with [[OSLCCore2]], CM servers MAY also support partial update by identifying those properties to be modified using the <code>oslc.properties</code> URL parameter on a HTTP PUT request.</p>
 
-<p>If the parameter <code>oslc.properties</code> contains a valid resource property on the request that is not provided in the content, the server <strong>MUST</strong> set the resource's property to a null or empty value. If the parameter <code>oslc.properties</code> contains an invalid resource property, then a <code>409 Conflict</code> <strong>MUST</strong> be returned.</p>
+<p>If the parameter <code>oslc.properties</code> contains a valid resource property on the request that is not provided in the content, the server MUST set the resource's property to a null or empty value. If the parameter <code>oslc.properties</code> contains an invalid resource property, then a <code>409 Conflict</code> MUST be returned.</p>
 </section>
 
 <section id="updatingMultiValueProps">
 <h4>Updating Multi-Valued Properties</h4>
 
-<p>For multi-valued properties that contain a large number of values, it may be difficult and inefficient to add or remove property values. OSLC CM Service Providers <strong>SHOULD</strong> provide support for a partial update of the multi-valued properties as defined by <a href="http://open-services.net/bin/view/Main/OslcCorePartialUpdate">OSLC Core Partial Update</a>.</p>
+<p>For multi-valued properties that contain a large number of values, it may be difficult and inefficient to add or remove property values. OSLC CM Service Providers SHOULD provide support for a partial update of the multi-valued properties as defined by <a href="http://open-services.net/bin/view/Main/OslcCorePartialUpdate">OSLC Core Partial Update</a>.</p>
 </section>
 </section>
 
@@ -405,582 +474,53 @@ requirements.</p>
 <h3>Labels for Relationships</h3>
 
 <p>Change Management relationships to other resources are represented by RDF properties. Instances of a relationship - often called links - are RDF triples whose predicate is the property, and whose value (aka object) is the URI of target resource. When a Change Management link is to be presented in a user interface, it may be helpful to display an informative and useful textual label instead of or in addition to the URI. It is recommended to use either a property from the target resource such as 
-dcterms:title or retrieve a label for presentation by retrieving the target resource's <a href="http://open-services.net/bin/view/Main/http://open-services.net/bin/view/Main/OslcCoreUiPreview">OSLCUIPreview</a>.  In the case where a relationship (a triple) requires a unique label that is not available from the target resource, only then OSLC providers <strong>MAY</strong> support a <code>dcterms:title</code> link property in Change Management resource representations, using the anchor approach outlined in the OSLC Core Links Guidance.</p>
+dcterms:title or retrieve a label for presentation by using the resource preview capabilities defined in [[OSLCResourcePreview]].</p>
 
-<p><strong>NEEDS UPDATE</strong>: Provide Turtle example.</p>
+<p>Turtle example using a reified statement:</p>
 
-<p>RDF/XML and XML example using reified statement:</p>
+<pre class="example">
+@prefix ns0: &lt;http://open-services.net/ns/cm#&gt; .
+@prefix rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
+@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
 
-<pre class="example">&lt;rdf:RDF 
-     xmlns:dcterms="http://purl.org/dc/terms/" 
-     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-     xmlns:oslc_cm="http://open-services.net/ns/cm#"&gt;
+&lt;http://example.com/bugs/4321&gt;
+  a &lt;http://open-services.net/ns/cm#ChangeRequest&gt; ;
+  ns0:relatedChangeRequest &lt;http://anotherexample.com/defects/123&gt; .
 
-    &lt;oslc_cm:ChangeRequest rdf:about="http://example.com/bugs/4321"&gt;
-         &lt;oslc_cm:relatedChangeRequest rdf:ID="link1"
-             rdf:resource="http://anotherexample.com/defects/123" /&gt;
-    &lt;/oslc_cm:ChangeRequest&gt;
-
-    &lt;rdf:Description rdf:about="#link1"&gt;
-        &lt;dcterms:title&gt;Defect 123: Problems during install&lt;/dcterms:title&gt;
-   &lt;/rdf:Description&gt;
-&lt;/rdf:RDF&gt;
+&lt;http://njh.me/#link1&gt;
+  a rdf:Statement ;
+  rdf:subject &lt;http://example.com/bugs/4321&gt; ;
+  rdf:predicate ns0:relatedChangeRequest ;
+  rdf:object &lt;http://anotherexample.com/defects/123&gt; ;
+  dcterms:title &quot;Defect 123: Problems during install&quot; .
 </pre>
 
-<p><strong>NEEDS UPDATE</strong>: Will this be JSON-LD in 3.0?</p>
+<p>JSON-LD example using reified statement:</p>
 
-<p>JSON example using reified statement:</p>
-
-<pre class="example">{  
-   "prefixes" : {
-      "dcterms"  : "http://purl.org/dc/terms/",
-      "rdf"      : "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
-      "oslc"     : "http://open-services.net/ns/core#",
-      "oslc_cm"  : "http://open-services.net/ns/cm#"
-   },
-   "rdf:type" : [ { "rdf:resource" : "http://open-services.net/ns/cm#ChangeRequest" }],
-   "rdf:about" : "http://example.com/bugs/4321",
-   "oslc_cm:relatedChangeRequest" : { 
-       "rdf:resource"  : "http://anotherexample.com/defects/123",
-       "dcterms:title" : "Defect 123: Problems during install"
-   }
+<pre class="example">
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "oslc": "http://open-services.net/ns/core#",
+    "oslc_cm": "http://open-services.net/ns/cm#"
+  },
+  "@id": "http://example.com/bugs/4321",
+  "@type": "oslc_cm:ChangeRequest",
+  "oslc_cm:relatedChangeRequest": {
+    "@id": "http://anotherexample.com/defects/123",
+    "dcterms:title": "Defect 123: Problems during install"
+  }
 }
 </pre>
 </section>
-
-<section id="resourceDefinitions">
-<h2>CM Resource Definitions</h2>
-
-<p>Property value types that are not defined in the following sections, are defined in <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Defining_OSLC_Properties">OSLC Core - Defining OSLC Properties</a></p>
-
-<p><strong>NEEDS UPDATE</strong>: Define what properties belong to each type and how the new OSLC-CM types relate to ChangeRequest.</p>
-
-<section id="defect">
-<h3>Resource: Defect</h3>
-
-<p>A software or product defect. Used by QM tools to report defects in testing.</p>
-
-<ul>
-<li><strong>Name:</strong> <code>Defect</code></li>
-<li><strong>Type URI</strong> <code>http://open-services.net/ns/cm#Defect</code></li>
-</ul>
 </section>
 
-<section id="enhancement">
-<h3>Resource: Enhancement</h3>
-
-<p>A request for new functionality.</p>
-
-<ul>
-<li><strong>Name:</strong> <code>Enhancement</code></li>
-<li><strong>Type URI</strong> <code>http://open-services.net/ns/cm#Enhancement</code></li>
-</ul>
-</section>
-
-<section id="reviewtask">
-<h3>Resource: ReviewTask</h3>
-
-<p>A request to make a changes and review the change. A review task can be used by RM tools <a href="http://open-services.net/wiki/change-management/Change-Management-of-Requirements/">to request and approve changes to requirements</a>, or it might be used by QM tools to review test plans and test cases.</p>
-
-<ul>
-<li><strong>Name:</strong> <code>ReviewTask</code></li>
-<li><strong>Type URI</strong> <code>http://open-services.net/ns/cm#ReviewTask</code></li>
-</ul>
-</section>
-
-<section id="task">
-<h3 id="resourcetask">Resource: Task</h3>
-
-<p>An executable and trackable activity. Tasks can be used in many context. A QM tool that create tasks to write test plans and test cases is one example.</p>
-
-<ul>
-<li><strong>Name:</strong> <code>Task</code></li>
-<li><strong>Type URI</strong> <code>http://open-services.net/ns/cm#Task</code></li>
-</ul>
-</section>
-
-<section id="changerequest">
-<h3 id="resourcechangerequestresource_changerequest">Resource: ChangeRequest</h3>
-
-<p>The Change Request resource is a single definition used to define many kinds of change requests such as: defect, enhancement, task, bug, activity, etc. There are a fair number of common properties between these different kinds of change requests and can use some of the properties in the follow definition to identify them.</p>
-
-<p>The Change Request resource properties are not limited to the ones defined in this specification, service providers may provide additional properties. It is recommended that any additional properties exist in their own unique namespace and not use the namespaces defined in these specifications.</p>
-
-<ul>
-<li><strong>Name:</strong> <code>ChangeRequest</code></li>
-<li><strong>Type URI</strong> <code>http://open-services.net/ns/cm#ChangeRequest</code></li>
-</ul>
-
-<table class="table-code-shrink table-nudged table-shrink">
-<thead>
-<tr>
-  <th><strong>Prefixed Name</strong></th>
-  <th><strong>Occurs</strong></th>
-  <th><strong>Read-only</strong></th>
-  <th><strong>Value-type</strong></th>
-  <th><strong>Represen-tation</strong></th>
-  <th><strong>Range</strong></th>
-  <th><strong>Description</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-  <td><strong>OSLC Core:</strong> Common Properties</td>
-  <td></td>
-  <td></td>
-  <td></td>
-  <td></td>
-  <td></td>
-  <td></td>
-</tr>
-<tr>
-  <td>oslc:shortTitle</td>
-  <td>zero-or-one</td>
-  <td>unspecified</td>
-  <td>XMLLiteral</td>
-  <td>n/a</td>
-  <td>n/a</td>
-  <td>Short name identifying a resource, often used as an abbreviated identifier for presentation to end-users. SHOULD include only content that is valid inside an XHTML &lt;span&gt; element.</td>
-</tr>
-<tr>
-  <td>dcterms:description</td>
-  <td>zero-or-one</td>
-  <td>unspecified</td>
-  <td>XMLLiteral</td>
-  <td>n/a</td>
-  <td>n/a</td>
-  <td>Descriptive text (reference: Dublin Core) about resource represented as rich text in XHTML content. SHOULD include only content that is valid and suitable inside an XHTML &lt;div&gt; element.</td>
-</tr>
-<tr>
-  <td>dcterms:title</td>
-  <td>exactly-one</td>
-  <td>unspecified</td>
-  <td>XMLLiteral</td>
-  <td>n/a</td>
-  <td>n/a</td>
-  <td>Title (reference: Dublin Core) or often a single line summary of the resource represented as rich text in XHTML content. SHOULD include only content that is valid and suitable inside an XHTML &lt;div&gt; element.</td>
-</tr>
-<tr>
-  <td>dcterms:identifier</td>
-  <td>exactly-one</td>
-  <td>True</td>
-  <td>String</td>
-  <td>n/a</td>
-  <td>n/a</td>
-  <td>A unique identifier for a resource. Assigned by the service provider when a resource is created. Not intended for end-user display.</td>
-</tr>
-<tr>
-  <td>dcterms:subject</td>
-  <td>zero-or-many</td>
-  <td>False</td>
-  <td>String</td>
-  <td>n/a</td>
-  <td>n/a</td>
-  <td>Tag or keyword for a resource. Each occurrence of a dcterms:subject property denotes an additional tag for the resource.</td>
-</tr>
-<tr>
-  <td>dcterms:creator</td>
-  <td>zero-or-many</td>
-  <td>unspecified</td>
-  <td>Either Resource or Local Resource</td>
-  <td>Either Reference or Inline</td>
-  <td><code style="white-space: pre;">any</code></td>
-  <td>Creator or creators of resource (reference: Dublin Core). It is likely that the target resource will be a <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixA#foaf_Person_Resource"> <code>foaf:Person</code> </a> but that is not necessarily the case.</td>
-</tr>
-<tr>
-  <td>dcterms:contributor</td>
-  <td>zero-or-many</td>
-  <td>unspecified</td>
-  <td>Either Resource or Local Resource</td>
-  <td>Either Reference or Inline</td>
-  <td><code style="white-space: pre;">any</code></td>
-  <td>The person(s) who are responsible for the work needed to complete the change request (reference: Dublin Core). It is likely that the target resource will be a <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixA#foaf_Person_Resource"> <code>foaf:Person</code> </a> but that is not necessarily the case.</td>
-</tr>
-<tr>
-  <td>dcterms:created</td>
-  <td>zero-or-one</td>
-  <td>True</td>
-  <td>DateTime</td>
-  <td>n/a</td>
-  <td>n/a</td>
-  <td>Timestamp of resource creation (reference: Dublin Core).</td>
-</tr>
-<tr>
-  <td>dcterms:modified</td>
-  <td>zero-or-one</td>
-  <td>True</td>
-  <td>DateTime</td>
-  <td>n/a</td>
-  <td>n/a</td>
-  <td>Timestamp last latest resource modification (reference: Dublin Core).</td>
-</tr>
-<tr>
-  <td>rdf:type</td>
-  <td>zero-or-many</td>
-  <td>unspecified</td>
-  <td>Resource</td>
-  <td>Reference</td>
-  <td>n/a</td>
-  <td>The resource type URIs. One of at least has the value of <code>http://open-services.net/ns/cm#ChangeRequest</code></td>
-</tr>
-<tr>
-  <td>oslc:serviceProvider</td>
-  <td>zero-or-many</td>
-  <td>unspecified</td>
-  <td>Resource</td>
-  <td>Reference</td>
-  <td><a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Service_Provider_Resources"><code style="white-space: pre;">oslc
-:ServiceProvider</code></a></td>
-  <td>The scope of a resource is a URI for the resource’s OSLC Service Provider.</td>
-</tr>
-<tr>
-  <td>oslc:instanceShape</td>
-  <td>zero-or-one</td>
-  <td>unspecified</td>
-  <td>Resource</td>
-  <td>Reference</td>
-  <td><a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixA#oslc_ResourceShape_Resource"> <code style="white-space: pre;">oslc
-:ResourceShape</code> </a></td>
-  <td>Resource Shape that provides hints as to resource property value-types and allowed values.</td>
-</tr>
-<tr>
-  <td>oslc:discussedBy</td>
-  <td>zero-or-one</td>
-  <td>unspecified</td>
-  <td>Resource</td>
-  <td>Either</td>
-  <td><a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixA#oslc_Discussion_Resource"> <code style="white-space: pre;">oslc
-:Discussion</code> </a></td>
-  <td>A series of notes and comments about this change request.</td>
-</tr>
-<tr>
-  <td><strong>Prefixed Name</strong></td>
-  <td><strong>Occurs</strong></td>
-  <td><strong>Read-only</strong></td>
-  <td><strong>Value-type</strong></td>
-  <td><strong>Representation</strong></td>
-  <td><strong>Range</strong></td>
-  <td><strong>Description</strong></td>
-</tr>
-<tr>
-  <td><strong>OSLC CM:</strong> Start of additional properties</td>
-  <td></td>
-  <td></td>
-  <td></td>
-  <td></td>
-  <td></td>
-  <td></td>
-</tr>
-<tr>
-  <td>oslc_cm:closeDate</td>
-  <td>zero-or-one</td>
-  <td>true</td>
-  <td>DateTime</td>
-  <td>n/a</td>
-  <td>n/a</td>
-  <td>The date at which no further activity or work is intended to be conducted.</td>
-</tr>
-<tr>
-  <td>oslc_cm:state</td>
-  <td>zero-or-many</td>
-  <td>false</td>
-  <td>Resource</td>
-  <td>Reference</td>
-  <td><a href="#Resource_State"><code style="white-space: pre;">oslc_cm
-:State</code></a></td>
-  <td>Used to indicate the status of the change request. This property is read-only, but can be changed using actions.</td>
-</tr>
-<tr>
-  <td>oslc_cm:action</td>
-  <td>zero-or-many</td>
-  <td>true</td>
-  <td>Resource</td>
-  <td>Either</td>
-  <td><code style="white-space: pre;">oslc_cm:Action</code></a></td>
-  <td>An action to change the state of this ChangeRequest.</td>
-</tr>
-<tr>
-  <td>oslc_cm:priority</td>
-  <td>at-most-one</td>
-  <td>false</td>
-  <td>Resource</td>
-  <td>Either</td>
-  <td><a href="#Resource_Priority"><code style="white-space: pre;">oslc_cm
-:Priority</code></a></td>
-  <td>Priority of this ChangeRequest</td>
-</tr>
-<tr>
-  <td>oslc_cm:severity</td>
-  <td>at-most-one</td>
-  <td>false</td>
-  <td>Resource</td>
-  <td>Either</td>
-  <td><a href="#Resource_Severity"><code style="white-space: pre;">oslc_cm
-:Severity</code></a></td>
-  <td>Severity or criticality of ChangeRequest</td>
-</tr>
-<tr>
-  <td>oslc_cm:attachment</td>
-  <td>zero-or-many</td>
-  <td>true</td>
-  <td>Resource</td>
-  <td>Reference</td>
-  <td>Resource</td>
-  <td>Multi-valued property of attachments associated with the Change Request.</td>
-</tr>
-<tr>
-  <td><strong>Prefixed Name</strong></td>
-  <td><strong>Occurs</strong></td>
-  <td><strong>Read-only</strong></td>
-  <td><strong>Value-type</strong></td>
-  <td><strong>Representation</strong></td>
-  <td><strong>Range</strong></td>
-  <td><strong>Description</strong></td>
-</tr>
-<tr>
-  <td><strong>Relationship properties:</strong> This grouping of properties are used to identify relationships between resources managed by other OSLC Service Providers</td>
-  <td></td>
-  <td></td>
-  <td></td>
-  <td></td>
-  <td></td>
-  <td></td>
-</tr>
-<tr>
-  <td>oslc_cm:relatedChangeRequest</td>
-  <td>zero-or-many</td>
-  <td>False</td>
-  <td>Resource</td>
-  <td>Reference</td>
-  <td><code style="white-space: pre;">any</code></td>
-  <td>This relationship is loosely coupled and has no specific meaning. It is likely that the target resource will be an <a href="#Resource_ChangeRequest"><code>oslc_cm:ChangeRequest</code></a> but that is not necessarily the case.</td>
-</tr>
-<tr>
-  <td>oslc_cm:affectsPlanItem</td>
-  <td>zero-or-many</td>
-  <td>False</td>
-  <td>Resource</td>
-  <td>Reference</td>
-  <td><code style="white-space: pre;">any</code></td>
-  <td>Change request affects a plan item. It is likely that the target resource will be an <a href="#Resource_ChangeRequest"><code>oslc_cm:ChangeRequest</code></a> but that is not necessarily the case.</td>
-</tr>
-<tr>
-  <td>oslc_cm:affectedByDefect</td>
-  <td>zero-or-many</td>
-  <td>False</td>
-  <td>Resource</td>
-  <td>Reference</td>
-  <td><code style="white-space: pre;">any</code></td>
-  <td>Change request is affected by a reported defect. It is likely that the target resource will be an <a href="#Resource_ChangeRequest"><code>oslc_cm:ChangeRequest</code></a> but that is not necessarily the case.</td>
-</tr>
-<tr>
-  <td>oslc_cm:tracksRequirement</td>
-  <td>zero-or-many</td>
-  <td>False</td>
-  <td>Resource</td>
-  <td>Reference</td>
-  <td><code style="white-space: pre;">any</code></td>
-  <td>Tracks the associated Requirement or Requirement !ChangeSet resources. It is likely that the target resource will be an <a href="http://open-services.net/bin/view/Main/RmSpecificationV2#Resource_Requirement"><code>oslc_rm:Requirement</code></a> but that is not necessarily the case.</td>
-</tr>
-<tr>
-  <td>oslc_cm:implementsRequirement</td>
-  <td>zero-or-many</td>
-  <td>False</td>
-  <td>Resource</td>
-  <td>Reference</td>
-  <td><code style="white-space: pre;">any</code></td>
-  <td>Implements associated Requirement. It is likely that the target resource will be an <a href="http://open-services.net/bin/view/Main/RmSpecificationV2#Resource_Requirement"><code>oslc_rm:Requirement</code></a> but that is not necessarily the case.</td>
-</tr>
-<tr>
-  <td>oslc_cm:affectsRequirement</td>
-  <td>zero-or-many</td>
-  <td>False</td>
-  <td>Resource</td>
-  <td>Reference</td>
-  <td><code style="white-space: pre;">any</code></td>
-  <td>Change request affecting a Requirement. It is likely that the target resource will be an <a href="http://open-services.net/bin/view/Main/RmSpecificationV2#Resource_Requirement"><code>oslc_rm:Requirement</code></a> but that is not necessarily the case.</td>
-</tr>
-<tr>
-  <td>oslc_cm:tracksChangeSet</td>
-  <td>zero-or-many</td>
-  <td>False</td>
-  <td>Resource</td>
-  <td>Reference</td>
-  <td><code style="white-space: pre;">any</code></td>
-  <td>Tracks SCM change set resource. It is likely that the target resource will be an <a href="http://open-services.net/bin/view/Main/ScmSpecV1#ChangeSet"><code>oslc_scm:ChangeSet</code></a> but that is not necessarily the case.</td>
-</tr>
-</tbody>
-</table>
-
-<p><strong>NEEDS UPDATE</strong>: Is oslc<em>cm:affectedByDefect an inverse of oslc</em>cm:affectsPlanItem? Should one be removed?</p>
-
-<p>Naming convention for relationship properties follows this pattern:</p>
-
-<ul>
-<li><strong>related</strong> - Identifies a loose relationship between a Change Request and referenced resource. These relationships can be used to name associated resources managed by other service providers.</li>
-<li><strong>tracks</strong> - Identifies that a Change Request is used to track the lifecycle of referenced resource. From the CM tool perspective, these relationships can be used to track work that needs to be done for referenced resources.</li>
-<li><strong>affects</strong> - Indicates that the Change Request affects, has been predetermined to have impact, related resource. These property relationships can be used to understand the potential impact of referenced resources.</li>
-</ul>
-</section>
-
-<section id="state">
-<h3>Resource: State</h3>
-
-<ul>
-<li><strong>Name:</strong> <code>State</code></li>
-<li><strong>Type URI</strong> <code>http://open-services.net/ns/cm#State</code></li>
-</ul>
-
-<table>
-<thead>
-<tr>
-  <th><strong>Range</strong></th>
-  <th><strong>Description</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-  <td>oslc_cm:Closed</td>
-  <td>Completely done, no further fixes or fix verification is needed.</td>
-</tr>
-<tr>
-  <td>oslc_cm:In-progress</td>
-  <td>Active work is occurring.</td>
-</tr>
-<tr>
-  <td>oslc_cm:Fixed</td>
-  <td></td>
-</tr>
-<tr>
-  <td>oslc_cm:Approved</td>
-  <td></td>
-</tr>
-<tr>
-  <td>oslc_cm:Reviewed</td>
-  <td></td>
-</tr>
-<tr>
-  <td>oslc_cm:Verified</td>
-  <td>The resolution or the fix is verified.</td>
-</tr>
-</tbody>
-</table>
-
-<p>If a Change Request has oslc<em>cm:state value oslc</em>cm:In-progress, it <strong>SHOULD NOT</strong> have oslc<em>cm:state values oslc</em>cm:Fixed or oslc_cm:Closed.</p>
-</section>
-
-<section id="priority">
-<h3>Resource Priority</h3>
-
-<ul>
-<li><strong>Name:</strong> <code>Priority</code></li>
-<li><strong>Type URI</strong> <code>http://open-services.net/ns/cm#Priority</code></li>
-</ul>
-
-<p><strong>NEEDS UPDATE</strong>: Improve descriptions.</p>
-
-<table>
-<thead>
-<tr>
-  <th><strong>Range</strong></th>
-  <th><strong>Description</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-  <td>oslc_cm:High</td>
-  <td>Highest priority.</td>
-</tr>
-<tr>
-  <td>oslc_cm:Medium</td>
-  <td>It can wait, but not forever.</td>
-</tr>
-<tr>
-  <td>oslc_cm:Low</td>
-  <td>OK if you never get to it.</td>
-</tr>
-<tr>
-  <td>oslc_cm:PriorityUnassigned</td>
-  <td>Intentionally set blank.</td>
-</tr>
-</tbody>
-</table>
-</section>
-
-<section id="severity">
-<h3>Resource Severity</h3>
-
-<ul>
-<li><strong>Name:</strong> <code>Severity</code></li>
-<li><strong>Type URI</strong> <code>http://open-services.net/ns/cm#Severity</code></li>
-</ul>
-
-<p><strong>NEEDS UPDATE</strong>: Improve descriptions.</p>
-
-<table>
-<thead>
-<tr>
-  <th><strong>Range</strong></th>
-  <th><strong>Description</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-  <td>oslc_cm:Blocker</td>
-  <td>Severe problem. No workaround. Blocks development, test, or usage.</td>
-</tr>
-<tr>
-  <td>oslc_cm:Critical</td>
-  <td>Severe problem. No workaround.</td>
-</tr>
-<tr>
-  <td>oslc_cm:Major</td>
-  <td>Prevents function from being used. There is a workaround.</td>
-</tr>
-<tr>
-  <td>oslc_cm:Normal</td>
-  <td>Affects non-critical functionality. There is a workaround.</td>
-</tr>
-<tr>
-  <td>oslc_cm:Minor</td>
-  <td>Minimal impact.</td>
-</tr>
-<tr>
-  <td>oslc_cm:SeverityUnassigned</td>
-  <td>Intentionally set blank.</td>
-</tr>
-</tbody>
-</table>
-
-<ul>
-<li>Providers <strong>MAY</strong> have custom oslc<em>cm:priority and oslc</em>cm:severity values.</li>
-<li>Providers <strong>SHOULD</strong> use skos:narrower when custom priority or severity values refine standard values.</li>
-<li>Providers <strong>SHOULD NOT</strong> use owl:sameAs when custom priority or severity values refine standard values.</li>
-</ul>
-
-<p>Priority and severity example:</p>
-
-<pre class="example">@prefix ex: &lt;http://example.com/bugtracker&gt; .
-@prefix oslc: &lt;http://open-services.net/ns/core#&gt; .
-@prefix oslc_cm: &lt;http://open-services.net/ns/cm#&gt; .
-@prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
-@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
-@prefix skos: &lt;http://www.w3.org/2004/02/skos/core&gt; .
-
-&lt;http://example.com/bugs/2314&gt;
-   a oslc_cm:ChangeRequest ;
-   dcterms:identifier "00002314" ;
-   oslc:shortTitle "Bug 2314" ;
-   dcterms:title "Invalid installation instructions" ;
-   oslc_cm:priority oslc_cm:High ;
-   oslc_cm:severity &lt;http://example.com/enums#S1&gt; .
-
-&lt;http://example.com/enums#S1&gt;
-   a oslc_cm:Severity;
-   dcterms:title "Severe - HOT" ;
-   skos:narrower oslc_cm:Critical ;
-   ex:icon &lt;http://example.com/severity/S1.gif&gt;.
-</pre>
+<section id='termsAndConstraints'>
+  <h2>Vocabulary Terms and Constraints</h2>
+  <p><a href="change-mgt-resources.html">OSLC Change Management Resources 3.0</a>
+    defines the vocabulary terms and constraints for OSLC Change Management resources.
+    These terms and constraints are specified according to <a href="https://tools.oasis-open.org/version-control/svn/oslc-core/trunk/specs/core-vocab.html" target="_blank">OSLC Core Vocabulary 3.0</a>.</p>
 </section>
 
 <section id="capabilities">
@@ -989,29 +529,29 @@ dcterms:title or retrieve a label for presentation by retrieving the target reso
 <section id="resources">
 <h3>Service Provider Resources</h3>
 
-<p>OSLC CM service providers <strong>MUST</strong> provide a <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Service_Provider_Resources">Service Provider Resource</a> that can be retrieved at a implementation dependent URI.</p>
+<p>OSLC CM service providers MUST support OSLC Discovery capabilities defined by [[OSLCCore3]].</p>
 
-<p>OSLC CM service providers <strong>MAY</strong> provide a <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Service_Provider_Catalog_Resources">Service Provider Catalog Resource</a> that can be retrieved at a implementation dependent URI.</p>
+<p>OSLC CM service providers MAY provide a ServiceProvider Resource that can be retrieved at a implementation dependent URI.</p>
 
-<p>OSLC CM service providers <strong>MAY</strong> provide a <code>oslc:serviceProvider</code> property for their defined resources that will be the URI to a <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Service_Provider_Resources">Service Provider Resource</a>.</p>
+<p>OSLC CM service providers MAY provide a ServiceProviderCatalog Resource that can be retrieved at a implementation dependent URI.</p>
 
-<p>OSLC CM service providers <strong>MUST</strong> supply a value of <code>http://open-services.net/ns/cm#</code> for the property <code>oslc:domain</code> on either <code>oslc:Service</code> or <code>oslc:ServiceProviderCatalog</code> resources.</p>
+<p>OSLC CM service providers MAY provide a <code>oslc:serviceProvider</code> property for their defined resources that will be the URI to a ServiceProvider Resource.</p>
+
+<p>OSLC CM service providers MUST supply a value of <code>http://open-services.net/ns/cm#</code> for the property <code>oslc:domain</code> on either <code>oslc:Service</code> or <code>oslc:ServiceProviderCatalog</code> resources.</p>
 </section>
 
 <section id="creationfactories">
 <h3>Creation Factories</h3>
 
-<p>OSLC CM service providers <strong>MUST</strong> support <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Creation_Factories">Creation Factories</a> and list them in the Service Provider Resource as defined by OSLC Core. OSLC CM service providers <strong>SHOULD</strong> support <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Resource_Shapes">Resource Shapes for Creation Factories</a> as defined in <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Resource_Shapes">OSLC Core Specification</a></p>
+<p>OSLC CM service providers MUST support <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Creation_Factories">Creation Factories</a> and list them in the Service Provider Resource as defined by OSLC Core. OSLC CM service providers SHOULD support <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Resource_Shapes">Resource Shapes for Creation Factories</a> as defined in <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Resource_Shapes">OSLC Core Specification</a></p>
 </section>
 
 <section id="querycapabilities">
 <h3 id="querycapabilities">Query Capabilities</h3>
 
-<p><strong>NEEDS UPDATE</strong>: Decide what to do for query in 3.0.</p>
+<p>OSLC CM service providers SHOULD support the <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Query_Capabilities">Query Capabilities</a> as defined by [[OSLCCore3]]. OSLC CM service providers SHOULD support <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Resource_Shapes">Resource Shapes for Query Capability</a> as defined in <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Resource_Shapes">OSLC Core Specification</a></p>
 
-<p>OSLC CM service providers <strong>MUST</strong> support the <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Query_Capabilities">Query Capabilities</a> as defined by OSLC Core. OSLC CM service providers <strong>SHOULD</strong> support <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Resource_Shapes">Resource Shapes for Query Capability</a> as defined in <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Resource_Shapes">OSLC Core Specification</a></p>
-
-<p>The Query Capability <strong>MUST</strong> support these parameters:</p>
+<p>The Query Capability, if supported, MUST support these parameters:</p>
 
 <ul>
 <li><code>oslc.where</code></li>
@@ -1020,17 +560,17 @@ dcterms:title or retrieve a label for presentation by retrieving the target reso
 <li><code>oslc.prefix</code></li>
 </ul>
 
-<p>If shape information is NOT present with the Query Capability, service providers <strong>SHOULD</strong> use these default properties to contain the result:
-* For RDF/XML and XML, use <code>rdf:Description</code> and <code>rdfs:member</code> as defined in <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations#Specifying_the_shape_of_a_query">OSLC Core RDF/XML Examples</a>
-* For JSON, the query results are contained within <code>oslc:results</code> array. See <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations#Guidelines_for_JSON">OSLC Core Representation Guidance for JSON</a></p>
+<p>If shape information is NOT present with the Query Capability, service providers SHOULD use these default properties to contain the result:
+* For RDF/XML and XML, use <code>rdf:Description</code> and <code>rdfs:member</code> as defined in <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations#Specifying_the_shape_of_a_query">OSLC Core RDF/XML Examples</a>.
+For JSON, the query results are contained within <code>oslc:results</code> array. See <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations#Guidelines_for_JSON">OSLC Core Representation Guidance for JSON</a></p>
 </section>
 
 <section id="delegatedUIs">
 <h3>Delegated UIs</h3>
 
-<p>OSLC CM service providers <strong>MUST</strong> support the selection and creation of resources by delegated web-based user interface dialogs <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Delegated_User_Interface_Dialogs">Delegated UIs</a> as defined by OSLC Core.</p>
+<p>OSLC CM service providers MUST support the selection and creation of resources by delegated web-based user interface dialogs <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Delegated_User_Interface_Dialogs">Delegated UIs</a> as defined by [[OSLCCore3]].</p>
 
-<p>OSLC CM service providers <strong>MAY</strong> support the pre-filling of creation dialogs based on the definition at <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Delegated_User_Interface_Dialogs">Delegated UIs</a>.</p>
+<p>OSLC CM service providers MAY support the pre-filling of creation dialogs based on the definition at <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Delegated_User_Interface_Dialogs">Delegated UIs</a>.</p>
 </section>
 
 <section id="usageidentifiers">
@@ -1049,19 +589,13 @@ dcterms:title or retrieve a label for presentation by retrieving the target reso
 </section>
 </section>
 
-<section id="versionCompability">
+<section id="versionCompability" class="appendix">
 <h2>Version Compatibility with 2.0 Specifications</h2>
-
-<p><strong>NEEDS UPDATE</strong>: Need guidance from OSLC Core. (See <a href="#Spec_Versioning">Specification Versioning</a>.)</p>
-
-<p>For additional guidance, a CM 3.0 consumer or provider may reference the <code>OSLC-Core-Version</code> HTTP header with a value of <code>3.0</code>.</p>
 
 <section id="deprecatedTerms">
 <h3 id="deprecatedterms">Deprecated terms</h3>
 
-<p><strong>NEEDS UPDATE</strong>: Move into an appendix.</p>
-
-<p>Since the initial development of the OSLC CM 2.0 specification, there have been a number of properties that are no longer recommended for use and therefore marked as deprecated.  Details about the reason for being marked as such and backwards compatibility items, refer to the <a href="http://open-services.net/wiki/change-management/Issues-2.0/">CM 2.0 Issues page</a>.</p>
+<p>Since the initial development of the [[OSLCCM20]] specification, there have been a number of properties that are no longer recommended for use and therefore marked as deprecated.  Details about the reason for being marked as such and backwards compatibility items, refer to the <a href="http://open-services.net/wiki/change-management/Issues-2.0/">CM 2.0 Issues page</a>.</p>
 
 <table class="table-code-shrink table-nudged table-shrink">
 <thead>
@@ -1084,78 +618,6 @@ dcterms:title or retrieve a label for presentation by retrieving the target reso
   <td>n/a</td>
   <td>n/a</td>
   <td>A short string representation for the type, example <code>Defect</code>.</td>
-</tr>
-<tr>
-  <td><em>deprecated</em> oslc_cm:status</td>
-  <td>zero-or-one</td>
-  <td>unspecified</td>
-  <td>String</td>
-  <td>n/a</td>
-  <td>n/a</td>
-  <td>Used to indicate the status of the change request based on values defined by the service provider. Most often a read-only property. Some possible values may include: <code>Submitted</code>, <code>Done</code>, <code>InProgress</code>, etc.</td>
-</tr>
-<tr>
-  <td><strong>State predicate properties:</strong> This grouping of properties define a set of computed state predicates, see section on State Predicates for more information. The only restriction on valid state predicate combinations is that if <code>oslc_cm:inprogress</code> is <code>true</code>, then <code>oslc_cm:fixed</code> and <code>oslc_cm:closed</code> must also be <code>false</code></td>
-  <td></td>
-  <td></td>
-  <td></td>
-  <td></td>
-  <td></td>
-  <td></td>
-</tr>
-<tr>
-  <td><em>deprecated</em> oslc_cm:closed</td>
-  <td>zero-or-one</td>
-  <td>True</td>
-  <td>Boolean</td>
-  <td>n/a</td>
-  <td>n/a</td>
-  <td>Whether or not the Change Request is completely done, no further fixes or fix verification is needed.</td>
-</tr>
-<tr>
-  <td><em>deprecated</em> oslc_cm:inprogress</td>
-  <td>zero-or-one</td>
-  <td>True</td>
-  <td>Boolean</td>
-  <td>n/a</td>
-  <td>n/a</td>
-  <td>Whether or not the Change Request in a state indicating that active work is occurring. If <code>oslc_cm:inprogress</code> is <code>true</code>, then <code>oslc_cm:fixed</code> and <code>oslc_cm:closed</code> must also be <code>false</code></td>
-</tr>
-<tr>
-  <td><em>deprecated</em> oslc_cm:fixed</td>
-  <td>zero-or-one</td>
-  <td>True</td>
-  <td>Boolean</td>
-  <td>n/a</td>
-  <td>n/a</td>
-  <td>Whether or not the Change Request has been fixed.</td>
-</tr>
-<tr>
-  <td><em>deprecated</em> oslc_cm:approved</td>
-  <td>zero-or-one</td>
-  <td>True</td>
-  <td>Boolean</td>
-  <td>n/a</td>
-  <td>n/a</td>
-  <td>Whether or not the Change Request has been approved.</td>
-</tr>
-<tr>
-  <td><em>deprecated</em> oslc_cm:reviewed</td>
-  <td>zero-or-one</td>
-  <td>True</td>
-  <td>Boolean</td>
-  <td>n/a</td>
-  <td>n/a</td>
-  <td>Whether or not the Change Request has been reviewed.</td>
-</tr>
-<tr>
-  <td><em>deprecated</em> oslc_cm:verified</td>
-  <td>zero-or-one</td>
-  <td>True</td>
-  <td>Boolean</td>
-  <td>n/a</td>
-  <td>n/a</td>
-  <td>Whether or not the resolution or fix of the Change Request has been verified.</td>
 </tr>
 <tr>
   <td><strong>Relationship properties:</strong> This grouping of properties are used to identify relationships between resources managed by other OSLC Service Providers</td>
@@ -1233,44 +695,14 @@ dcterms:title or retrieve a label for presentation by retrieving the target reso
 </table>
 </section>
 
-</section>
-
-<section class="appendix">
-<h3>References</h3>
-
-<ul>
-<li>OSLC-CM 1.0 - <a href="http://open-services.net/bin/view/Main/CmSpecificationV1">OSLC Change Management Specification 1.0</a></li>
-<li>OSLC-CM 2.0 - <a href="http://open-services.net/bin/view/Main/CmSpecificationV2">OSLC Change Management Specification 2.0</a></li>
-<li>OSLC Core - <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification">OSLC Core Specification 2.0</a></li>
-<li>OSLC-SCM 1.0 - <a href="http://open-services.net/bin/view/Main/ScmSpecV1">OSLC Software Configuration Management Specification 1.0</a></li>
-<li>OSLC-QM 2.0 - <a href="http://open-services.net/bin/view/Main/QmSpecificationV2">OSLC Quality Management Specification 2.0</a></li>
-<li>OSLC-RM 2.0 - <a href="http://open-services.net/bin/view/Main/RmSpecificationV2">OSLC Requirements Management Specification 2.0</a></li>
-<li>ATOM - <a href="http://tools.ietf.org/html/rfc4287">RFC4287 - Atom Syndication Format</a></li>
-<li>Dublin Core 1.1 - <a href="http://dublincore.org/documents/2010/10/11/dces/">Dublin Core Metadata Element Set, Version 1.1</a></li>
-<li>FOAF - <a href="http://xmlns.com/foaf/spec/20100809.html">Friend of a Friend (FOAF) v0.98</a></li>
-<li>SKOS - <a href="http://www.w3.org/TR/skos-reference/">SKOS Simple Knowledge Organization System Reference</a></li>
-<li>HTTP 1.1 - <a href="http://tools.ietf.org/html/rfc2616">Hyper-text Transfer Protocol (HTTP/1.1)</a></li>
-<li>JSON - <a href="http://json.org/">JavaScript Object Notation</a></li>
-<li>OAuth 1.0a - <a href="http://tools.ietf.org/html/rfc5849">RFC5849 - The OAuth 1.0 Protocol</a></li>
-<li>RDF/XML Concepts - <a href="http://www.w3.org/TR/2004/REC-rdf-concepts-20040210/">RDF/XML Concepts and Abstract Syntax</a></li>
-<li>RDF/XML Syntax - <a href="http://www.w3.org/TR/2004/REC-rdf-syntax-grammar-20040210/">RDF / XML Syntax Specification (Revised)</a></li>
-<li>URI Syntax - <a href="http://tools.ietf.org/html/rfc3986">URI Generic Syntax</a></li>
-<li>XML Namespaces - <a href="http://www.w3.org/TR/REC-xml-names/">Namespaces in XML 1.0 (Third Edition)</a></li>
-<li>XSD Datatypes - <a href="http://www.w3.org/TR/xmlschema-2">XML Schema Part 2: Datatypes Second Edition</a></li>
-</ul>
-</section>
-
-<section class="appendix">
-<h2>Appendix D: Changes from 2.0</h2>
+<section id="changesFrom2">
+<h2>Changes from 2.0</h2>
 
 <ul>
 <li>Added oslc<em>cm:priority and oslc</em>cm:severity</li>
-<li>Added state transitions (oslc<em>cm:action property, oslc</em>cm:Action resource)</li>
-<li>Added oslc<em>cm:state. Deprecated oslc</em>cm:status and state predicates.</li>
-<li>Added oslc<em>cm:attachment</em> property to change requests.</li>
 <li>Added new change management types</li>
 </ul>
 </section>
-
+</section>
 </body>
 </html>

@@ -3,15 +3,14 @@
 @prefix oslc:    <http://open-services.net/ns/core#> .
 @prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 
 <#ChangeRequest>  a     oslc:ResourceShape ;
         oslc:describes  oslc_cm:ChangeRequest ;
         dcterms:title   "A general type for a records in a Change Management system that aren't defects, enhancements, or tasks." ;
         oslc:property
-            <#action>,
             <#affectsPlanItem>,
             <#affectsRequirement>,
-            <#attachment>,
             <#closeDate>,
             <#contributor>,
             <#created>,
@@ -24,7 +23,7 @@
             <#priority>,
             <#relatedChangeRequest>,
             <#shortTitle>,
-            <#state>,
+            <#status>,
             <#subject>,
             <#title>,
             <#tracksChangeSet>,
@@ -36,10 +35,8 @@
         dcterms:title        "A software or product defect." ;
         dcterms:description  "Used by Quality Management tools to report defects in testing." ;
         oslc:property
-            <#action>,
             <#affectsPlanItem>,
             <#affectsRequirement>,
-            <#attachment>,
             <#closeDate>,
             <#contributor>,
             <#created>,
@@ -53,7 +50,7 @@
             <#relatedChangeRequest>,
             <#severity>,
             <#shortTitle>,
-            <#state>,
+            <#status>,
             <#subject>,
             <#title>,
             <#tracksChangeSet>,
@@ -64,10 +61,8 @@
         oslc:describes  oslc_cm:Enhancement ;
         dcterms:title   "A request for new functionality." ;
         oslc:property
-            <#action>,
             <#affectsPlanItem>,
             <#affectsRequirement>,
-            <#attachment>,
             <#closeDate>,
             <#contributor>,
             <#created>,
@@ -81,7 +76,7 @@
             <#priority>,
             <#relatedChangeRequest>,
             <#shortTitle>,
-            <#state>,
+            <#status>,
             <#subject>,
             <#title>,
             <#tracksChangeSet>,
@@ -93,10 +88,8 @@
         dcterms:title        "A request to make a changes and review the change." ;
         dcterms:description  "A review task can be used by Requirement Management tools to request and approve changes to requirements, or it might be used by Quality Management tools to review test plans and test cases." ;
         oslc:property
-            <#action>,
             <#affectsPlanItem>,
             <#affectsRequirement>,
-            <#attachment>,
             <#closeDate>,
             <#contributor>,
             <#created>,
@@ -109,7 +102,7 @@
             <#priority>,
             <#relatedChangeRequest>,
             <#shortTitle>,
-            <#state>,
+            <#status>,
             <#subject>,
             <#title>,
             <#tracksChangeSet>,
@@ -122,10 +115,8 @@
         dcterms:title        "An executable and trackable activity." ;
         dcterms:description  "Tasks can be used in many context. A Quality Management tool that creates tasks to write test plans and test cases is one example." ;
         oslc:property
-            <#action>,
             <#affectsPlanItem>,
             <#affectsRequirement>,
-            <#attachment>,
             <#closeDate>,
             <#contributor>,
             <#created>,
@@ -138,22 +129,12 @@
             <#priority>,
             <#relatedChangeRequest>,
             <#shortTitle>,
-            <#state>,
+            <#status>,
             <#subject>,
             <#title>,
             <#tracksChangeSet>,
             <#type>
         .
-
-# TODO: Will likely change to oslc:action
-<#action>  a                     oslc:Property ;
-        oslc:name                "action" ;
-        oslc:occurs              oslc:Zero-or-many ;
-        oslc:propertyDefinition  oslc_cm:action ;
-        oslc:range               oslc_cm:Action ;
-        oslc:valueType           oslc:AnyResource ;
-        oslc:representation      oslc:Either ;
-        dcterms:description      "An action to change the state of this change request."^^rdf:XMLLiteral .
 
 # TODO: Is oslc_cm:affectedByDefect an inverse of oslc_cm:affectsPlanItem? Should one be removed?
 <#affectedByDefect>  a           oslc:Property ;
@@ -185,21 +166,12 @@
         dcterms:description      "Change request affecting a Requirement. It is likely that the target resource will be an <code>oslc_rm:Requirement</code> but that is not necessarily the case."^^rdf:XMLLiteral ;
         dcterms:title            "Affects Requirement" .
 
-# TODO: Will likely change to oslc:attachment
-<#attachment>  a                 oslc:Property ;
-        oslc:name                "attachment" ;
-        oslc:occurs              oslc:Zero-or-many ;
-        oslc:propertyDefinition  oslc_cm:attachment ;
-        oslc:valueType           oslc:AnyResource ;
-        oslc:representation      oslc:Either ;
-        dcterms:description      "An attachment associated with this change request."^^rdf:XMLLiteral .
-
 <#closeDate>  a                  oslc:Property ;
         oslc:name                "closeDate" ;
         oslc:occurs              oslc:Zero-or-one ;
         oslc:propertyDefinition  oslc_cm:closeDate ;
         oslc:readOnly            true ;
-        oslc:valueType           <http://www.w3.org/2001/XMLSchema#dateTime> ;
+        oslc:valueType           xsd:dateTime ;
         dcterms:description      "The date at which no further activity or work is intended to be conducted."^^rdf:XMLLiteral .
 
 <#contributor>  a                oslc:Property ;
@@ -216,7 +188,7 @@
         oslc:occurs              oslc:Zero-or-one ;
         oslc:propertyDefinition  dcterms:created ;
         oslc:readOnly            true ;
-        oslc:valueType           <http://www.w3.org/2001/XMLSchema#dateTime> ;
+        oslc:valueType           xsd:dateTime ;
         dcterms:description      "Timestamp of resource creation (reference: Dublin Core)."^^rdf:XMLLiteral .
 
 <#creator>  a                    oslc:Property ;
@@ -249,7 +221,7 @@
         oslc:occurs              oslc:Exactly-one ;
         oslc:propertyDefinition  dcterms:identifier ;
         oslc:readOnly            true ;
-        oslc:valueType           <http://www.w3.org/2001/XMLSchema#string> ;
+        oslc:valueType           xsd:string ;
         dcterms:description      "A unique identifier for a resource. Assigned by the service provider when a resource is created. Not intended for end-user display."^^rdf:XMLLiteral .
 
 <#implementsRequirement>  a      oslc:Property ;
@@ -276,7 +248,7 @@
         oslc:occurs              oslc:Zero-or-one ;
         oslc:propertyDefinition  dcterms:modified ;
         oslc:readOnly            true ;
-        oslc:valueType           <http://www.w3.org/2001/XMLSchema#dateTime> ;
+        oslc:valueType           xsd:dateTime ;
         dcterms:description      "Timestamp of latest resource modification (reference: Dublin Core)."^^rdf:XMLLiteral .
 
 <#priority>  a                   oslc:Property ;
@@ -314,20 +286,19 @@
         dcterms:description      "Short name identifying a resource, often used as an abbreviated identifier for presentation to end-users. SHOULD include only content that is valid inside an XHTML &lt;span&gt; element."^^rdf:XMLLiteral ;
         dcterms:title            "Short title" .
 
-<#state>  a                      oslc:Property ;
-        oslc:name                "state" ;
-        oslc:occurs              oslc:Zero-or-many ;
-        oslc:propertyDefinition  oslc_cm:state ;
-        oslc:range               oslc_cm:State ;
-        oslc:representation      oslc:Reference ;
-        oslc:valueType           oslc:Resource ;
+<#status>  a                      oslc:Property ;
+        oslc:name                "status" ;
+        oslc:occurs              oslc:Zero-or-one ;
+        oslc:propertyDefinition  oslc_cm:status ;
+        oslc:range               oslc_cm:Status ;
+        oslc:valueType           xsd:string ;
         dcterms:description      "Used to indicate the status of the change request. This property is read-only, but can be changed using actions."^^rdf:XMLLiteral .
 
 <#subject>  a                    oslc:Property ;
         oslc:name                "subject" ;
         oslc:occurs              oslc:Zero-or-many ;
         oslc:propertyDefinition  dcterms:subject ;
-        oslc:valueType           <http://www.w3.org/2001/XMLSchema#string> ;
+        oslc:valueType           xsd:string ;
         dcterms:description      "Tag or keyword for a resource. Each occurrence of a dcterms:subject property denotes an additional tag for the resource."^^rdf:XMLLiteral .
 
 <#title>  a                      oslc:Property ;
@@ -343,8 +314,8 @@
         oslc:propertyDefinition  oslc_cm:tracksChangeSet ;
         oslc:representation      oslc:Reference ;
         oslc:valueType           oslc:Resource ;
-        dcterms:description      "Tracks SCM change set resource."^^rdf:XMLLiteral ;
-        dcterms:title            "Tracks ChangeSet" .
+        dcterms:description      "Tracks a resource that represents a set of changes on the resource."^^rdf:XMLLiteral ;
+        dcterms:title            "Tracks Change Set" .
 
 <#tracksRequirement>  a          oslc:Property ;
         oslc:name                "tracksRequirement" ;
@@ -358,7 +329,6 @@
 
 <#type>  a                       oslc:Property ;
         oslc:name                "type" ;
-# FIXME: Should this be one or many?
         oslc:occurs              oslc:Zero-or-many ;
         oslc:propertyDefinition  rdf:type ;
         oslc:representation      oslc:Reference ;
