@@ -200,7 +200,7 @@ oslc_config:matchOrder
 oslc_config:overrides
     a rdf:Property ;
     rdfs:isDefinedBy oslc_config: ;
-    rdfs:label "match" ;
+    rdfs:label "overrides" ;
     vs:term_status "testing" ;
     rdfs:comment "A relationship between configurations, reserved for future use." .
 
