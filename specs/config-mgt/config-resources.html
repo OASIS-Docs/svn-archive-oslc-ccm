@@ -393,7 +393,7 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
     If the contribution request service indicates an error, the global configuration provider MUST fail the update and MUST NOT make any change to the global configuration.
     If a proposed new or replacement contribution is accepted, the contribution request service MUST return a location header (?? TBD) with the URI of the contribution to be added to the
     global configuration (in place of the previous contribution if this is an update). This acceptable contribution MAY be different from the proposed one in the contribution request,
-    but any such replacement MUST select the same members and have the same contributions as the proposed contribution.</p>
+    but any such replacement, and the recursive set of all contributions to any such replacement, MUST select the same members as the proposed contribution and its contributions, if any.</p>
 </section>
 <section id='longoperations'>
   <h2>Long Operations</h2>
