@@ -79,6 +79,12 @@ oslc_config:Contribution
     rdfs:label "Contribution" ;
     rdfs:comment "A contribution represents the contribution of one configuration to another." .
 
+oslc_config:ContributionRequest
+    a rdfs:Class ;
+    rdfs:isDefinedBy oslc_config: ;
+    rdfs:label "ContributionRequest" ;
+    rdfs:comment "A request to add, update, or remove a contribution to a configuration." .
+
 oslc_config:PersonalConfiguration
     a rdfs:Class ;
     rdfs:isDefinedBy oslc_config: ;
@@ -184,6 +190,12 @@ oslc_config:contributionOrder
     rdfs:label "contributionOrder" ;
     rdfs:comment "The ordering value for a contribution." .
 
+oslc_config:contributionRequestService
+    a rdfs:Property ;
+    rdfs:isDefinedBy oslc_config: ;
+    rdfs:label "contributionRequestService" ;
+    rdfs:comment "The URI of a contribution validation service." .
+
 oslc_config:match
     a rdf:Property ;
     rdfs:isDefinedBy oslc_config: ;
@@ -204,12 +216,33 @@ oslc_config:overrides
     vs:term_status "testing" ;
     rdfs:comment "A relationship between configurations, reserved for future use." .
 
+oslc_config:parent
+    a rdf:Property ;
+    rdfs:isDefinedBy oslc_config: ;
+    rdfs:label "parent" ;
+    rdfs:range oslc_config:Configuration ;
+    rdfs:comment "A reference to the parent configuration of a contribution." .
+
 oslc_config:previousBaseline
     a rdf:Property ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "previousBaseline" ;
     rdfs:range oslc_config:Baseline ;
     rdfs:comment "For a stream or a baseline, a link to the most recent baseline of the same stream." .
+
+oslc_config:previousContribution
+    a rdf:Property ;
+    rdfs:isDefinedBy oslc_config: ;
+    rdfs:label "previousContribution" ;
+    rdfs:range oslc_config:Configuration ;
+    rdfs:comment "A reference identifying a previous contribution to a configuration." .
+
+oslc_config:proposedContribution
+    a rdf:Property ;
+    rdfs:isDefinedBy oslc_config: ;
+    rdfs:label "proposedContribution" ;
+    rdfs:range oslc_config:Configuration ;
+    rdfs:comment "A reference identifying a proposed contribution to a configuration." .
 
 oslc_config:selections
     a rdf:Property ;

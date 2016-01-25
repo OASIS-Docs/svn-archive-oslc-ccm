@@ -1,0 +1,92 @@
+@prefix dcterms:        <http://purl.org/dc/terms/> .
+@prefix foaf:           <http://xmlns.com/foaf/0.1/> .
+@prefix oslc:           <http://open-services.net/ns/core#> .
+@prefix oslc_auto:      <http://open-services.net/ns/auto#> .
+@prefix oslc_config:    <http://open-services.net/ns/config#> .
+@prefix rdf:            <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:           <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:            <http://www.w3.org/2001/XMLSchema#> .
+
+# ============================ Contribution Validation Request shape ============================
+
+<#ContributionRequest>
+    a                       oslc:ResourceShape ;
+    oslc:describes          oslc_config:ContributionRequest ;
+    dcterms:title           "The shape of request to the contribution vaidation service." ;
+    dcterms:description     """The shape of request to validate a new, replacement, or removed contribution to a global configuration."""^^rdf:XMLLiteral ;
+    oslc:property
+        <#type> ,
+        <#created> ,
+        <#creator> ,
+        <#parent> ,
+        <#previousContribution> ,
+        <#proposedContribution> .
+
+<#type>
+    a                        oslc:Property ;
+    oslc:name                "type" ;
+    oslc:propertyDefinition  rdf:type ;
+    oslc:occurs              oslc:Zero-or-many ;
+    oslc:representation      oslc:Reference ;
+    oslc:valueType           oslc:Resource ;
+    oslc:range               rdfs:Class ;
+    dcterms:description      """A resource type URI.
+Servers may infer a resource type of <code>oslc_config:ContributionRequest</code>,
+but there is no requirement for clients to materialize this triple in the RDF representation."""^^rdf:XMLLiteral .
+
+<#created>
+    a                        oslc:Property ;
+    oslc:name                "created" ;
+    oslc:propertyDefinition  dcterms:created ;
+    oslc:occurs              oslc:Zero-or-one ;
+    oslc:readOnly            true ;
+    oslc:valueType           xsd:dateTime ;
+    dcterms:description      """Timestamp of resource creation (reference: Dublin Core).
+    Each resource SHOULD have one instance of this property."""^^rdf:XMLLiteral .
+
+<#creator>
+    a                        oslc:Property ;
+    oslc:name                "creator" ;
+    oslc:propertyDefinition  dcterms:creator ;
+    oslc:occurs              oslc:Zero-or-one ;
+    oslc:readOnly            true ;
+    oslc:representation      oslc:Either ;
+    oslc:valueType           oslc:AnyResource ;
+    oslc:range               foaf:Person, foaf:Agent ;
+    dcterms:description      """Creator of resource (reference: Dublin Core).
+The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>, but could be any type."""^^rdf:XMLLiteral .
+
+<#parent>
+    a                        oslc:Property ;
+    oslc:name                "parent" ;
+    oslc:propertyDefinition  oslc_config:parent ;
+    oslc:occurs              oslc:Exactly-one ;
+    oslc:representation      oslc:Reference ;
+    oslc:valueType           oslc:Resource ;
+    oslc:range               oslc_config:Configuration ;
+    dcterms:description      """A reference to the global configuration to which the contribution change is proposed."""^^rdf:XMLLiteral .
+
+<#previousContribution>
+    a                        oslc:Property ;
+    oslc:name                "previousContribution" ;
+    oslc:propertyDefinition  oslc_config:previousContribution ;
+    oslc:occurs              oslc:Zero-or-one ;
+    oslc:representation      oslc:Reference ;
+    oslc:valueType           oslc:Resource ;
+    oslc:range               oslc_config:Configuration ;
+    dcterms:description      """The configuration and contributionOrder values of this resource identify the previous contribution;
+    the client MAY, but do not have to, use a reference to the actual Contribution resource in the parent.
+    If this property is missing, the proposal is to add the new contribution and not replace any existing contribution.
+    It is an error if this property is present, but does not match a current contribution to the given parent."""^^rdf:XMLLiteral .
+
+<#proposedContribution>
+    a                        oslc:Property ;
+    oslc:name                "proposedContribution" ;
+    oslc:propertyDefinition  oslc_config:proposedContribution ;
+    oslc:occurs              oslc:Zero-or-one ;
+    oslc:representation      oslc:Reference ;
+    oslc:valueType           oslc:Resource ;
+    oslc:range               oslc_config:Configuration ;
+    dcterms:description      """A reference to a resource containing the proposed configuration and contributionOrder of a new or replacement contribution.
+    If this is missing, the proposal is to remove the previous contribution.
+    It is an error if both the previousContribution and the proposedContribution properties are missing."""^^rdf:XMLLiteral .

@@ -75,6 +75,18 @@
 <section id="toc"></section>
 <section id='sotd'>Editor's working draft.</section>
 <hr />
+<section id='discovery'>
+  <h2>Service Discovery and Capabilities</h2>
+  <p>A configuration provider SHOULD implement ServiceProvider and Service resources as defined by
+    <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Service_Provider_Resources">OSLC Core 2.0</a>,
+    where an <code>oslc:domain</code> property has the value <code>http://open-services.net/ns/config#</code>.
+    A global configuration provider service resource, if provided, SHOULD include the property <code>oslc:usage</code>
+    with the value <code>http://open-services.net/ns/config#globalConfigurationService</code>.</p>
+  <p>Configuration providers MAY have constraints that govern whether or not a given configuration from that provider
+    is an acceptable contribution to a global configuration. A configuration provider that requires such constraints
+    to be checked MUST implement at least one ServiceProvider resource with a Service resource that has a property
+    <code>oslc_config:contributionRequest</code>: see <a href="#constraints">Contribution Constraints</a> for more information.</p>
+</section>
 <section id='componentcontainer'>
   <h2>Component Container</h2>
   <p>Configuration Management providers MUST provide a single <a href="http://www.w3.org/TR/ldp/#ldpc">Linked Data Platform Container (LDPC)</a> for all components in that provider.</p>
@@ -352,13 +364,36 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
     by not having any <code>oslc_config:accepts</code> property.
     A configuration may be marked as ineligible as any form of contribution (that is, it may only appear as a root in the configuration tree)
     by not having any <code>oslc_config:acceptedBy</code> property.</p>
-  <p>A stream with an <code>oslc_config:accepts</code> property with the value <code>oslc_config:Baseline</code> accepts only baselines in changes to its set of contributions. A server MAY use this to indicate a stream being used to stage the progressive construction of a baseline, where any initial stream contributions are gradually replaced by baselines as they become available.</p>
+  <p>A stream with an <code>oslc_config:accepts</code> property with the value <code>oslc_config:Baseline</code> accepts only baselines in changes to its set of contributions.
+    A server MAY use this to indicate a stream being used to stage the progressive construction of a baseline, where any initial stream contributions are gradually replaced by baselines as they become available.</p>
   <p>Since baselines are immutable, their contributions (if any) are immutable, derived from the streams from which those baselines were created,
     so the <code>oslc_config:accepts</code> property is not meaningful and may be omitted.</p>
   <p>Configuration providers may define their own types of configuration,
     and use those types in <code>oslc_config:acceptedBy</code> and <code>oslc_config:accepts</code> properties to define the allowed contributions.</p>
   <p>Servers MAY treat the <code>oslc_config:accepts</code> and <code>oslc_config:acceptedBy</code>
     as server-generated read-only properties, not modifiable by a client.</p>
+</section>
+<section id="constraints">
+  <h2>Contribution Constraints</h2>
+  <p>Configuration providers MAY have constraints that govern whether or not a given configuration from that provider is an acceptable contribution to a global configuration.
+    While the properties <code>oslc_config:accepts</code> and <code>oslc_config:acceptedBy</code> defined <a href="#matching_contribs">above</a> provide for constraints based on static types,
+    some providers need more dynamic checks based on the properties of the global configuration and the potential contribution, or need the ability to substitute a more appropriate contribution.
+    A configuration provider that requires such constraint validation MUST implement at least one ServiceProvider resource with a Service resource that has a property <code>oslc_config:contributionRequestService</code>,
+    whose value is the URI of a service to perform such checks.</p>
+  <p>When adding, replacing, or removing a contribution to a global configuration from a provider that declares this property in its Service resource,
+    the global configuration provider MUST invoke the contribution request service before making the change to the global configuration. To invoke the service,
+    the global configuration provider POSTs a ContributionRequest resource to the contribution request service URI.
+  <div title='Resource shape for ContributionRequest'
+    data-include='./contribution-validation-shape.ttl#ContributionRequest'
+    data-oninclude='shapeToSpec'
+    data-include-sync='true'
+    data-include-replace='true'
+    data-include-format='html'>
+  </div>
+    If the contribution request service indicates an error, the global configuration provider MUST fail the update and MUST NOT make any change to the global configuration.
+    If a proposed new or replacement contribution is accepted, the contribution request service MUST return a location header (?? TBD) with the URI of the contribution to be added to the
+    global configuration (in place of the previous contribution if this is an update). This acceptable contribution MAY be different from the proposed one in the contribution request,
+    but any such replacement MUST select the same members and have the same contributions as the proposed contribution.</p>
 </section>
 <section id='longoperations'>
   <h2>Long Operations</h2>
@@ -442,14 +477,6 @@ Link: &lt;#matches&gt; rel=&quot;http://open-services.net/ns/config#matches&quot
          oslc_selects :conceptResourceA-version15
       ] .
 </pre>
-</section>
-<section id='discovery'>
-  <h2>Service Discovery</h2>
-  <p>A configuration provider SHOULD implement ServiceProvider and Service resources as defined by
-    <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Service_Provider_Resources">OSLC Core 2.0</a>,
-    where an <code>oslc:domain</code> property has the value <code>http://open-services.net/ns/config#</code>.
-    A global configuration provider service resource, if provided, SHOULD include the property <code>oslc:usage</code>
-    with the value <code>http://open-services.net/ns/config#globalConfigurationService</code>.</p>
 </section>
 </body>
 </html>
