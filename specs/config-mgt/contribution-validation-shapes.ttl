@@ -12,8 +12,8 @@
 <#ContributionRequest>
     a                       oslc:ResourceShape ;
     oslc:describes          oslc_config:ContributionRequest ;
-    dcterms:title           "The shape of request to the contribution vaidation service." ;
-    dcterms:description     """The shape of request to validate a new, replacement, or removed contribution to a global configuration."""^^rdf:XMLLiteral ;
+    dcterms:title           "The shape of a request to the contribution vaidation service." ;
+    dcterms:description     """The shape of a request to validate a new, replacement, or removed contribution to a global configuration."""^^rdf:XMLLiteral ;
     oslc:property
         <#type> ,
         <#created> ,
