@@ -75,7 +75,7 @@ The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>
     oslc:valueType           oslc:Resource ;
     oslc:range               oslc_config:Configuration ;
     dcterms:description      """The configuration and contributionOrder values of this resource identify the previous contribution;
-    the client MAY, but do not have to, use a reference to the actual Contribution resource in the parent.
+    the client MAY, but does not have to, use a reference to the actual Contribution resource in the parent.
     If this property is missing, the proposal is to add the new contribution and not replace any existing contribution.
     It is an error if this property is present, but does not match a current contribution to the given parent."""^^rdf:XMLLiteral .
 
