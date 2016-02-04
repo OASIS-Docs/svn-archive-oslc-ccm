@@ -7,7 +7,7 @@
 
 <#ChangeRequest>  a     oslc:ResourceShape ;
         oslc:describes  oslc_cm:ChangeRequest ;
-        dcterms:title   "A general type for a records in a Change Management system that aren't defects, enhancements, or tasks." ;
+        dcterms:title   "A general type for records in a Change Management." ;
         oslc:property
             <#affectsPlanItem>,
             <#affectsRequirement>,
@@ -33,7 +33,7 @@
 <#Defect>  a                 oslc:ResourceShape ;
         oslc:describes       oslc_cm:Defect ;
         dcterms:title        "A software or product defect." ;
-        dcterms:description  "Used by Quality Management tools to report defects in testing." ;
+        dcterms:description  "Used to report defects in testing." ;
         oslc:property
             <#affectsPlanItem>,
             <#affectsRequirement>,
@@ -86,7 +86,7 @@
 <#ReviewTask>  a             oslc:ResourceShape ;
         oslc:describes       oslc_cm:ReviewTask ;
         dcterms:title        "A request to make a changes and review the change." ;
-        dcterms:description  "A review task can be used by Requirement Management tools to request and approve changes to requirements, or it might be used by Quality Management tools to review test plans and test cases." ;
+        dcterms:description  "A review task can be used to request and approve changes to requirements, test plans, test cases or other resources." ;
         oslc:property
             <#affectsPlanItem>,
             <#affectsRequirement>,
@@ -113,7 +113,7 @@
 <#Task>  a                   oslc:ResourceShape ;
         oslc:describes       oslc_cm:Task ;
         dcterms:title        "An executable and trackable activity." ;
-        dcterms:description  "Tasks can be used in many context. A Quality Management tool that creates tasks to write test plans and test cases is one example." ;
+        dcterms:description  "Used to track assigned work that to be completed within a certain time." ;
         oslc:property
             <#affectsPlanItem>,
             <#affectsRequirement>,
@@ -136,7 +136,6 @@
             <#type>
         .
 
-# TODO: Is oslc_cm:affectedByDefect an inverse of oslc_cm:affectsPlanItem? Should one be removed?
 <#affectedByDefect>  a           oslc:Property ;
         oslc:name                "affectedByDefect" ;
         oslc:occurs              oslc:Zero-or-many ;
@@ -333,4 +332,4 @@
         oslc:propertyDefinition  rdf:type ;
         oslc:representation      oslc:Reference ;
         oslc:valueType           oslc:Resource ;
-        dcterms:description      "The resource type URIs."^^rdf:XMLLiteral .
+        dcterms:description      "The resource type URIs, at least one of which should be oslc_cm:ChangeRequest."^^rdf:XMLLiteral .
