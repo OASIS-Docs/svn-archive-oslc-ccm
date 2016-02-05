@@ -72,7 +72,7 @@ oslc_cm:priority
   a rdf:Property ;
   rdfs:isDefinedBy oslc_cm: ;
   rdfs:label "priority" ;
-  rdfs:comment """Used to indicate the relative importance of ChangeRequests. 
+  rdfs:comment """Used to indicate the relative importance of ChangeRequests.
             It is likely that the target resource will be an
             oslc_cm:Priority.""" .
 
@@ -168,7 +168,7 @@ oslc_cm:relatedTestCase
   rdfs:isDefinedBy oslc_cm: ;
   vs:term_status "archaic" ;
   rdfs:label "relatedTestCase" ;
-  rdfs:comment """Related a test case resource. It is likely that the
+  rdfs:comment """Related test case resource. It is likely that the
             target resource will be an oslc_qm:TestCase.""" .
 
 oslc_cm:relatedTestPlan
@@ -231,7 +231,7 @@ oslc_cm:closed
   rdfs:isDefinedBy oslc_cm: ;
   rdfs:label "closed" ;
   rdfs:comment "Whether or not the Change Request is completely done, no further fixes or fix verification is needed." .
-  
+
 oslc_cm:inprogress
   a oslc_cm:Status ;
   rdfs:isDefinedBy oslc_cm: ;
@@ -276,25 +276,25 @@ oslc_cm:High
   rdfs:isDefinedBy oslc_cm: ;
   rdfs:label "High" ;
   rdfs:comment "Highest priority, action on the change request highly recommended." .
-  
+
 oslc_cm:Medium
   a oslc_cm:Priority ;
   rdfs:isDefinedBy oslc_cm: ;
   rdfs:label "Medium" ;
   rdfs:comment "Acting on the change request can wait, but not forever." .
-  
+
 oslc_cm:Low
   a oslc_cm:Priority ;
   rdfs:isDefinedBy oslc_cm: ;
   rdfs:label "Low" ;
   rdfs:comment "Action on the change request can be safely deferred." .
-  
+
 oslc_cm:PriorityUnassigned
   a oslc_cm:Priority ;
   rdfs:isDefinedBy oslc_cm: ;
   rdfs:label "PriorityUnassigned" ;
   rdfs:comment "The priority of the change request is intentionally not set." .
-  
+
 
 
 # Severity allowed values
@@ -310,35 +310,35 @@ oslc_cm:Blocker
   rdfs:isDefinedBy oslc_cm: ;
   rdfs:label "Blocker" ;
   rdfs:comment "Severe problem. No workaround. Blocks development, test, or usage." .
-  
+
 oslc_cm:Critical
   a oslc_cm:Severity ;
   rdfs:isDefinedBy oslc_cm: ;
   rdfs:label "Critical" ;
   rdfs:comment "Severe problem. No workaround." .
-  
+
 oslc_cm:Major
   a oslc_cm:Severity ;
   rdfs:isDefinedBy oslc_cm: ;
   rdfs:label "Major" ;
   rdfs:comment "Prevents function from being used. There is a workaround." .
-  
+
 oslc_cm:Normal
   a oslc_cm:Severity ;
   rdfs:isDefinedBy oslc_cm: ;
   rdfs:label "Normal" ;
   rdfs:comment "Affects non-critical functionality. There is a workaround." .
-  
+
 oslc_cm:Minor
   a oslc_cm:Severity ;
   rdfs:isDefinedBy oslc_cm: ;
   rdfs:label "Minor" ;
   rdfs:comment "Minimal impact." .
-  
+
 oslc_cm:SeverityUnassigned
   a oslc_cm:Severity ;
   rdfs:isDefinedBy oslc_cm: ;
   rdfs:label "SeverityUnassigned" ;
   rdfs:comment "The severity of the change request is intentionally not set." .
-  
+
 
