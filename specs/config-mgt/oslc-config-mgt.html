@@ -277,7 +277,7 @@
       Using the concept resource URI as the subject of RDF statements is more consistent with the handling of non-versioned resources;
       using the versioned resource URI as the subject of RDF statements requires more client knowledge of versioning.</p>
     <p>Since different versions reflecting different states of the concept resource may return conflicting RDF statements about the same subject,
-      it is important for clients handling multiple versions (multiple configurations) to keep track of the relevant versions; this may be done using RDF named graphs.</p>
+      it is important for clients handling multiple versions (multiple configurations) to keep track of the relevant versions; this can be done using RDF named graphs.</p>
     <p>As an example, <code>GET http://example.com/conceptResourceA</code> in one configuration context might return:</p>
     <pre class='example'>:conceptResourceA-version23
     a oslc_config:VersionResource ;
