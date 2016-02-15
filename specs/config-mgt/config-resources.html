@@ -194,7 +194,7 @@
   <p>When a new component is created by POSTing to the Component Container, an empty baseline for that component MUST be created automatically,
     and added to the <code>oslc_config:configurations</code> container for that component.
     The empty baseline has no contributions, no selections, and no branch.</p>
-  <p>A new stream may be created by POSTing to the <code>oslc_config:streams</code> container for a baseline.
+  <p>A new stream is created by POSTing to the <code>oslc_config:streams</code> container for a baseline.
     By default, the new stream inherits (MUST copy) the component, contributions, and selections of the baseline,
     but does not inherit (MUST NOT copy) the branch property.
     Other properties MAY be inherited (copied) from the baseline, or MAY be set to server defaults.
@@ -218,7 +218,12 @@
     and SHOULD set the <code>prov:wasDerivedFrom</code> property of the new stream,
     to reference the baseline owning the <code>oslc_config:streams</code> container.</p>
   <p>A new baseline of a stream is created by POSTing to the <code>oslc_config:baselines</code> container for that stream.
-    The new baseline inherits (MUST copy) the following properties of the stream:</p>
+    If the server determines that a suitable baseline already exists, the server MAY return a 303 with a Location header
+    referring to that existing baseline; for an existing baseline to be suitable it MUST be for the same component,
+    MUST have the same <code>oslc_config:branch</code> value, if any, MUST select the same version resources,
+    each contribution MUST be a suitable baseline for the corresponding stream contribution,
+    and there must be no additional or missing contributions.</p>
+  <p>Where a new baseline is created, that new baseline inherits (MUST copy) the following properties of the stream:</p>
   <ul>
     <li><code>oslc_config:branch</code></li>
     <li><code>oslc_config:component</code></li>
@@ -341,21 +346,21 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
   <p>A configuration is marked as a global configuration by adding an <code>oslc_config:accepts</code> property with the value <code>oslc_config:Configuration</code>.
     Any configuration that is suitable to be a contribution to a global configuration (including global configurations themselves)
     MUST have an <code>oslc_config:acceptedBy</code> property with the value <code>oslc_config:Configuration</code>.
-    A stream may be marked as not accepting any kind of contribution (that is, it may only appear as a leaf in the configuration tree)
+    A stream is marked as not accepting any kind of contribution (that is, it may only appear as a leaf in the configuration tree)
     by not having any <code>oslc_config:accepts</code> property.
-    A configuration may be marked as ineligible as any form of contribution (that is, it may only appear as a root in the configuration tree)
+    A configuration is marked as ineligible as any form of contribution (that is, it may only appear as a root in the configuration tree)
     by not having any <code>oslc_config:acceptedBy</code> property.</p>
   <p>A stream with an <code>oslc_config:accepts</code> property with the value <code>oslc_config:Baseline</code> accepts only baselines in changes to its set of contributions. A server MAY use this to indicate a stream being used to stage the progressive construction of a baseline, where any initial stream contributions are gradually replaced by baselines as they become available.</p>
   <p>Since baselines are immutable, their contributions (if any) are immutable, derived from the streams from which those baselines were created,
     so the <code>oslc_config:accepts</code> property is not meaningful and may be omitted.</p>
-  <p>Configuration providers may define their own types of configuration,
+  <p>Configuration providers MAY define their own types of configuration,
     and use those types in <code>oslc_config:acceptedBy</code> and <code>oslc_config:accepts</code> properties to define the allowed contributions.</p>
   <p>Servers MAY treat the <code>oslc_config:accepts</code> and <code>oslc_config:acceptedBy</code>
     as server-generated read-only properties, not modifiable by a client.</p>
 </section>
 <section id='longoperations'>
   <h2>Long Operations</h2>
-  <p>Some operations (for example, creating a baseline from a large hierarchy of streams) may take a long time to complete.
+  <p>Some operations (for example, creating a baseline from a large hierarchy of streams) can take a long time to complete.
     Servers MAY use the standard HTTP response 202 Request Accepted to indicate that a request has been accepted, but may not yet be complete.
     The content and location header of this 202 response MUST be that of an <code>oslc_config:Activity</code> resource, indicating the progress
     or result of that activity. Clients SHOULD poll the Activity resource periodically until the state indicates it has finished.</p>
@@ -388,7 +393,7 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
     including returning a 404 error if there is no selection for the given resource in the first configuration with a matching component.
     A configuration provider MAY also support the ability to return an ordered list of matching configurations and the versions selected (if any).</p>
   <p>A client MAY request a search type using a <code>Prefer</code> header. To request the default first-match search,
-    a client may omit the <code>Prefer</code> header, or include a header:</p>
+    a client omits the <code>Prefer</code> header, or includes a header:</p>
   <pre class="example">Prefer: return=representation; include=&quot;http://open-services.net/ns/config#firstMatch&quot;</pre>
   <p>To request a full search and a list of matches, the client includes a header:</p>
   <pre class="example">Prefer: return=representation; include=&quot;http://open-services.net/ns/config#allMatches&quot;</pre>
