@@ -212,7 +212,7 @@
     <dt><dfn>Baseline</dfn></dt>
     <dd>An immutable configuration of one or more components that corresponds to some meaningful state of its resources.
       The set of configuration items in a baseline cannot be changed; the state of each of those items cannot be changed.
-      Some of the metadata on the baseline itself may be changed, such as tags, comments, etc.
+      Some of the metadata on the baseline itself can be changed, such as tags, comments, etc.
       Baselines are useful for recording deliverables, enabling a team to work with a known configuration, or as an initial state for some new stream of work.</dd>
     <dt><dfn>Branch</dfn></dt>
     <dd>(<em>verb</em>) to create a configuration for parallel or insulated development.<br />
@@ -224,7 +224,7 @@
     <dt><dfn>Configuration</dfn></dt>
     <dd>A configuration identifies a set of versions of resources in a component.
       Configurations commonly identify exactly one version of each resource in a component.
-      Configurations may also aggregate other configurations ('contributions'),
+      Configurations can also aggregate other configurations ('contributions'),
       identifying further sets of versions of resources in other components, thus assembling a shared context across multiple components.</dd>
     <dt><dfn>Container</dfn></dt>
     <dd>A <a href="http://www.w3.org/TR/ldp/#ldpc">Linked Data Platform Container</a>, often abbreviated to <em><strong>LDPC</strong></em>.</dd>
@@ -242,11 +242,11 @@
       such as an edited version of a source file, or a modified requirement.</dd>
     <dt><dfn>Stream</dfn></dt>
     <dd>A modifiable configuration of resources. For example, team members deliver to a stream when they want to make their changes visible to other team members.
-      In many systems, changes to versioned resources may only be made in a stream.</dd>
+      In many systems, changes to versioned resources can only be made in a stream.</dd>
     <dt><dfn>Tag</dfn></dt>
     <dd>A short string used to find, mark, qualify, or indentify some resource.
-      Resources may have multiple tags.
-      Tags may be used to indicate the intended purpose of a resource, or to flag it for some intention.</dd>
+      Resources can have multiple tags.
+      Tags can be used to indicate the intended purpose of a resource, or to flag it for some intention.</dd>
     <dt><dfn>Variant</dfn></dt>
     <dd>This term is not used formally by the specifications, but informally it may refer to a version of a resource that is identified by
       a specific set of characteristics that distinguish it from other versions of that resource,
@@ -265,10 +265,10 @@
       Except in a few technical and specialized scenarios, URLs of concept resources are used throughout the system.
       &ldquo;Entities&rdquo; are addressed in HTTP messages via their concept resource URLs.
       Links are typically established using the URL of a concept resource.</p>
-    <p>The state (including the properties) of a concept resource may vary over time, or for other reasons.
+    <p>The state (including the properties) of a concept resource can vary over time, or for other reasons.
       A <strong><em>versioned resource</em></strong> is a concept resource that keeps track of different states; one state of a concept resource.
       a <strong><em>version resource</em></strong> one specific state of a versioned resource.
-      Not every past state is necessarily kept. A server may elide or discard states.</p>
+      Not every past state is necessarily kept. A server may elide or discard states that are no longer referenced.</p>
     <p>Not all resource types need be versioned - for example, OSLC change requests are typically not versioned. OSLC configurations and components need not be versioned.</p>
     <p>For a versioned resource, a GET on the URI of a concept resource resolves that URI to an appropriate state of (version of) that concept resource
       for the appropriate configuration context (see later).
@@ -330,7 +330,7 @@
     <h3>Configuration context</h3>
     <p>Since concept resource URIs for versioned resources do not inherently identify a specific version of that resource,
       a client needs to provide a configuration context within which the concept resource is resolved to a specific version. </p>
-    <p>A client may request a specific configuration context in one of two ways:</p>
+    <p>A client requests a specific configuration context in one of two ways:</p>
     <ul>
       <li>When performing a GET on a concept URI, add an <code>Configuration-Context</code> header, passing the URI of a configuration resource as the value:
         <pre class='example'>GET /resources/conceptResourceA HTTP/1.1
@@ -340,8 +340,8 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
         <pre class='example'>GET /resources/conceptResourceA?oslc_config.context=%3Chttp%3A//example.com/configurations/myConfiguration1%3E HTTP/1.1</pre>
       </li>
     </ul>
-    <p>If a configuration context is not provided, the server may provide a default configuration, or the request may fail.
-      A default configuration context may be established by the user and the system in an appropriate manner -
+    <p>If a configuration context is not provided, the server MAY provide a default configuration, or the request MAY fail.
+      A default configuration context MAY be established by the user and the system in an appropriate manner -
       possibly stored in a preference, picked up from an initial resource, selected from a dialog, etc.</p>
     <p>While navigating between resources, resources or links of certain types may indicate that a different context is to be used when following links from that resource.
       Any such semantics should be defined by the specifications for such resource and link types; none are defined by this specification.</p>

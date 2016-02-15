@@ -53,7 +53,7 @@ oslc_config:Configuration
     a rdfs:Class ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "Configuration" ;
-    rdfs:comment "A configuration identifies a set of versions of resources in a component. Configurations commonly identify exactly one version of each resource in a component. Configurations may also assemble other configurations into a shared context across multiple components." .
+    rdfs:comment "A configuration identifies a set of versions of resources in a component. Configurations commonly identify exactly one version of each resource in a component. Configurations can also assemble other configurations into a shared context across multiple components." .
 
 oslc_config:ConfigurationMatches
     a rdfs:Class ;
@@ -84,7 +84,7 @@ oslc_config:Stream
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "Stream" ;
     rdfs:subClassOf oslc_config:Configuration ;
-    rdfs:comment "A mutable configuration. Contributions to this configuration may be streams or baselines." .
+    rdfs:comment "A mutable configuration. Contributions to this configuration can be streams or baselines." .
 
 oslc_config:VersionResource
     a rdfs:Class ;

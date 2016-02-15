@@ -153,7 +153,7 @@ SHOULD include only content that is valid and suitable inside an XHTML <code>&lt
     dcterms:description      """The URI of a Resource Shape that describes the possible properties, occurrence, value types, allowed values and labels.
 This shape information is useful in displaying the subject resource as well as guiding clients in performing modifications.
 Instance shapes may be specific to the authenticated user associated with the request that retrieved the resource,
-the current state of the resource and other factors and thus should not be cached."""^^rdf:XMLLiteral .
+the current state of the resource and other factors and thus SHOULD NOT be cached."""^^rdf:XMLLiteral .
 
 <#modified>
     a                        oslc:Property ;
@@ -187,8 +187,8 @@ The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>
     oslc:range               oslc:ServiceProvider ;
     oslc:readOnly            true ;
     dcterms:description      """A link to the resource's OSLC Service Provider.
-There may be cases when the subject resource is available from a service provider that implements multiple domain specifications,
-which could result in multiple values for this property."""^^rdf:XMLLiteral .
+If the subject resource is available from a service provider that implements multiple domain specifications,
+there can be multiple values for this property."""^^rdf:XMLLiteral .
 
 <#shortId>
     a                        oslc:Property ;
@@ -292,9 +292,9 @@ The title of a baseline SHOULD be modifiable."""^^rdf:XMLLiteral .
     oslc:valueType           oslc:Resource ;
     oslc:range               rdfs:Class ;
     dcterms:description      """A resource type URI. A baseline MUST have at least the resource type <code>oslc_config:Baseline</code>.
-Clients may infer a resource type of <code>oslc_config:Configuration</code>,
+Clients can infer a resource type of <code>oslc_config:Configuration</code>,
 but there is no requirement for servers to materialize this triple in the RDF representation.
-Other types may be added, including types that are used in <code>oslc_config:accepts</code> and <code>oslc_config:acceptedBy</code> properties
+Other types MAY be added, including types that are used in <code>oslc_config:accepts</code> and <code>oslc_config:acceptedBy</code> properties
 to define which <a href="oslc-config-mgt.html#matching_contribs">matching configurations</a> may be added as contributions to this configuration,
 or to which this configuration may be added as a contribution. Providers MAY treat this property as read-only."""^^rdf:XMLLiteral .
 
@@ -308,7 +308,7 @@ or to which this configuration may be added as a contribution. Providers MAY tre
     oslc:range               rdfs:Class ;
     oslc:valueType           oslc:Resource ;
     dcterms:description      """A type of configuration that <a href="oslc-config-mgt.html#matching_contribs">accepts</a> this configuration as a contribution.
-A configuration with no value for this predicate may not be used as a contribution to any other configuration -
+A configuration with no value for this predicate MUST NOT be used as a contribution to any other configuration -
 that is, it can only be a root of a configuration hierarchy
 (or a stand-alone configuration if there is also no value for <code>oslc_config:accepts</code>). Such configurations should be rare."""^^rdf:XMLLiteral .
 
@@ -322,7 +322,7 @@ that is, it can only be a root of a configuration hierarchy
     oslc:valueType           oslc:Resource ;
     oslc:range               oslc_config:Configuration ;
     dcterms:description      """Indicates the stream of which this is a baseline.
-Note that the referenced resource might no longer exist (streams are mutable so may be deleted),
+Note that the referenced resource might no longer exist (streams are mutable so can be deleted),
 but this property remains valuable to relate all baselines of the same stream."""^^rdf:XMLLiteral .
 
 <#bbranch>
@@ -409,7 +409,7 @@ there MUST be only one Contribution resource for a given contributed baseline.""
     dcterms:description      """A contribution to this configuration.
 The set of resource versions identified by this configuration includes the set determined by the
 <code>oslc_config:selections</code> resource, and each of the sets of resource versions identified by the contributed configurations.
-A user may request an update to a configuration to change the set of contributions;
+A user can request an update to a configuration to change the set of contributions;
 servers MUST deny such requests if any added contributions do not <a href="oslc-config-mgt.html#matching_contribs">match</a> this configuration.
 The target MUST be of type <code>oslc_config:Contribution</code>.
 Contribution resources MUST be returned inline with the configuration resource.
@@ -508,9 +508,9 @@ but the container referenced by the property is not."""^^rdf:XMLLiteral .
     oslc:valueType           oslc:Resource ;
     oslc:range               rdfs:Class ;
     dcterms:description      """A resource type URI. A stream MUST have at least the resource type <code>oslc_config:Stream</code>.
-Clients may infer a resource type of <code>oslc_config:Configuration</code>,
+Clients can infer a resource type of <code>oslc_config:Configuration</code>,
 but there is no requirement for servers to materialize this triple in the RDF representation.
-Other types may be added, including types that are used in <code>oslc_config:accepts</code> and <code>oslc_config:acceptedBy</code> properties
+Other types MAY be added, including types that are used in <code>oslc_config:accepts</code> and <code>oslc_config:acceptedBy</code> properties
 to define which <a href="oslc-config-mgt.html#matching_contribs">matching configurations</a> may be added as contributions to this configuration,
 or to which this configuration may be added as a contribution. Providers MAY treat this property as read-only."""^^rdf:XMLLiteral .
 
@@ -556,7 +556,7 @@ but the container referenced by the property is not."""^^rdf:XMLLiteral .
     oslc:valueType           oslc:Resource ;
     oslc:range               oslc_config:Configuration ;
     dcterms:description      """A stream or baseline from which this stream was first copied.
-This property may be absent for streams created as new empty streams.
+This property can be absent for streams created as new empty streams.
 Multiple instances of this property imply the stream was initially formed from a merge from one or more baselines.
 The property is undefined for baselines; it MAY be absent, or it MAY have the same value as <code>oslc_config:baselineOfStream</code>.
 Providers SHOULD treat this property as read-only after intial creation."""^^rdf:XMLLiteral .
@@ -598,7 +598,7 @@ If the property is absent, no baseline of this stream has been taken."""^^rdf:XM
     oslc:valueType           oslc:Resource ;
     oslc:range               rdfs:Class ;
     dcterms:description      """A resource type URI.
-Clients may infer a resource type of <code>oslc_config:Contribution</code>,
+Clients can infer a resource type of <code>oslc_config:Contribution</code>,
 but there is no requirement for servers to materialize this triple in the RDF representation."""^^rdf:XMLLiteral .
 
 <#configuration>
@@ -648,7 +648,7 @@ This property is read-only for contributions to a baseline, and modifiable for c
     oslc:valueType           oslc:Resource ;
     oslc:range               rdfs:Class ;
     dcterms:description      """A resource type URI.
-Clients may infer a resource type of <code>oslc_config:Selections</code>,
+Clients can infer a resource type of <code>oslc_config:Selections</code>,
 but there is no requirement for servers to materialize this triple in the RDF representation.
 This property is read-only for selections of a baseline, and modifiable for selections of a stream."""^^rdf:XMLLiteral .
 
