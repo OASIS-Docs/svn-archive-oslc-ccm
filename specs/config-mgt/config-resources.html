@@ -75,6 +75,14 @@
 <section id="toc"></section>
 <section id='sotd'>Editor's working draft.</section>
 <hr />
+<section id='discovery'>
+  <h2>Service Discovery</h2>
+  <p>A configuration provider SHOULD implement ServiceProvider and Service resources as defined by
+    <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Service_Provider_Resources">OSLC Core 2.0</a>,
+    where an <code>oslc:domain</code> property has the value <code>http://open-services.net/ns/config#</code>.
+    A global configuration provider service resource, if provided, SHOULD include the property <code>oslc:usage</code>
+    with the value <code>http://open-services.net/ns/config#globalConfigurationService</code>.</p>
+</section>
 <section id='componentcontainer'>
   <h2>Component Container</h2>
   <p>Configuration Management providers MUST provide a single <a href="http://www.w3.org/TR/ldp/#ldpc">Linked Data Platform Container (LDPC)</a> for all components in that provider.</p>
@@ -440,14 +448,6 @@ Link: &lt;#matches&gt; rel=&quot;http://open-services.net/ns/config#matches&quot
          oslc_selects :conceptResourceA-version15
       ] .
 </pre>
-</section>
-<section id='discovery'>
-  <h2>Service Discovery</h2>
-  <p>A configuration provider SHOULD implement ServiceProvider and Service resources as defined by
-    <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Service_Provider_Resources">OSLC Core 2.0</a>,
-    where an <code>oslc:domain</code> property has the value <code>http://open-services.net/ns/config#</code>.
-    A global configuration provider service resource, if provided, SHOULD include the property <code>oslc:usage</code>
-    with the value <code>http://open-services.net/ns/config#globalConfigurationService</code>.</p>
 </section>
 </body>
 </html>
