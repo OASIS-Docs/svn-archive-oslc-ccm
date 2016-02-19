@@ -24,6 +24,7 @@
 
         <#committed> ,
         <#committer> ,
+        <#component> ,
         <#contributor> ,
         <#created> ,
         <#creator> ,
@@ -94,8 +95,19 @@ Other types for the concept resource of which this is a version SHOULD use the c
     oslc:valueType           oslc:AnyResource ;
     oslc:range               foaf:Person, foaf:Agent ;
     oslc:readOnly            true ;
-    dcterms:description      """The entity that checked in this version.
-The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>, but could be any type."""^^rdf:XMLLiteral .
+    dcterms:description      """The entity that checked in this version."""^^rdf:XMLLiteral .
+
+<#component>
+    a                        oslc:Property ;
+    oslc:name                "component" ;
+    oslc:propertyDefinition  oslc_config:component ;
+    oslc:occurs              oslc:Zero-or-many ;
+    oslc:representation      oslc:Reference ;
+    oslc:valueType           oslc:Resource ;
+    oslc:range               oslc_config:Component ;
+    dcterms:description      """The component to which this version belongs.
+Configuration Management provider SHOULD indicate the owning component for each version resource using either this property,
+or using the membership relationship from the component LDPC."""^^rdf:XMLLiteral .
 
 <#contributor>
     a                        oslc:Property ;
