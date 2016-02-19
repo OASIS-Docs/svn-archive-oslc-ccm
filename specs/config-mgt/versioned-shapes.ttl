@@ -117,8 +117,7 @@ or using the membership relationship from the component LDPC."""^^rdf:XMLLiteral
     oslc:representation      oslc:Either ;
     oslc:valueType           oslc:AnyResource ;
     oslc:range               foaf:Person, foaf:Agent ;
-    dcterms:description      """Contributor or contributors to resource (reference: Dublin Core).
-The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>, but could be any type."""^^rdf:XMLLiteral .
+    dcterms:description      """Contributor or contributors to resource."""^^rdf:XMLLiteral .
 
 <#created>
     a                        oslc:Property ;
@@ -127,8 +126,7 @@ The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>
     oslc:propertyDefinition  dcterms:created ;
     oslc:valueType           xsd:dateTime ;
     oslc:readOnly            true ;
-    dcterms:description      """Timestamp of resource creation (reference: Dublin Core).
-    Each resource SHOULD have one instance of this property."""^^rdf:XMLLiteral .
+    dcterms:description      """Timestamp of resource creation. Each resource SHOULD have one instance of this property."""^^rdf:XMLLiteral .
 
 <#creator>
     a                        oslc:Property ;
@@ -139,8 +137,7 @@ The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>
     oslc:valueType           oslc:AnyResource ;
     oslc:range               foaf:Person, foaf:Agent ;
     oslc:readOnly            true ;
-    dcterms:description      """Creator or creators of resource (reference: Dublin Core).
-The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>, but could be any type."""^^rdf:XMLLiteral .
+    dcterms:description      """Creator or creators of resource."""^^rdf:XMLLiteral .
 
 <#description>
     a                        oslc:Property ;
@@ -148,7 +145,7 @@ The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>
     oslc:occurs              oslc:Zero-or-one ;
     oslc:propertyDefinition  dcterms:description ;
     oslc:valueType           rdf:XMLLiteral ;
-    dcterms:description      """Descriptive text (reference: Dublin Core) about resource represented as rich text in XHTML content.
+    dcterms:description      """Descriptive text about resource represented as rich text in XHTML content.
 SHOULD include only content that is valid and suitable inside an XHTML <code>&lt;div&gt;</code> element."""^^rdf:XMLLiteral .
 
 <#identifier>
@@ -181,8 +178,8 @@ the current state of the resource and other factors and thus SHOULD NOT be cache
     oslc:propertyDefinition  dcterms:modified ;
     oslc:valueType           xsd:dateTime ;
     oslc:readOnly            true ;
-    dcterms:description      """Timestamp of latest resource modification (reference: Dublin Core).
-    Each resource SHOULD have one instance of this property."""^^rdf:XMLLiteral .
+    dcterms:description      """Timestamp of latest resource modification.
+Each resource SHOULD have one instance of this property."""^^rdf:XMLLiteral .
 
 <#modifiedBy>
     a                        oslc:Property ;
@@ -193,8 +190,7 @@ the current state of the resource and other factors and thus SHOULD NOT be cache
     oslc:valueType           oslc:AnyResource ;
     oslc:range               foaf:Person, foaf:Agent ;
     oslc:readOnly            true ;
-    dcterms:description      """The entity that most recently modified the subject resource.
-The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>, but could be any type."""^^rdf:XMLLiteral .
+    dcterms:description      """The entity that most recently modified the subject resource."""^^rdf:XMLLiteral .
 
 <#serviceProvider>
     a                        oslc:Property ;
@@ -215,7 +211,7 @@ there can be multiple values for this property."""^^rdf:XMLLiteral .
     oslc:occurs              oslc:Zero-or-one ;
     oslc:propertyDefinition  oslc:shortId ;
     oslc:valueType           xsd:string ;
-    dcterms:description      "A shorter and human-readable form of <code>dcterms:identifier</code> for the resource, such as a number."^^rdf:XMLLiteral .
+    dcterms:description      "A short and human-readable identifier for the resource, such as a number."^^rdf:XMLLiteral .
 
 <#shortTitle>
     a                        oslc:Property ;
@@ -242,7 +238,7 @@ Tags on versioned resources SHOULD be modifiable even if the resource is otherwi
     oslc:occurs              oslc:Zero-or-one ;
     oslc:propertyDefinition  dcterms:title ;
     oslc:valueType           rdf:XMLLiteral ;
-    dcterms:description      """Title (reference: Dublin Core) of the resource represented as rich text in XHTML content."""^^rdf:XMLLiteral .
+    dcterms:description      """Title of the resource represented as rich text in XHTML content."""^^rdf:XMLLiteral .
 
 <#versionId>
     a                        oslc:Property ;
