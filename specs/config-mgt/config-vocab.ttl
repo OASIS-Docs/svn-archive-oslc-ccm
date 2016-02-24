@@ -47,7 +47,7 @@ oslc_config:ChangeSet
     a rdfs:Class ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "ChangeSet" ;
-    rdfs:comment "A change set configuration represents a set of changes to some other configuration." .
+    rdfs:comment "<p class='red'>A change set configuration represents a set of changes (including additions and removals) to some other configuration.</p>" .
 
 oslc_config:Component
     a rdfs:Class ;
@@ -97,6 +97,18 @@ oslc_config:Selections
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "Selections" ;
     rdfs:comment "A resource listing the version resources selected by a configuration." .
+
+oslc_config:Removals
+    a rdfs:Class ;
+    rdfs:isDefinedBy oslc_config: ;
+    rdfs:label "Removals" ;
+    rdfs:comment "<p class='red'>For a change set, the selections to be removed from an overridden configuration.</p>" .
+
+oslc_config:RemoveAll
+    a rdfs:Class ;
+    rdfs:isDefinedBy oslc_config: ;
+    rdfs:label "RemovalAll" ;
+    rdfs:comment "<p class='red'>For a change set, an indicator that all selections in the overriden configuration are to be ignored; all selections are in the change set.</p>" .
 
 oslc_config:Stream
     a rdfs:Class ;

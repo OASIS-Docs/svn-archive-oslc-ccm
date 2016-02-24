@@ -110,13 +110,6 @@
     data-include-replace='true'
     data-include-format='html'>
   </div>
-  <div title='Resource shape for ChangeSet'
-    data-include='./config-shapes.ttl#ChangeSet'
-    data-oninclude='shapeToSpec'
-    data-include-sync='true'
-    data-include-replace='true'
-    data-include-format='html'>
-  </div>
   <div title='Resource shape for Stream'
     data-include='./config-shapes.ttl#Stream'
     data-oninclude='shapeToSpec'
@@ -147,6 +140,24 @@
   </div>
   <div title='Resource shape for ConfigurationMatch'
     data-include='./config-shapes.ttl#ConfigurationMatch'
+    data-oninclude='shapeToSpec'
+    data-include-sync='true'
+    data-include-replace='true'
+    data-include-format='html'>
+  </div>
+</section>
+<section id='cset-shapes' class='shapes'>
+  <h2>ChangeSet Resource Shapes</h2>
+  <p class='red'><b>New section on change sets, to be reviewed.</b></p>
+  <div title='Resource shape for ChangeSet'
+    data-include='./config-shapes.ttl#ChangeSet'
+    data-oninclude='shapeToSpec'
+    data-include-sync='true'
+    data-include-replace='true'
+    data-include-format='html'>
+  </div>
+  <div title='Resource shape for ChangeSet Selections'
+    data-include='./config-shapes.ttl#CSelections'
     data-oninclude='shapeToSpec'
     data-include-sync='true'
     data-include-replace='true'
