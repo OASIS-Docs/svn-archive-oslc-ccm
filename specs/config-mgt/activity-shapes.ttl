@@ -44,7 +44,7 @@ and MAY have other types."""^^rdf:XMLLiteral .
     oslc:occurs              oslc:Zero-or-one ;
     oslc:readOnly            true ;
     oslc:valueType           xsd:dateTime ;
-    dcterms:description      """Timestamp of resource creation (reference: Dublin Core).
+    dcterms:description      """Timestamp of resource creation.
     Each resource SHOULD have one instance of this property."""^^rdf:XMLLiteral .
 
 <#creator>
@@ -56,7 +56,7 @@ and MAY have other types."""^^rdf:XMLLiteral .
     oslc:representation      oslc:Either ;
     oslc:valueType           oslc:AnyResource ;
     oslc:range               foaf:Person, foaf:Agent ;
-    dcterms:description      """Creator of resource (reference: Dublin Core).
+    dcterms:description      """Creator of resource.
 The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>, but could be any type."""^^rdf:XMLLiteral .
 
 <#modified>

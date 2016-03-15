@@ -113,6 +113,13 @@
     data-include-replace='true'
     data-include-format='html'>
   </div>
+  <div title='Resource shape for ChangeSet'
+    data-include='./config-shapes.ttl#ChangeSet'
+    data-oninclude='shapeToSpec'
+    data-include-sync='true'
+    data-include-replace='true'
+    data-include-format='html'>
+  </div>
   <div title='Resource shape for Contribution'
     data-include='./config-shapes.ttl#Contribution'
     data-oninclude='shapeToSpec'
@@ -126,6 +133,13 @@
     data-include-sync='true'
     data-include-replace='true'
     data-include-format='html'>
+  <div title='Resource shape for ChangeSet Selections'
+    data-include='./config-shapes.ttl#CSelections'
+    data-oninclude='shapeToSpec'
+    data-include-sync='true'
+    data-include-replace='true'
+    data-include-format='html'>
+  </div>
   </div>
   <div title='Resource shape for ConfigurationMatches'
     data-include='./config-shapes.ttl#ConfigurationMatches'
@@ -358,7 +372,8 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
     by not having any <code>oslc_config:accepts</code> property.
     A configuration is marked as ineligible as any form of contribution (that is, it may only appear as a root in the configuration tree)
     by not having any <code>oslc_config:acceptedBy</code> property.</p>
-  <p>A stream with an <code>oslc_config:accepts</code> property with the value <code>oslc_config:Baseline</code> accepts only baselines in changes to its set of contributions. A server MAY use this to indicate a stream being used to stage the progressive construction of a baseline, where any initial stream contributions are gradually replaced by baselines as they become available.</p>
+  <p>A stream with an <code>oslc_config:accepts</code> property with the value <code>oslc_config:Baseline</code> accepts only baselines in changes to its set of contributions.
+    A server MAY use this to indicate a stream being used to stage the progressive construction of a baseline, where any initial stream contributions are gradually replaced by baselines as they become available.</p>
   <p>Since baselines are immutable, their contributions (if any) are immutable, derived from the streams from which those baselines were created,
     so the <code>oslc_config:accepts</code> property is not meaningful and may be omitted.</p>
   <p>Configuration providers MAY define their own types of configuration,

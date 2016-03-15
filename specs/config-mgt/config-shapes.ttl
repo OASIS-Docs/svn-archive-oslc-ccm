@@ -9,7 +9,9 @@
 @prefix xsd:            <http://www.w3.org/2001/XMLSchema#> .
 
 
+
 # ============================ Component shape ============================
+
 
 <#Component>
     a                       oslc:ResourceShape ;
@@ -76,7 +78,7 @@ Providers MAY treat this property as read-only."""^^rdf:XMLLiteral .
     oslc:representation      oslc:Either ;
     oslc:valueType           oslc:AnyResource ;
     oslc:range               foaf:Person, foaf:Agent ;
-    dcterms:description      """Contributor or contributors to resource (reference: Dublin Core).
+    dcterms:description      """Contributor or contributors to the resource.
 The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>, but could be any type."""^^rdf:XMLLiteral .
 
 <#contributor>
@@ -87,7 +89,7 @@ The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>
     oslc:representation      oslc:Either ;
     oslc:valueType           oslc:AnyResource ;
     oslc:range               foaf:Person, foaf:Agent ;
-    dcterms:description      """Contributor or contributors to resource (reference: Dublin Core).
+    dcterms:description      """Contributor or contributors to the resource.
 The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>, but could be any type."""^^rdf:XMLLiteral .
 
 <#created>
@@ -97,7 +99,7 @@ The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>
     oslc:occurs              oslc:Zero-or-one ;
     oslc:valueType           xsd:dateTime ;
     oslc:readOnly            true ;
-    dcterms:description      """Timestamp of resource creation (reference: Dublin Core).
+    dcterms:description      """Timestamp of resource creation.
 Each resource SHOULD have one instance of this property."""^^rdf:XMLLiteral .
 
 <#creator>
@@ -109,7 +111,7 @@ Each resource SHOULD have one instance of this property."""^^rdf:XMLLiteral .
     oslc:valueType           oslc:AnyResource ;
     oslc:range               foaf:Person, foaf:Agent ;
     oslc:readOnly            true ;
-    dcterms:description      """Creator or creators of resource (reference: Dublin Core).
+    dcterms:description      """Creator or creators of resource.
 The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>, but could be any type."""^^rdf:XMLLiteral .
 
 <#bdescription>
@@ -118,7 +120,7 @@ The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>
     oslc:propertyDefinition  dcterms:description ;
     oslc:occurs              oslc:Zero-or-one ;
     oslc:valueType           rdf:XMLLiteral ;
-    dcterms:description      """Descriptive text (reference: Dublin Core) about resource represented as rich text in XHTML content.
+    dcterms:description      """Descriptive text about the resource represented as rich text in XHTML content.
 SHOULD include only content that is valid and suitable inside an XHTML <code>&lt;div&gt;</code> element.
 The description of a baseline MAY be modifiable."""^^rdf:XMLLiteral .
 
@@ -129,7 +131,7 @@ The description of a baseline MAY be modifiable."""^^rdf:XMLLiteral .
     oslc:occurs              oslc:Zero-or-one ;
     oslc:readOnly            false;
     oslc:valueType           rdf:XMLLiteral ;
-    dcterms:description      """Descriptive text (reference: Dublin Core) about resource represented as rich text in XHTML content.
+    dcterms:description      """Descriptive text about the resource represented as rich text in XHTML content.
 SHOULD include only content that is valid and suitable inside an XHTML <code>&lt;div&gt;</code> element."""^^rdf:XMLLiteral .
 
 <#identifier>
@@ -162,7 +164,7 @@ the current state of the resource and other factors and thus SHOULD NOT be cache
     oslc:occurs              oslc:Zero-or-one ;
     oslc:valueType           xsd:dateTime ;
     oslc:readOnly            true ;
-    dcterms:description      """Timestamp of latest resource modification (reference: Dublin Core).
+    dcterms:description      """Timestamp of latest resource modification.
 Each resource SHOULD have one instance of this property."""^^rdf:XMLLiteral .
 
 <#modifiedBy>
@@ -237,7 +239,7 @@ Each occurrence of a <code>dcterms:subject</code> property denotes an additional
     oslc:occurs              oslc:Zero-or-one ;
     oslc:readOnly            false;
     oslc:valueType           rdf:XMLLiteral ;
-    dcterms:description      """Title (reference: Dublin Core) of the resource represented as rich text in XHTML content.
+    dcterms:description      """Title of the resource represented as rich text in XHTML content.
 The title of a baseline SHOULD be modifiable."""^^rdf:XMLLiteral .
 
 <#title>
@@ -247,10 +249,12 @@ The title of a baseline SHOULD be modifiable."""^^rdf:XMLLiteral .
     oslc:occurs              oslc:Zero-or-one ;
     oslc:readOnly            false;
     oslc:valueType           rdf:XMLLiteral ;
-    dcterms:description      "Title (reference: Dublin Core) of the resource represented as rich text in XHTML content."^^rdf:XMLLiteral .
+    dcterms:description      "Title of the resource represented as rich text in XHTML content."^^rdf:XMLLiteral .
+
 
 
 # ============================ Baseline shape ============================
+
 
 <#Baseline>
     a                        oslc:ResourceShape ;
@@ -468,7 +472,9 @@ Note that the <code>streams</code> property itself is immutable,
 but the container referenced by the property is not."""^^rdf:XMLLiteral .
 
 
+
 # ============================ Stream shape ============================
+
 
 <#Stream>
     a                        oslc:ResourceShape ;
@@ -576,6 +582,7 @@ and no baseline of the merged result has yet been taken.
 If the property is absent, no baseline of this stream has been taken."""^^rdf:XMLLiteral .
 
 
+
 # ============================ Contribution shape ============================
 
 
@@ -628,6 +635,7 @@ Providers MUST support at least 64 characters in this string.
 This property is read-only for contributions to a baseline, and modifiable for contributions to a stream."""^^rdf:XMLLiteral .
 
 
+
 # ============================ Selections shape ============================
 
 
@@ -652,6 +660,7 @@ Clients can infer a resource type of <code>oslc_config:Selections</code>,
 but there is no requirement for servers to materialize this triple in the RDF representation.
 This property is read-only for selections of a baseline, and modifiable for selections of a stream."""^^rdf:XMLLiteral .
 
+
 <#selects>
     a                        oslc:Property ;
     oslc:name                "selects" ;
@@ -664,6 +673,7 @@ Selected resources MUST NOT be of type <code>oslc_config:Configuration</code>;
 sub-configurations are given in the <code>oslc_config:contributions</code> property.
 No meaning is assigned to a selected resource of type <code>oslc_config:Component</code>.
 This property is read-only for selections of a baseline, and modifiable for selections of a stream."""^^rdf:XMLLiteral .
+
 
 
 # ============================ Matches shape ============================
@@ -759,3 +769,118 @@ or where some configuration in the recursive contribution set of the context con
 (the concept resource is not selected in the corresponding configuration).
 If the property is missing, the version selected is unknown,
 or the concept resource might not be selected in the corresponding configuration."""^^rdf:XMLLiteral .
+
+
+
+# ============================ ChangeSet shape ============================
+
+
+<#ChangeSet>
+    a                        oslc:ResourceShape ;
+    oslc:describes           oslc_config:ChangeSet ;
+    dcterms:title            "The shape of a ChangeSet." ;
+    dcterms:description      """A ChangeSet is a mutable configuration (a type of stream) that replaces, or identifies a set of changes to, the configuration identified by the <code>oslc_config:overrides</code> property.
+That overridden configuration may be either a stream or a baseline, but a change set itself may not be a baseline. Servers MAY refuse to construct a basleine of a baseline.
+This specification does not define the meaning of one change set overriding another change set; servers MAY treat this as an error.
+For all purposes of version resolution, any contributions to the change set completely replace the contributions to the overridden configuration;
+selections in the change set may add to, replace, or remove from, the selections in the overridden configuration, as defined below."""^^rdf:XMLLiteral ;
+    oslc:property
+        <#cstype> ,
+        <#acceptedBy> ,
+        <#accepts> ,
+        <#branch> ,
+        <#component> ,
+        <#contribution> ,
+        <#contributor> ,
+        <#created> ,
+        <#creator> ,
+        <#description> ,
+        <#identifier> ,
+        <#instanceShape> ,
+        <#modified> ,
+        <#modifiedBy> ,
+        <#overrides> ,
+        <#cselections> ,
+        <#serviceProvider> ,
+        <#shortId> ,
+        <#shortTitle> ,
+        <#subject> ,
+        <#title> .
+
+
+<#cstype>
+    a                        oslc:Property ;
+    oslc:name                "type" ;
+    oslc:propertyDefinition  rdf:type ;
+    oslc:occurs              oslc:One-or-many ;
+    oslc:representation      oslc:Reference ;
+    oslc:valueType           oslc:Resource ;
+    oslc:range               rdfs:Class ;
+    dcterms:description      """A resource type URI. A change set configuration MUST have at least the resource type <code>oslc_config:ChangeSet</code>.
+Clients may infer a resource type of <code>oslc_config:Configuration</code>,
+but there is no requirement for servers to materialize this triple in the RDF representation.
+Other types may be added, including types that are used in <code>oslc_config:accepts</code> properties
+to define which <a href="oslc-config-mgt.html#matching_contribs">matching configurations</a> to which this configuration may be added as a contribution.
+Providers MAY treat this property as read-only."""^^rdf:XMLLiteral .
+
+<#cselections>
+    a                        oslc:Property ;
+    oslc:name                "selections" ;
+    oslc:propertyDefinition  oslc_config:selections ;
+    oslc:occurs              oslc:Zero-or-many ;
+    oslc:representation      oslc:Reference ;
+    oslc:valueType           oslc:Resource ;
+    oslc:range               oslc_config:ChangeSetSelections ;
+    dcterms:description      """A reference to the resource identifying the versions of the resources (configuration items) in the configuration;
+these selections override, reduce, or extend the selections in the configuration identified by the <code>oslc_config:overrides</code> property.
+Providers MAY treat this property as read-only."""^^rdf:XMLLiteral .
+
+<#overrides>
+    a                        oslc:Property ;
+    oslc:name                "overrides" ;
+    oslc:propertyDefinition  oslc_config:overrides ;
+    oslc:occurs              oslc:Exactly-one ;
+    oslc:representation      oslc:Reference ;
+    oslc:valueType           oslc:Resource ;
+    oslc:range               oslc_config:Configuration ;
+    dcterms:description      """A reference to a configuration modified by a change set configuration."""^^rdf:XMLLiteral .
+
+<#CSelections>
+    a                        oslc:ResourceShape ;
+    oslc:describes           oslc_config:ChangeSetSelections ;
+    dcterms:title            "The resources selected by a change set." ;
+    oslc:property
+        <#cseltype> ,
+        <#cselects> .
+
+<#cseltype>
+    a                        oslc:Property ;
+    oslc:name                "type" ;
+    oslc:propertyDefinition  rdf:type ;
+    oslc:occurs              oslc:Zero-or-many ;
+    oslc:representation      oslc:Reference ;
+    oslc:valueType           oslc:Resource ;
+    oslc:range               rdfs:Class ;
+    dcterms:description      """A resource type URI.
+Clients may infer a resource type of <code>oslc_config:Selections</code>,
+but there is no requirement for servers to materialize this triple in the RDF representation.
+Selections resources may also have one of the explicit types <code>oslc_config:Removals</code> or <code>oslc_config:RemoveAll</code>."""^^rdf:XMLLiteral .
+
+<#cselects>
+    a                        oslc:Property ;
+    oslc:name                "selects" ;
+    oslc:propertyDefinition  oslc_config:selects ;
+    oslc:occurs              oslc:Zero-or-many ;
+    oslc:representation      oslc:Reference ;
+    oslc:valueType           oslc:Resource ;
+    dcterms:description      """A selected version resource.
+Selected resources MUST NOT be of type <code>oslc_config:Configuration</code>;
+sub-configurations are given in the <code>oslc_config:contributions</code> property.
+No meaning is assigned to a selected resource of type <code>oslc_config:Component</code>.
+This property is read-only for selections of a baseline, and modifiable for selections of a stream.
+If the subject has the type <code>oslc_config:RemoveAll</code>, all selections in the overriden configuration are to be ignored; all selections are in other <code>oslc_selects</code> properties of the change set.
+Otherwise, if the subject has the type <code>oslc_config:Removals</code>, the indicated target versions are explicitly removed from the set of versions selected by the configuration overridden by this configuration.
+Otherwise, if the subject has only the (possibly inferred) type <code>oslc_config:Selections</code>, the indicated target version resources are selected by this configuration
+Since selections properties are not ordered, there is no defined meaning to a selection that appears in two or more different selections properties of any types;
+servers MAY treat such multiple occurrences of selections as an error."""^^rdf:XMLLiteral .
+

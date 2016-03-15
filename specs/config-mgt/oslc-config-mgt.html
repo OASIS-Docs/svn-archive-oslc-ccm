@@ -217,6 +217,10 @@
     <dt><dfn>Branch</dfn></dt>
     <dd>(<em>verb</em>) to create a configuration for parallel or insulated development.<br />
       (<em>noun</em>) the result of parallel or insulated development after branching - that is, a sequence of baselines, usually with a stream at the end of the branch.</dd>
+    <dt><dfn>Change Set</dfn></dt>
+    <dd>A change set is a related set of changes, introducing new versions of resources, grouped together to ensure coherence and consistency.
+       In some systems, a change set may be treated as a configuration that contains a delta to some other configuration;
+       this standard allows but does not require change sets to be represented as configurations.</dd>
     <dt><dfn>Component</dfn></dt>
     <dd>A unit of organization consisting of a set of versioned resources (not a set of versions of those resources).
       Components are the units of configurability, and form reusable assets or building blocks.
@@ -355,8 +359,25 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
 </section>
 <section id='namespaces'>
   <h2>Namespaces</h2>
-  <p>In addition to the namespace URIs and namespace prefixes <code>oslc</code>, <code>rdf</code>, <code>dcterms</code> and <code>foaf</code> defined in the OSLC Core specification,
-    OSLC Configuration Management defines the namespace URI of <code>http://open-services.net/ns/config#</code> with a namespace prefix of <code>oslc_config</code>.</p>
+  <p>OSLC Configuration Management defines the namespace URI of <code>http://open-services.net/ns/config#</code> with a namespace prefix of <code>oslc_config</code>.</p>
+   OSLC Configuraration Management uses the following prefixes:
+   <table class="ruled">
+     <tr><th>Prefix</th><th>Namespace</th></tr>
+     <tr><td>acc</td><td><a href="http://open-services.net/ns/core/acc#" target="_blank">http://open-services.net/ns/core/acc#</a></td></tr>
+     <tr><td>dcterms</td><td><a href="http://purl.org/dc/terms/" target="_blank">http://purl.org/dc/terms/</a></td></tr>
+     <tr><td>foaf</td><td><a href="http://xmlns.com/foaf/0.1/" target="_blank">http://xmlns.com/foaf/0.1/</a></td></tr>
+     <tr><td>ldp</td><td><a href="http://www.w3.org/ns/ldp#" target="_blank">http://www.w3.org/ns/ldp#</a></td></tr>
+     <tr><td>oslc</td><td><a href="http://open-services.net/ns/core#" target="_blank">http://open-services.net/ns/core#</a></td></tr>
+     <tr><td>oslc_auto</td><td><a href="http://open-services.net/ns/auto#" target="_blank">http://open-services.net/ns/auto#</a></td></tr>
+     <tr><td>oslc_config</td><td><a href="http://open-services.net/ns/config#" target="_blank">http://open-services.net/ns/config#</a></td></tr>
+     <tr><td>owl</td><td><a href="http://www.w3.org/2002/07/owl#" target="_blank">http://www.w3.org/2002/07/owl#</a></td></tr>
+     <tr><td>prov</td><td><a href="http://www.w3.org/ns/prov#" target="_blank">http://www.w3.org/ns/prov#</a></td></tr>
+     <tr><td>rdf</td><td><a href="http://www.w3.org/1999/02/22-rdf-syntax-ns#" target="_blank">http://www.w3.org/1999/02/22-rdf-syntax-ns#</a></td></tr>
+     <tr><td>rdfs</td><td><a href="http://www.w3.org/2000/01/rdf-schema#" target="_blank">http://www.w3.org/2000/01/rdf-schema#</a></td></tr>
+     <tr><td>vann</td><td><a href="http://purl.org/vocab/vann/" target="_blank">http://purl.org/vocab/vann/</a></td></tr>
+     <tr><td>vs</td><td><a href="http://www.w3.org/2003/06/sw-vocab-status/ns#" target="_blank">http://www.w3.org/2003/06/sw-vocab-status/ns#</a></td></tr>
+     <tr><td>xsd</td><td><a href="http://www.w3.org/2001/XMLSchema#" target="_blank">http://www.w3.org/2001/XMLSchema#</a></td></tr>
+   </table>
 </section>
 <section id='specparts'>
   <h2>Specification and Vocabulary Documents</h2>
