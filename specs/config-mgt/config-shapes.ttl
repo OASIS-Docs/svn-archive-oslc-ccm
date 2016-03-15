@@ -141,7 +141,7 @@ SHOULD include only content that is valid and suitable inside an XHTML <code>&lt
     oslc:occurs              oslc:Zero-or-one ;
     oslc:valueType           xsd:string ;
     oslc:readOnly            true ;
-    dcterms:description      "A unique identifier for this component."^^rdf:XMLLiteral .
+    dcterms:description      "A unique identifier for this resource."^^rdf:XMLLiteral .
 
 <#instanceShape>
     a                        oslc:Property ;
@@ -164,8 +164,7 @@ the current state of the resource and other factors and thus SHOULD NOT be cache
     oslc:occurs              oslc:Zero-or-one ;
     oslc:valueType           xsd:dateTime ;
     oslc:readOnly            true ;
-    dcterms:description      """Timestamp of latest resource modification.
-Each resource SHOULD have one instance of this property."""^^rdf:XMLLiteral .
+    dcterms:description      """Timestamp of latest resource modification."""^^rdf:XMLLiteral .
 
 <#modifiedBy>
     a                        oslc:Property ;
@@ -299,7 +298,7 @@ The title of a baseline SHOULD be modifiable."""^^rdf:XMLLiteral .
 Clients can infer a resource type of <code>oslc_config:Configuration</code>,
 but there is no requirement for servers to materialize this triple in the RDF representation.
 Other types MAY be added, including types that are used in <code>oslc_config:accepts</code> and <code>oslc_config:acceptedBy</code> properties
-to define which <a href="oslc-config-mgt.html#matching_contribs">matching configurations</a> may be added as contributions to this configuration,
+to define which <a href="config-resources.html#matching_contribs">matching configurations</a> may be added as contributions to this configuration,
 or to which this configuration may be added as a contribution. Providers MAY treat this property as read-only."""^^rdf:XMLLiteral .
 
 <#acceptedBy>
@@ -311,7 +310,7 @@ or to which this configuration may be added as a contribution. Providers MAY tre
     oslc:representation      oslc:Reference ;
     oslc:range               rdfs:Class ;
     oslc:valueType           oslc:Resource ;
-    dcterms:description      """A type of configuration that <a href="oslc-config-mgt.html#matching_contribs">accepts</a> this configuration as a contribution.
+    dcterms:description      """A type of configuration that <a href="config-resources.html#matching_contribs">accepts</a> this configuration as a contribution.
 A configuration with no value for this predicate MUST NOT be used as a contribution to any other configuration -
 that is, it can only be a root of a configuration hierarchy
 (or a stand-alone configuration if there is also no value for <code>oslc_config:accepts</code>). Such configurations should be rare."""^^rdf:XMLLiteral .
@@ -414,7 +413,7 @@ there MUST be only one Contribution resource for a given contributed baseline.""
 The set of resource versions identified by this configuration includes the set determined by the
 <code>oslc_config:selections</code> resource, and each of the sets of resource versions identified by the contributed configurations.
 A user can request an update to a configuration to change the set of contributions;
-servers MUST deny such requests if any added contributions do not <a href="oslc-config-mgt.html#matching_contribs">match</a> this configuration.
+servers MUST deny such requests if any added contributions do not <a href="config-resources.html#matching_contribs">match</a> this configuration.
 The target MUST be of type <code>oslc_config:Contribution</code>.
 Contribution resources MUST be returned inline with the configuration resource.
 In the set of Contribution resources for a single parent configuration,
@@ -517,7 +516,7 @@ but the container referenced by the property is not."""^^rdf:XMLLiteral .
 Clients can infer a resource type of <code>oslc_config:Configuration</code>,
 but there is no requirement for servers to materialize this triple in the RDF representation.
 Other types MAY be added, including types that are used in <code>oslc_config:accepts</code> and <code>oslc_config:acceptedBy</code> properties
-to define which <a href="oslc-config-mgt.html#matching_contribs">matching configurations</a> may be added as contributions to this configuration,
+to define which <a href="config-resources.html#matching_contribs">matching configurations</a> may be added as contributions to this configuration,
 or to which this configuration may be added as a contribution. Providers MAY treat this property as read-only."""^^rdf:XMLLiteral .
 
 <#accepts>
@@ -529,7 +528,7 @@ or to which this configuration may be added as a contribution. Providers MAY tre
     oslc:representation      oslc:Reference ;
     oslc:valueType           oslc:Resource ;
     oslc:range               rdfs:Class ;
-    dcterms:description      """A type of configuration that is <a href="../matching_contribs">acceptable as a contribution</a> to this stream.
+    dcterms:description      """A type of configuration that is <a href="config-resources.html#matching_contribs">acceptable as a contribution</a> to this stream.
 A configuration with no value for this predicate accepts no contributions -
 that is, it can only be a leaf in a configuration hierarchy."""^^rdf:XMLLiteral .
 
@@ -780,9 +779,9 @@ or the concept resource might not be selected in the corresponding configuration
     oslc:describes           oslc_config:ChangeSet ;
     dcterms:title            "The shape of a ChangeSet." ;
     dcterms:description      """A ChangeSet is a mutable configuration (a type of stream) that replaces, or identifies a set of changes to, the configuration identified by the <code>oslc_config:overrides</code> property.
-That overridden configuration may be either a stream or a baseline, but a change set itself may not be a baseline. Servers MAY refuse to construct a basleine of a baseline.
+That overridden configuration may be either a stream or a baseline, but a change set itself may not be a baseline. Servers MAY refuse to construct a baseline of a change set configuration.
 This specification does not define the meaning of one change set overriding another change set; servers MAY treat this as an error.
-For all purposes of version resolution, any contributions to the change set completely replace the contributions to the overridden configuration;
+For purposes of version resolution, any contributions to the change set completely replace the contributions to the overridden configuration;
 selections in the change set may add to, replace, or remove from, the selections in the overridden configuration, as defined below."""^^rdf:XMLLiteral ;
     oslc:property
         <#cstype> ,
@@ -820,7 +819,7 @@ selections in the change set may add to, replace, or remove from, the selections
 Clients may infer a resource type of <code>oslc_config:Configuration</code>,
 but there is no requirement for servers to materialize this triple in the RDF representation.
 Other types may be added, including types that are used in <code>oslc_config:accepts</code> properties
-to define which <a href="oslc-config-mgt.html#matching_contribs">matching configurations</a> to which this configuration may be added as a contribution.
+to define which <a href="config-resources.html#matching_contribs">matching configurations</a> to which this configuration may be added as a contribution.
 Providers MAY treat this property as read-only."""^^rdf:XMLLiteral .
 
 <#cselections>
