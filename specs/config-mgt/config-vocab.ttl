@@ -175,7 +175,7 @@ oslc_config:component
     a rdf:Property ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "component" ;
-    rdfs:comment "A reference to a Component resource, indicating the component from which a configuration selects versions." .
+    rdfs:comment "A reference to a Component resource." .
 
 oslc_config:configuration
     a rdf:Property ;
