@@ -10,14 +10,14 @@
 <script class='remove'>
   var respecConfig = {
       // specification status (e.g. WD, LCWD, WG-NOTE, etc.). If in doubt use ED.
-      specStatus:           "WD",
+      specStatus:           "ED",
       edDraftURI:           "http://tools.oasis-open.org/version-control/svn/oslc-ccm/trunk/specs/config-mgt/config-resources.html",
 
       // the document's short name, as in http://www.w3.org/TR/short-name/
       shortName: "oslc-config-mgmt-cr-10",
 
       // the document's citation label
-      citationLabel: "OSLC-ConfigMgmt-1.0",
+      citationLabel: "OSLC-ConfigMgmt-1.0-cr",
 
       // OSLC version number for the spec, and the revision level of the document within its stage
       oslcVersion: "1.0",
@@ -47,7 +47,7 @@
       editors:  [
           {
               name:       "Nick Crossley"
-          ,   mailto:     "ncrossley@us.ibm.com"
+          ,   mailto:     "nick_crossley@us.ibm.com"
           ,   company:    "IBM"
           ,   companyURL: "http://ibm.com/"
           },
@@ -55,15 +55,23 @@
 
       // name of the WG
       wg:           "OASIS OSLC Change and Configuration Management (OSLC CCM) TC",
+      wgShortName:  "oslc-ccm",
 
       // URI of the public WG page
       wgURI:        "http://www.oasis-open.org/apps/org/workgroup/oslc-ccm/",
 
+      // name (without the @w3c.org) of the public mailing to which comments are due
+      wgPublicList: "oslc-ccm@lists.oasis-open.org",
+
       // Namespaces defined by this TC
       namespaces : [ { href: "http://open-services.net/ns/config#"} ],
 
-      // name (without the @w3c.org) of the public mailing to which comments are due
-      wgPublicList: "oslc-ccm@lists.oasis-open.org",
+      // Other parts of multi-part spec
+      additionalArtifacts : [
+         { title: "OSLC Configuration Management",    href: "oslc-config-mgt.html" },
+         { title: "Versioned Resource Specification", href: "versioned-resources.html" },
+         { title: "Configuration Vocabulary",         href: "config-vocab.html" },
+         ],
  };
 </script>
 </head>
@@ -73,7 +81,14 @@
     and configurations of resources in those components (typically referred to as configurations of components, or just configurations).</p>
 </section>
 <section id="toc"></section>
-<section id='sotd'>Editor's working draft.</section>
+<section id='sotd'></section>
+<section id='intro' class='informative'>
+  <h2>Introduction</h2>
+  <section id='conventions'></section>
+  <section id='references'>
+    <h3>References</h3>
+  </section>
+</section>
 <hr />
 <section id='discovery'>
   <h2>Service Discovery</h2>

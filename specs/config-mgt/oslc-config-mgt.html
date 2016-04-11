@@ -48,7 +48,7 @@
       editors:  [
           {
               name:       "Nick Crossley"
-          ,   mailto:     "ncrossley@us.ibm.com"
+          ,   mailto:     "nick_crossley@us.ibm.com"
           ,   company:    "IBM"
           ,   companyURL: "http://ibm.com/"
           },
@@ -56,15 +56,23 @@
 
       // name of the WG
       wg:           "OASIS OSLC Change and Configuration Management (OSLC CCM) TC",
+      wgShortName:  "oslc-ccm",
 
       // URI of the public WG page
       wgURI:        "http://www.oasis-open.org/apps/org/workgroup/oslc-ccm/",
 
+      // name (without the @lists.oasis-open.org) of the public mailing to which comments are due
+      wgPublicList: "oslc-ccm",
+
       // Namespaces defined by this TC
       namespaces : [ { href: "http://open-services.net/ns/config#"} ],
 
-      // name (without the @lists.oasis-open.org) of the public mailing to which comments are due
-      wgPublicList: "oslc-ccm",
+      // Other parts of multi-part spec
+      additionalArtifacts : [
+         { title: "Versioned Resource Specification", href: "versioned-resources.html" },
+         { title: "Configuration Specification",      href: "config-resources.html" },
+         { title: "Configuration Vocabulary",         href: "config-vocab.html" },
+         ],
 
       localBiblio : {
         "OSLCCore2": {
@@ -111,7 +119,7 @@
 </section>
 <section id='toc'></section>
 <hr />
-<section id='sotd'>Editor's working draft.</section>
+<section id='sotd'></section>
 <section id='intro' class='informative'>
   <h2>Introduction</h2>
   <p>The specification:</p>
@@ -126,9 +134,9 @@
   <p>While the scope of this specification does not include all of [[ITIL]] or [[ITSM]],
     a configuration as defined by this specification shall be able to contain or reference a set of Configuration Items (CIs) and their specific versions,
     and hence participate in the Identification, Control, and Monitoring activities of ITIL.</p>
-</section>
+<section id='conventions'></section>
 <section id='motivation' class='informative'>
-  <h2>Motivation</h2>
+  <h3>Motivation</h3>
   <p><b>Problem</b></p>
   <p>Any software development project team creating anything but the simplest, short-lived solutions knows the value of source code management (SCM).
     Without SCM, teams could not reliably recreate the source files that were used to build a specific release,
@@ -207,7 +215,7 @@
   </ul>
 </section>
 <section id='terminology' class='informative'>
-  <h2>Terminology</h2>
+  <h3>Terminology</h3>
   <dl class="spaced">
     <dt><dfn>Baseline</dfn></dt>
     <dd>An immutable configuration of one or more components that corresponds to some meaningful state of its resources.
@@ -263,7 +271,7 @@
   </dl>
 </section>
 <section id='concepts' class='informative'>
-  <h2>Concept resources, version resources, and configuration context</h2>
+  <h3>Concept resources, version resources, and configuration context</h3>
   <p>All the major &ldquo;Artifacts&rdquo; or &ldquo;Entities&rdquo; in OSLC domains are <strong><em>concept resources</em></strong>.
     Examples are defects, tasks, products, projects, users, tests cases requirements, plans and so on. Like all resources, concept resources have URLs.
     Except in a few technical and specialized scenarios, URLs of concept resources are used throughout the system.
@@ -334,15 +342,20 @@
   <p>A client requests a specific configuration context in a <a href="config-resources.html#context">header or a query string</a>.</p>
 </section>
 <section id='conformance'>
+  <h3>Conformance to other standards</h3>
   <p>OSLC Configuration Management 1.0 servers MUST conform to [[!OSLCCore2]], and SHOULD conform to [[!OSLCCore3]] (and hence [[!LDP]]).</p>
   <p>All Configuration Management resources SHOULD be compliant with [[!LDP]].</p>
   <p>All Tracked Resource Sets for Configuration Management resources MUST be compliant with [[!TRS]],
     and configuration servers providing such Tracked Resource Sets SHOULD follow the guidance in [[!ILDP]].</p>
 </section>
+<section id='references'>
+  <h3>References</h3>
+</section>
+</section>
 <section id='namespaces'>
-  <h2>Namespaces</h2>
+  <h2>RDF Namespaces</h2>
   <p>OSLC Configuration Management defines the namespace URI of <code>http://open-services.net/ns/config#</code> with a namespace prefix of <code>oslc_config</code>.</p>
-   OSLC Configuraration Management uses the following prefixes:
+   OSLC Configuration Management uses the following prefixes:
    <table class="ruled">
      <tr><th>Prefix</th><th>Namespace</th></tr>
      <tr><td>acc</td><td><a href="http://open-services.net/ns/core/acc#" target="_blank">http://open-services.net/ns/core/acc#</a></td></tr>

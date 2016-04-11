@@ -17,7 +17,8 @@
     a                       oslc:ResourceShape ;
     oslc:describes          oslc_config:Component ;
     dcterms:title           "The shape of a component." ;
-    dcterms:description     """A component itself MAY be a versioned resource,
+    dcterms:description     """A set of versioned resources; a configuration selects zero, one, or (very rarely) more than one version of these resources.
+A component itself MAY be a versioned resource,
 indicated by the RDF type <code>oslc_config:VersionResource</code> on its versions, but need not be versioned;
 the semantics of versioned components are not defined by this specification.
 Typically, components themselves are not nested - that is,
@@ -378,7 +379,7 @@ The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>
     oslc:representation      oslc:Reference ;
     oslc:valueType           oslc:Resource ;
     oslc:range               oslc_config:Component ;
-    dcterms:description      """The component of which this is a configuration.
+    dcterms:description      """The component of which this is a configuration, and from which the configuration selects versions of resources in the component.
 The component is an invariant relating the different configurations of the same 'thing'."""^^rdf:XMLLiteral .
 
 <#bcontribution>
