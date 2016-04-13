@@ -303,7 +303,7 @@ oslc_cm:Severity
   a rdfs:Class ;
   rdfs:isDefinedBy oslc_cm: ;
   rdfs:label "Severity" ;
-  rdfs:comment "Defines the possible oslc_cm:secerity property values." .
+  rdfs:comment "Defines the possible oslc_cm:severity property values." .
 
 oslc_cm:Blocker
   a oslc_cm:Severity ;
