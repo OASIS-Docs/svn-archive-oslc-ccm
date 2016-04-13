@@ -2,109 +2,128 @@
 <html>
 <head>
 <meta charset='utf-8'/>
-<script src='http://sspeiche.github.io/respec/builds/oasis/respec-oasis-common.js' async class='remove'></script>
+<title>OSLC Change Management Version 3.0. Part 2: Vocabulary</title>
+<link rel="stylesheet" type="text/css" href="../../styles/oslc-ccm-styles.css" />
+<link rel="stylesheet" type="text/css" href="../../styles/table-styles.css" />
+<link rel="stylesheet" type="text/css" href="../../styles/definition-styles.css" />
+<script src='https://ndjc.github.io/respec/builds/oasis/respec-oasis-common.js' async async class='remove'></script>
 <script class='remove'>
   var respecConfig = {
-      // specification status (e.g. WD, LCWD, WG-NOTE, etc.). If in doubt use ED.
-      specStatus:           "WD",
-      edDraftURI:           "http://tools.oasis-open.org/version-control/browse/wsvn/oslc-ccm/trunk/specs/change-mgt-resources.html",
+    // specification status (e.g. WD, LCWD, WG-NOTE, etc.). If in doubt use ED.
+    specStatus: "ED",
+    edDraftURI: "http://tools.oasis-open.org/version-control/browse/wsvn/oslc-ccm/trunk/specs/change-mgt-resources.html",
 
-      // the specification's short name, as in http://www.w3.org/TR/short-name/
-      shortName:            "OSLC Change Management Resources 3.0",
+    // the specification's short name, as in http://www.w3.org/TR/short-name/
+    shortName: "OSLC Change Management Resources 3.0",
 
-      // if your specification has a subtitle that goes below the main
-      // formal title, define it here
-      // subtitle   :  "an excellent document",
+    // The revision level of the document within its stage
+    revision: "01",
 
-      // if you wish the publication date to be other than the last modification, set this
-      // publishDate:  "2009-08-06",
+    // if your specification has a subtitle that goes below the main
+    // formal title, define it here
+    // subtitle   :  "an excellent document",
 
-      // if the specification's copyright date is a range of years, specify
-      // the start date here:
-      // copyrightStart: "2005"
+    // if you wish the publication date to be other than the last modification, set this
+    // publishDate:  "2009-08-06",
 
-      // if there is a previously published draft, uncomment this and set its YYYY-MM-DD date
-      // and its maturity status
-      // previousPublishDate:  "1977-03-15",
-      // previousMaturity:  "WD",
+    // if the specification's copyright date is a range of years, specify
+    // the start date here:
+    // copyrightStart: "2005"
 
-      // if there a publicly available Editor's Draft, this is the link
-      // edDraftURI:           "http://berjon.com/",
+    // if there is a previously published draft, uncomment this and set its YYYY-MM-DD date
+    // and its maturity status
+    // previousPublishDate:  "1977-03-15",
+    // previousMaturity:  "WD",
 
-      // if this is a LCWD, uncomment and set the end of its review period
-      // lcEnd: "2009-08-05",
+    // if there a publicly available Editor's Draft, this is the link
+    // edDraftURI:           "http://berjon.com/",
 
-      // editors, add as many as you like
-      // only "name" is required
-      editors:  [
-          {
-              name:       "Jim Amsden"
-          ,   url:        "https://www.linkedin.com/in/jimamsden"
-          ,   mailto:     "jamsden@us.ibm.com"
+    // if this is a LCWD, uncomment and set the end of its review period
+    // lcEnd: "2009-08-05",
+
+    // chairs and editors, add as many as you like
+    // only "name" is required
+    chairs : [ {
+              name:       "Nick Crossley"
+          ,   mailto:     "nick_crossley@us.ibm.com"
           ,   company:    "IBM"
           ,   companyURL: "http://ibm.com/"
-          },
-          {
-              name:       "Samuel Padgett"
-          ,   url:        "http://open-services.net/bin/view/Main/SamPadgett"
-          ,   mailto:     "spadgett@us.ibm.com"
-          ,   company:    "IBM"
-          ,   companyURL: "http://ibm.com/"
-          },
-          {
-              name:       "Steve Speicher"
-          ,   url:        "http://stevespeicher.me/"
-          ,   mailto:     "sspeiche@us.ibm.com"
-          ,   company:    "IBM"
-          ,   companyURL: "http://ibm.com/"
-          }
-      ],
-
-      previousURI: "http://open-services.net/wiki/change-management/Specification-3.0/",
-
-      // name of the WG
-      wg:           "OASIS OSLC Lifecycle Integration Change and Configuration Management (OSLC CCM) TC",
-
-      // URI of the public WG page
-      wgURI:        "https://www.oasis-open.org/apps/org/workgroup/oslc-ccm/",
-
-      // name (without the @w3c.org) of the public mailing to which comments are due
-      wgPublicList: "oslc-ccm",
-
-      // URI of the patent status for this WG, for Rec-track documents
-      // !!!! IMPORTANT !!!!
-      // This is important for Rec-track documents, do not copy a patent URI from a random
-      // document unless you know what you're doing. If in doubt ask your friendly neighbourhood
-      // Team Contact.
-      wgPatentURI:  "",
-      // !!!! IMPORTANT !!!! MAKE THE ABOVE BLINK IN YOUR HEAD
-      localBiblio:  {
-        "OSLCRM": {
-            title:    "Open Services for Lifecycle Collaboration Requirements Management Specification Version 2.0",
-            href:     "http://open-services.net/bin/view/Main/RmSpecificationV2",
-            authors:  ["Ian Green"],
-            status:   "Final",
-            publisher:  "http://open-services.net",
+    }], 
+    editors:  [
+        {
+            name:       "Jim Amsden"
+        ,   url:        "https://www.linkedin.com/in/jimamsden"
+        ,   mailto:     "jamsden@us.ibm.com"
+        ,   company:    "IBM"
+        ,   companyURL: "http://ibm.com/"
         },
-        "OSLCQM": {
-            title:    "Open Services for Lifecycle Collaboration Quality Management Specification Version 2.0",
-            href:     "http://open-services.net/bin/view/Main/QmSpecificationV2",
-            authors:  ["Paul McMahan"],
-            status:   "Final",
-            publisher:  "http://open-services.net",
+        {
+            name:       "Samuel Padgett"
+        ,   url:        "http://open-services.net/bin/view/Main/SamPadgett"
+        ,   mailto:     "spadgett@us.ibm.com"
+        ,   company:    "IBM"
+        ,   companyURL: "http://ibm.com/"
         },
-          "OSLCCore3": {
-              title:    "OSLC Core Overview v3.0",
-              href:     "http://tools.oasis-open.org/version-control/browse/wsvn/oslc-core/specs/oslc-core-overview-v3.html",
-              authors:  [    "Steve Speicher"],
-              publisher:  "OASIS",
-          }
-      }
+        {
+            name:       "Steve Speicher"
+        ,   url:        "http://stevespeicher.me/"
+        ,   mailto:     "sspeiche@us.ibm.com"
+        ,   company:    "IBM"
+        ,   companyURL: "http://ibm.com/"
+        }
+    ],
+
+    previousURI: "http://open-services.net/wiki/change-management/Specification-3.0/",
+
+    // name of the WG
+    wg:           "OASIS OSLC Lifecycle Integration Change and Configuration Management (OSLC CCM) TC",
+
+    // URI of the public WG page
+    wgURI:        "https://www.oasis-open.org/apps/org/workgroup/oslc-ccm/",
+
+    // name (without the @w3c.org) of the public mailing to which comments are due
+    wgPublicList: "oslc-ccm",
+
+    // URI of the patent status for this WG, for Rec-track documents
+    // !!!! IMPORTANT !!!!
+    // This is important for Rec-track documents, do not copy a patent URI from a random
+    // document unless you know what you're doing. If in doubt ask your friendly neighbourhood
+    // Team Contact.
+    wgPatentURI:  "",
+    // !!!! IMPORTANT !!!! MAKE THE ABOVE BLINK IN YOUR HEAD
+
+    // Other parts of multi-part spec
+    additionalArtifacts : [
+      { title: "OSLC Change Management Version 3.0. Part 1: Specification", href: "change-mgt.html" },
+      { title: "OSLC Change Management Version 3.0. Part 2: Vocabulary (this document)", href: "change-mgt-resources.html" },
+    ],
+
+    localBiblio:  {
+      "OSLCRM": {
+          title:    "Open Services for Lifecycle Collaboration Requirements Management Specification Version 2.0",
+          href:     "http://open-services.net/bin/view/Main/RmSpecificationV2",
+          authors:  ["Ian Green"],
+          status:   "Final",
+          publisher:  "http://open-services.net",
+      },
+      "OSLCQM": {
+          title:    "Open Services for Lifecycle Collaboration Quality Management Specification Version 2.0",
+          href:     "http://open-services.net/bin/view/Main/QmSpecificationV2",
+          authors:  ["Paul McMahan"],
+          status:   "Final",
+          publisher:  "http://open-services.net",
+      },
+        "OSLCCore3": {
+            title:    "OSLC Core Overview v3.0",
+            href:     "http://tools.oasis-open.org/version-control/browse/wsvn/oslc-core/specs/oslc-core-overview-v3.html",
+            authors:  [    "Steve Speicher"],
+            publisher:  "OASIS",
+        }
+    }
   };
 </script>
 <link rel="stylesheet" type="text/css" href="../../styles/table-styles.css">
 <link rel="stylesheet" type="text/css" href="../../styles/definition-styles.css">
-<title>OSLC Change Management Resources 3.0</title>
 </head>
 <body>
 <section id="abstract">
@@ -112,11 +131,9 @@
     Management domain.</p>
 </section>
 
-<section id='sotd'>
-<p><strong>EARLY EDITOR'S DRAFT, SUBJECT TO CHANGE</strong></p>
-</section>
-
-<section id="toc"></section>
+  <section id='toc'></section>
+  <hr />
+  <section id='sotd'></section>
 
 <section id="introduction" class="informative">
 <h2>Introduction</h2>
@@ -130,13 +147,12 @@
     scenarios is to delegate operations, as driven by service provider
     contributed user interfaces, as much as possible and not require a service
     provider to expose its complete data model and application logic.</p>
-</section>
 
-<section id="terms">
+<section id="terminology">
 <h1>Terminology</h1>
-<p>Terminology is based on OSLC Core Overview [[OSLCCore3]], W3C Linked Data
-    Platform [[LDP]], W3C's Architecture of the World Wide Web [[WEBARCH]],
-    Hyper-text Transfer Protocol [[HTTP11]].</p>
+<p>Terminology is based on OSLC Core Overview [[!OSLCCore3]], W3C Linked Data
+    Platform [[!LDP]], W3C's Architecture of the World Wide Web [[WEBARCH]],
+    Hyper-text Transfer Protocol [[!HTTP11]].</p>
 <!--
 <dl>
     <dt class='loc-heading'>Term-xxx</dt>
@@ -145,12 +161,10 @@
 -->
 </section>
 
-<section id="conformance">
-</section>
+<section id='references'><h3>References</h3></section>
 
-<section id="namespaces">
-<h2>Namespaces</h2>
 
+<section id="conventions">
 <p>In addition to the namespace URIs and namespace prefixes <code>oslc</code>, <code>rdf</code>, <code>dcterms</code> and <code>foaf</code> defined in the <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification">OSLC Core specification</a>, OSLC CM defines the namespace URI of <code>http://open-services.net/ns/cm#</code> with a namespace prefix of <code>oslc_cm</code></p>
 
 <p>This specification also uses these namespace prefix definitions:</p>
@@ -159,6 +173,8 @@
 <li>oslc_rm : <code>http://open-services.net/ns/rm#</code> [[OSLCRM]]</li>
 <li>oslc_qm : <code>http://open-services.net/ns/qm#</code> [[OSLCQM]]</li>
 </ul>
+</section>
+
 </section>
 
 <section id="cmVocab">
@@ -170,6 +186,8 @@
         data-include-replace='true'
         data-include-format='html'></div>
 </section>
+  
+
 
 
 <section id="resourceDefinitions">
@@ -283,15 +301,15 @@
 </tr>
 <tr>
   <td>oslc_cm:Fixed</td>
-  <td></td>
+  <td>The issue is resolved or fixed but the resolution or fix has not yet been verified.</td>
 </tr>
 <tr>
   <td>oslc_cm:Approved</td>
-  <td></td>
+  <td>The resolution or fix is approved and can be delivered.</td>
 </tr>
 <tr>
   <td>oslc_cm:Reviewed</td>
-  <td></td>
+  <td>The resolution or fix has been reviewed.</td>
 </tr>
 <tr>
   <td>oslc_cm:Verified</td>
@@ -300,8 +318,8 @@
 </tbody>
 </table>
 
-<p>If a Change Request has oslc_cm:state value oslc</em>cm:In-progress, it
-    <strong>SHOULD NOT</strong> have oslc_cm:state values oslc</em>cm:Fixed
+<p>If a Change Request has oslc_cm:state value oslc_cm:In-progress, it
+    <strong>SHOULD NOT</strong> have oslc_cm:state values oslc_cm:Fixed
     or oslc_cm:Closed.</p>
 </section>
 
@@ -424,5 +442,11 @@
 
 </section>
 
+<section class="appendix informative" id="history">
+<h2>Change History</h2>
+<p>Below is a summary of some of the changes since Committee Specification Draft:</p>
+<ul>
+</ul>
+</section>
 </body>
 </html>
