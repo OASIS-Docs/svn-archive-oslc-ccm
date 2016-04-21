@@ -593,7 +593,8 @@ If the property is absent, no baseline of this stream has been taken."""^^rdf:XM
     oslc:property
         <#ctype> ,
         <#configuration> ,
-        <#contributionOrder> .
+        <#contributionOrder> ,
+        <#overrides> .
 
 <#ctype>
     a                        oslc:Property ;
@@ -843,7 +844,8 @@ Providers MAY treat this property as read-only."""^^rdf:XMLLiteral .
     oslc:representation      oslc:Reference ;
     oslc:valueType           oslc:Resource ;
     oslc:range               oslc_config:Configuration ;
-    dcterms:description      """A reference to a configuration modified by a change set configuration."""^^rdf:XMLLiteral .
+    dcterms:description      """A reference to a configuration modified by a change set configuration.
+    """^^rdf:XMLLiteral .
 
 <#CSelections>
     a                        oslc:ResourceShape ;
