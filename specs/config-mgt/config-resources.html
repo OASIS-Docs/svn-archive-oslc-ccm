@@ -177,7 +177,7 @@
     data-include-format='html'>
   </div>
 </section>
-<section id='context'>
+<section id="configcontext">
   <h4>Configuration context</h4>
   <p>Since concept resource URIs for versioned resources do not inherently identify a specific version of that resource,
     a client SHOULD provide a configuration context within which the concept resource is resolved to a specific version.</p>
@@ -191,10 +191,12 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
       <pre class='example'>GET /resources/conceptResourceA?oslc_config.context=%3Chttp%3A//example.com/configurations/myConfiguration1%3E HTTP/1.1</pre>
     </li>
   </ul>
+  <p>TBD - define syntax of Configuration-Context header by referring to IETF RFC.</p>
   <p>If a configuration context is not provided, the server MAY provide a default configuration, or the request MAY fail.
     A default configuration context MAY be established by the user and the system in an appropriate manner -
     possibly stored in a preference, picked up from an initial resource, selected from a dialog, etc.</p>
-  <p>While navigating between resources, resources or links of certain types may indicate that a different context is to be used when following links from that resource.
+  <p class="note" title="Implicitly defined configuration contexts">While navigating between resources,
+    resources or links of certain types may indicate that a different context is to be used when following links from that resource.
     Any such semantics should be defined by the specifications for such resource and link types; none are defined by this specification.</p>
 </section>
 <section id='componentoperations'>
@@ -358,24 +360,6 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
   <p>Tools providing versioned resources using configuration management systems SHOULD provide delegated user interface dialogs
     for selection of versioned resources in the context of a configuration,
     and MAY provide delegated user interface dialogs for creation of versioned resources in the context of a configuration.</p>
-</section>
-<section id="configcontext">
-  <h2>Configuration Context</h2>
-  <p>A client requests a specific configuration context in one of two ways:</p>
-  <ul>
-    <li>When performing a GET on a concept URI, add an <code>Configuration-Context</code> header, passing the URI of a configuration resource as the value:
-      <pre class='example'>GET /resources/conceptResourceA HTTP/1.1
-Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
-    </li>
-    <li>When performing a GET on a concept URI, add a query string <code>oslc_config.context</code> and the encoded configuration URI to the end of the request URI:
-      <pre class='example'>GET /resources/conceptResourceA?oslc_config.context=%3Chttp%3A//example.com/configurations/myConfiguration1%3E HTTP/1.1</pre>
-    </li>
-  </ul>
-  <p>TBD - define syntax of Configuration-Context header by referring to IETF RFC.</p>
-  <p>If a configuration context is not provided, the server MAY provide a default configuration, or the request MAY fail.</p>
-  <p class="note" title="Implicitly defined configuration contexts">While navigating between resources,
-    resources or links of certain types may indicate that a different context is to be used when following links from that resource.
-    Any such semantics should be defined by the specifications for such resource and link types; none are defined by this specification.</p>
 </section>
 <section id="compact">
   <h2>Compact Rendering</h2>
