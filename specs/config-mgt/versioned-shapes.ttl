@@ -202,7 +202,7 @@ Each resource SHOULD have one instance of this property."""^^rdf:XMLLiteral .
     oslc:range               oslc:ServiceProvider ;
     oslc:readOnly            true ;
     dcterms:description      """A link to the resource's OSLC Service Provider.
-If the subject resource is available from a service provider that implements multiple domain specifications,
+If the subject resource is available from an application that implements multiple domain specifications,
 there can be multiple values for this property."""^^rdf:XMLLiteral .
 
 <#shortId>
