@@ -192,6 +192,11 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
     </li>
   </ul>
   <p>TBD - define syntax of Configuration-Context header by referring to IETF RFC.</p>
+  <p>A server MUST support both these methods of passing configuration context.</p>
+  <p>If a request contains both a header and a query string, the server MUST use the query string.
+    Servers SHOULD reject requests that contain two or more different configuration contexts passed in query strings.</p>
+  <p>Where the Configuration-Context header is used on a request, a server SHOULD include in the response a header
+  <code>Vary=Configuration-Context</code> so that different configuration contexts do not use a previously cached response.</p>
   <p>If a configuration context is not provided, the server MAY provide a default configuration, or the request MAY fail.
     A default configuration context MAY be established by the user and the system in an appropriate manner -
     possibly stored in a preference, picked up from an initial resource, selected from a dialog, etc.</p>
