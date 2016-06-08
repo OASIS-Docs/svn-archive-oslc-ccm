@@ -296,12 +296,12 @@ requirements.</p>
 <tr>
   <td>Partial Resource Representations</td>
   <td>MAY / MUST</td>
-  <td>OSLC services MUST support request for a subset of a resource’s properties via the oslc.properties URL parameter retrieval via HTTP GET and MAY support via HTTP PUT</td>
+  <td>OSLC services MUST support request for a subset of a resource’s properties via the oslc.properties URL parameter retrieval via HTTP GET</td>
 </tr>
 <tr>
   <td>Partial Update</td>
   <td>MAY</td>
-  <td>OSLC services MAY support partial update of resources using patch semantics</td>
+  <td>OSLC services MAY support partial update of resources using patch semantics and MAY support via HTTP PUT</td>
 </tr>
 <tr>
   <td>Discovery</td>
@@ -417,15 +417,16 @@ requirements.</p>
 
 <p>For HTTP GET response formats for Query requests,</p>
 
-<p>CM servers MUST provide Turtle and JSON-LD, and MAY provide RDF/XML, XML, and Atom Syndication Format XML representations.</p>
+<p>CM servers MUST provide Turtle and JSON-LD, SHOULD provide RDF/XML, XML, and MAY provide Atom Syndication Format XML representations.</p>
 
 <p>When CM clients request:</p>
 
 <ul>
-<li><code>application/rdf+xml</code> CM servers MUST respond with RDF/XML representation without restrictions.</li>
+<li><code>text/turtle</code> CM servers MUST respond with Turtle representation.</li>
 <li><code>application/ld+json</code> CM servers MUST respond with JSON-LD representation.</li>
-<li><code>application/xml</code> CM servers MUST respond with OSLC-defined abbreviated XML representation as defined in the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a></li>
-<li><code>application/atom+xml</code> CM servers MUST respond with Atom Syndication Format XML representation as defined in the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a></li>
+<li><code>application/rdf+xml</code> CM servers SHOULD respond with RDF/XML representation without restrictions.</li>
+<li><code>application/xml</code> CM servers SHOULD respond with OSLC-defined abbreviated XML representation as defined in the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a></li>
+<li><code>application/atom+xml</code> CM servers SHOULD respond with Atom Syndication Format XML representation as defined in the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a></li>
 <li>The Atom Syndication Format XML representation SHOULD use RDF/XML representation without restrictions for the atom:content entries representing the resource representations.</li>
 </ul>
 
@@ -497,7 +498,7 @@ requirements.</p>
 <ul>
   <li><b>The property</b>: OSLC recommends using the rdfs:label property of the rdf:Property from the vocabulary to display the property.</li>
   <li><b>The value, or object of the triple</b>: OSLC recommends using OSLC resource preview [[!OSLCResourcePreview]] to obtain an appropriate icon and label, and possibly a small and/or large dialog for displaying the object.</li>
-  <li><b>The link</b>: The link is a combination of the subject, predicate and object of the triple (RDF statement or assertion). OSLC recommends using a reified statement to provide a label for a link that describes the assertion itself.</li>
+  <li><b>The link</b>: The link is a combination of the subject, predicate and object of the triple (RDF statement or assertion). In the case where the link requires a unique label that is not available from the target resource, only then OSLC servers may support a dcterms:title on a reified statement to provide a label for a link that describes the assertion itself.</li>
 </ul></p> 
 
 <p>Turtle example using a reified statement:</p>
@@ -620,7 +621,7 @@ requirements.</p>
 <section id="deprecatedTerms">
 <h3 id="deprecatedterms">Deprecated terms</h3>
 
-<p>Since the initial development of the [[OSLCCM20]] specification, there have been a number of properties that are no longer recommended for use and therefore marked as deprecated.  Details about the reason for being marked as such and backwards compatibility items, refer to the <a href="http://open-services.net/wiki/change-management/Issues-2.0/">CM 2.0 Issues page</a>.</p>
+<p>A number of terms introduced in early development of the OSLC Change Management domain were deprecated in the finalized [[OSLCCM20]] specification. These terms are summarized here in order to indicate they remain deprecated.</p>
 
 <table class="table-code-shrink table-nudged table-shrink">
 <thead>
@@ -722,7 +723,7 @@ requirements.</p>
 
 <section id="changesFrom2">
 <h2>Changes from 2.0</h2>
-
+<p>The following lists the significant vocabulary changes that were introduced in this specification. The changes are all upward compatible additions and therefore do not introduce incompatibilities with version 2.0.
 <ul>
 <li>Added <em>oslc_cm:priority</em> and <em>oslc_cm:severity</em></li>
 <li>Added new change management types</li>
