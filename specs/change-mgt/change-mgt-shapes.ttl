@@ -1,16 +1,20 @@
 @prefix foaf:    <http://xmlns.com/foaf/0.1/> .
 @prefix oslc_cm: <http://open-services.net/ns/cm#> .
+@prefix oslc_config:  <http://open-services.net/ns/config#> .
 @prefix oslc:    <http://open-services.net/ns/core#> .
 @prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix oslc_rm: <http://open-services.net/ns/rm#> .
 
-<#ChangeRequest>  a     oslc:ResourceShape ;
+oslc_cm:ChangeRequestShape  
+        a oslc:ResourceShape ;
         oslc:describes  oslc_cm:ChangeRequest ;
         dcterms:title   "A general type for records in a Change Management." ;
         oslc:property
             <#affectsPlanItem>,
             <#affectsRequirement>,
+            <#affectedByDefect>,
             <#closeDate>,
             <#contributor>,
             <#created>,
@@ -24,19 +28,21 @@
             <#relatedChangeRequest>,
             <#shortTitle>,
             <#status>,
+            <#state>,
             <#subject>,
             <#title>,
             <#tracksChangeSet>,
             <#type>
         .
 
-<#Defect>  a                 oslc:ResourceShape ;
+<#DefectShape>  a                 oslc:ResourceShape ;
         oslc:describes       oslc_cm:Defect ;
         dcterms:title        "A software or product defect." ;
         dcterms:description  "Used to report defects in testing." ;
         oslc:property
             <#affectsPlanItem>,
             <#affectsRequirement>,
+            <#affectedByDefect>,
             <#closeDate>,
             <#contributor>,
             <#created>,
@@ -51,18 +57,20 @@
             <#severity>,
             <#shortTitle>,
             <#status>,
+            <#state>,
             <#subject>,
             <#title>,
             <#tracksChangeSet>,
             <#type>
         .
 
-<#Enhancement>  a       oslc:ResourceShape ;
+<#EnhancementShape>  a       oslc:ResourceShape ;
         oslc:describes  oslc_cm:Enhancement ;
         dcterms:title   "A request for new functionality." ;
         oslc:property
             <#affectsPlanItem>,
             <#affectsRequirement>,
+            <#affectedByDefect>,
             <#closeDate>,
             <#contributor>,
             <#created>,
@@ -77,19 +85,21 @@
             <#relatedChangeRequest>,
             <#shortTitle>,
             <#status>,
+            <#state>,
             <#subject>,
             <#title>,
             <#tracksChangeSet>,
             <#type>
         .
 
-<#ReviewTask>  a             oslc:ResourceShape ;
+<#ReviewTaskShape>  a             oslc:ResourceShape ;
         oslc:describes       oslc_cm:ReviewTask ;
         dcterms:title        "A request to make a changes and review the change." ;
         dcterms:description  "A review task can be used to request and approve changes to requirements, test plans, test cases or other resources." ;
         oslc:property
             <#affectsPlanItem>,
             <#affectsRequirement>,
+            <#affectedByDefect>,
             <#closeDate>,
             <#contributor>,
             <#created>,
@@ -103,6 +113,7 @@
             <#relatedChangeRequest>,
             <#shortTitle>,
             <#status>,
+            <#state>,
             <#subject>,
             <#title>,
             <#tracksChangeSet>,
@@ -110,13 +121,14 @@
             <#type>
         .
 
-<#Task>  a                   oslc:ResourceShape ;
+<#TaskShape>  a                   oslc:ResourceShape ;
         oslc:describes       oslc_cm:Task ;
         dcterms:title        "An executable and trackable activity." ;
         dcterms:description  "Used to track assigned work that to be completed within a certain time." ;
         oslc:property
             <#affectsPlanItem>,
             <#affectsRequirement>,
+            <#affectedByDefect>,
             <#closeDate>,
             <#contributor>,
             <#created>,
@@ -130,6 +142,7 @@
             <#relatedChangeRequest>,
             <#shortTitle>,
             <#status>,
+            <#state>,
             <#subject>,
             <#title>,
             <#tracksChangeSet>,
@@ -159,7 +172,7 @@
         oslc:name                "affectsRequirement" ;
         oslc:occurs              oslc:Zero-or-many ;
         oslc:propertyDefinition  oslc_cm:affectsRequirement ;
-        oslc:range               <http://open-services.net/ns/rm#Requirement> ;
+        oslc:range               oslc_rm:Requirement ;
         oslc:representation      oslc:Reference ;
         oslc:valueType           oslc:Resource ;
         dcterms:description      "Change request affecting a Requirement. It is likely that the target resource will be an <code>oslc_rm:Requirement</code> but that is not necessarily the case."^^rdf:XMLLiteral ;
@@ -227,7 +240,7 @@
         oslc:name                "implementsRequirement" ;
         oslc:occurs              oslc:Zero-or-many ;
         oslc:propertyDefinition  oslc_cm:implementsRequirement ;
-        oslc:range               <http://open-services.net/ns/rm#Requirement> ;
+        oslc:range               oslc_rm:Requirement ;
         oslc:representation      oslc:Reference ;
         oslc:valueType           oslc:Resource ;
         dcterms:description      "Implements associated Requirement. It is likely that the target resource will be an <code>oslc_rm:Requirement</code> but that is not necessarily the case."^^rdf:XMLLiteral ;
@@ -285,13 +298,20 @@
         dcterms:description      "Short name identifying a resource, often used as an abbreviated identifier for presentation to end-users. SHOULD include only content that is valid inside an XHTML &lt;span&gt; element."^^rdf:XMLLiteral ;
         dcterms:title            "Short title" .
 
-<#status>  a                      oslc:Property ;
-        oslc:name                "status" ;
+# deprecated, use state
+#<#status>  a                      oslc:Property ;
+#        oslc:name                "status" ;
+#        oslc:occurs              oslc:Zero-or-one ;
+#        oslc:propertyDefinition  oslc_cm:status ;
+#        oslc:valueType           xsd:string ;
+#        dcterms:description      "Used to indicate the status of the change request. This property is often read-only."^^rdf:XMLLiteral .
+
+<#state>  a                      oslc:Property ;
+        oslc:name                "state" ;
         oslc:occurs              oslc:Zero-or-one ;
-        oslc:propertyDefinition  oslc_cm:status ;
-        oslc:range               oslc_cm:Status ;
-        oslc:valueType           xsd:string ;
-        dcterms:description      "Used to indicate the status of the change request. This property is read-only, but can be changed using actions."^^rdf:XMLLiteral .
+        oslc:propertyDefinition  oslc_cm:state ;
+        oslc:range               oslc_cm:State ;
+        dcterms:description      "Used to indicate the state of the change request. This property is read-only, but could be changed using OSLC Actions."^^rdf:XMLLiteral .
 
 <#subject>  a                    oslc:Property ;
         oslc:name                "subject" ;
@@ -311,6 +331,7 @@
         oslc:name                "tracksChangeSet" ;
         oslc:occurs              oslc:Zero-or-many ;
         oslc:propertyDefinition  oslc_cm:tracksChangeSet ;
+        oslc:range               oslc_config:ChangeSet ;
         oslc:representation      oslc:Reference ;
         oslc:valueType           oslc:Resource ;
         dcterms:description      "Tracks a resource that represents a set of changes on the resource."^^rdf:XMLLiteral ;
@@ -320,7 +341,7 @@
         oslc:name                "tracksRequirement" ;
         oslc:occurs              oslc:Zero-or-many ;
         oslc:propertyDefinition  oslc_cm:tracksRequirement ;
-        oslc:range               <http://open-services.net/ns/rm#Requirement> ;
+        oslc:range               oslc_rm:Requirement ;
         oslc:representation      oslc:Reference ;
         oslc:valueType           oslc:Resource ;
         dcterms:description      "Tracks the associated Requirement or Requirement ChangeSet resources. It is likely that the target resource will be an <code>oslc_rm:Requirement</code> but that is not necessarily the case."^^rdf:XMLLiteral ;

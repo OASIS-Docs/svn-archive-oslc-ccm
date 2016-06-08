@@ -148,6 +148,13 @@
     contributed user interfaces, as much as possible and not require a service
     provider to expose its complete data model and application logic.</p>
 
+<figure>
+  <img src="OSLCV3_CM.png" />
+  <figcaption>OSLC Change Management 3.0 Overview</figcaption>
+</figure>
+
+
+
 <section id="terminology">
 <h1>Terminology</h1>
 <p>Terminology is based on OSLC Core Overview [[!OSLCCore3]], W3C Linked Data
@@ -203,7 +210,7 @@
 <ul>
 <li><strong>related</strong> - Identifies a loose relationship between a Change Request and referenced resource. These relationships can be used to name associated resources managed by other service providers.</li>
 <li><strong>tracks</strong> - Identifies that a Change Request is used to track the lifecycle of referenced resource. From the CM tool perspective, these relationships can be used to track work that needs to be done for referenced resources.</li>
-<li><strong>affects</strong> - Indicates that the Change Request affects, has been predetermined to have impact, related resource. These property relationships can be used to understand the potential impact of referenced resources.</li>
+<li><strong>affects</strong> - Indicates that the Change Request affects, or has been predetermined to have impact on, the related resource. These property relationships can be used to understand the potential impact of referenced resources.</li>
 </ul>
 
 <section id="defect">
@@ -275,9 +282,9 @@
 
 </section>
 
-<section id="state">
-<h3>Resource: State</h3>
-
+<section id="status">
+<h3>Resource: Status</h3>
+<p>Defines a set of standard values for property oslc_cm:status.</p>
 <ul>
 <li><strong>Name:</strong> <code>State</code></li>
 <li><strong>Type URI</strong> <code>http://open-services.net/ns/cm#State</code></li>
@@ -296,7 +303,7 @@
   <td>Completely done, no further fixes or fix verification is needed.</td>
 </tr>
 <tr>
-  <td>oslc_cm:In-progress</td>
+  <td>oslc_cm:Inprogress</td>
   <td>Active work is occurring.</td>
 </tr>
 <tr>
@@ -317,10 +324,6 @@
 </tr>
 </tbody>
 </table>
-
-<p>If a Change Request has oslc_cm:state value oslc_cm:In-progress, it
-    <strong>SHOULD NOT</strong> have oslc_cm:state values oslc_cm:Fixed
-    or oslc_cm:Closed.</p>
 </section>
 
 <section id="priority">
@@ -330,8 +333,6 @@
 <li><strong>Name:</strong> <code>Priority</code></li>
 <li><strong>Type URI</strong> <code>http://open-services.net/ns/cm#Priority</code></li>
 </ul>
-
-<p><strong>NEEDS UPDATE</strong>: Improve descriptions.</p>
 
 <table class="ruled">
 <thead>
@@ -343,19 +344,19 @@
 <tbody>
 <tr>
   <td>oslc_cm:High</td>
-  <td>Highest priority.</td>
+  <td>Highest priority, action on the change request highly recommended.</td>
 </tr>
 <tr>
   <td>oslc_cm:Medium</td>
-  <td>It can wait, but not forever.</td>
+  <td>Acting on the change request can wait, but not forever.</td>
 </tr>
 <tr>
   <td>oslc_cm:Low</td>
-  <td>OK if you never get to it.</td>
+  <td>Action on the change request can be safely deferred.</td>
 </tr>
 <tr>
   <td>oslc_cm:PriorityUnassigned</td>
-  <td>Intentionally set blank.</td>
+  <td>The priority of the change request is intentionally not set.</td>
 </tr>
 </tbody>
 </table>
