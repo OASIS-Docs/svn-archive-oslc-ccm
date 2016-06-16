@@ -213,6 +213,23 @@
 <li><strong>affects</strong> - Indicates that the Change Request affects, or has been predetermined to have impact on, the related resource. These property relationships can be used to understand the potential impact of referenced resources.</li>
 </ul>
 
+<section id="changerequest">
+<h3 id="resourcechangerequestresource_changerequest">Resource: ChangeRequest</h3>
+
+<p>The Change Request resource properties are not limited to the ones defined
+    in this specification, service providers may provide additional properties.
+    It is recommended that any additional properties exist in their own unique
+    namespace and not use the namespaces defined in these specifications.</p>
+
+<div title='Shape for oslc_cm:ChangeRequest'
+        data-include='change-mgt-shapes.ttl#ChangeRequestShape'
+        data-oninclude='shapeToSpec'
+        data-include-sync='true'
+        data-include-replace='true'
+        data-include-format='html'></div>
+
+</section>
+
 <section id="defect">
 <h3>Resource: Defect</h3>
 
@@ -220,7 +237,7 @@
     defects in testing.</p>
 
 <div title='Shape for oslc_cm:Defect'
-        data-include='change-mgt-shapes.ttl#Defect'
+        data-include='change-mgt-shapes.ttl#DefectShape'
         data-oninclude='shapeToSpec'
         data-include-sync='true'
         data-include-replace='true'
@@ -232,7 +249,7 @@
 <h3>Resource: Enhancement</h3>
 
 <div title='Shape for oslc_cm:Enhancement'
-        data-include='change-mgt-shapes.ttl#Enhancement'
+        data-include='change-mgt-shapes.ttl#EnhancementShape'
         data-oninclude='shapeToSpec'
         data-include-sync='true'
         data-include-replace='true'
@@ -244,7 +261,7 @@
 <h3>Resource: ReviewTask</h3>
 
 <div title='Shape for oslc_cm:ReviewTask'
-        data-include='change-mgt-shapes.ttl#ReviewTask'
+        data-include='change-mgt-shapes.ttl#ReviewTaskShape'
         data-oninclude='shapeToSpec'
         data-include-sync='true'
         data-include-replace='true'
@@ -256,25 +273,7 @@
 <h3 id="resourcetask">Resource: Task</h3>
 
 <div title='Shape for oslc_cm:Task'
-        data-include='change-mgt-shapes.ttl#Task'
-        data-oninclude='shapeToSpec'
-        data-include-sync='true'
-        data-include-replace='true'
-        data-include-format='html'></div>
-
-</section>
-
-<section id="changerequest">
-<h3 id="resourcechangerequestresource_changerequest">Resource: ChangeRequest</h3>
-
-<!-- TODO: Move this comment into a general section before defining each type -->
-<p>The Change Request resource properties are not limited to the ones defined
-    in this specification, service providers may provide additional properties.
-    It is recommended that any additional properties exist in their own unique
-    namespace and not use the namespaces defined in these specifications.</p>
-
-<div title='Shape for oslc_cm:ChangeRequest'
-        data-include='change-mgt-shapes.ttl#ChangeRequest'
+        data-include='change-mgt-shapes.ttl#TaskShape'
         data-oninclude='shapeToSpec'
         data-include-sync='true'
         data-include-replace='true'
