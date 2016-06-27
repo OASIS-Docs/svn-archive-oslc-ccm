@@ -182,7 +182,7 @@
     a client SHOULD provide a configuration context within which the concept resource is resolved to a specific version.</p>
   <p>A client requests a specific configuration context in one of two ways:</p>
   <ul>
-    <li>When performing a GET on a concept URI, add an <code>Configuration-Context</code> header, passing the URI of a configuration resource as the value:
+    <li>When performing a GET on a concept URI, add a <code>Configuration-Context</code> header, passing the URI of a configuration resource as the value:
       <pre class='example'>GET /resources/conceptResourceA HTTP/1.1
 Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
     </li>
@@ -196,12 +196,29 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
     Servers SHOULD reject requests that contain two or more different configuration contexts passed in query strings.</p>
   <p>Where the Configuration-Context header is used on a request, a server SHOULD include in the response a header
   <code>Vary=Configuration-Context</code> so that different configuration contexts do not use a previously cached response.</p>
-  <p>If a configuration context is not provided, the server MAY provide a default configuration, or the request MAY fail.
-    A default configuration context MAY be established by the user and the system in an appropriate manner -
-    possibly stored in a preference, picked up from an initial resource, selected from a dialog, etc.</p>
   <p class="note" title="Implicitly defined configuration contexts">While navigating between resources,
     resources or links of certain types may indicate that a different context is to be used when following links from that resource.
     Any such semantics should be defined by the specifications for such resource and link types; none are defined by this specification.</p>
+<section class='red'>
+  <h4>Default configuration</h4>
+    <p>If a configuration context is not provided or implied, the server MAY provide a default configuration, or the request MAY fail.
+     A provider MAY include a <code>oslc_config:configurationSettings</code> link in the OSLC Service resource,
+     referencing an <code>oslc:ConfigurationsSettings</code> resource. That resource MAY contain
+     an <code>oslc_config:defaultConfiguration</code> property whose value is the URI of the default configuration to be used by that service.
+     An <code>oslc_config:defaultConfiguration</code> property with an rdf:nil value implies there is no default configuration, so requests with no context will fail.
+     Servers MAY support a PUT on <code>oslc:ConfigurationsSettings</code> resource as a way to set the default configuration.
+     Servers MAY provide other ways for users to set the default configuration.</p>
+</section>
+<section class='red'>
+  <h4>Identifying the configuration used by a request</h4>
+  <p>Where the response to a GET is a single versioned resource,
+    the server SHOULD include a <code>Configuration-Context</code> header
+    indicating the precise configuration in which that resource was found.
+    Note this is frequently not the same as the context on the request:
+    the context on the request is likely to be a global configuration,
+    while the context on the response, if present, MUST be the leaf-level provider-specific configuration used to resolve the version.
+    This could be either a direct or indirect contribution to the requested context, or it could be the default configuration.</p>
+</section>
 </section>
 <section id='componentoperations'>
   <h2>Supported Operations on Components</h2>
@@ -234,6 +251,9 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
     <li>DELETE a configuration; providers MAY refuse to delete configurations that are part of or referenced by existing baselines.</li>
   </ul>
   <p>A configuration provider MAY support PATCH on a configuration to update the tags and/or the set of contributed configurations.</p>
+  <p class='note'><span class='red'>Since providers may support deletion of baselines, clients must not assume that references to baselines can be resolved;
+  like any other resource, clients must be prepared to handle 404 errors. Since baselines are normally linked into a provenance chain
+  using the <code>oslc_config:previousBaseline</code> property, servers may elect to leave a stub resource behind instead of truly deleting a baseline.</span></p>
 </section>
 <section id='citemoperations'>
   <h2>Supported Operations on Versioned Resources in a Configuration Context</h2>
@@ -321,7 +341,7 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
 </section>
 <section id='contributions'>
   <h2>Contributions and Overrides</h2>
-  <p class='red'>Global configurations, and possible other types of configuration, support aggregation of multiple configurations,
+  <p>Global configurations, and possible other types of configuration, support aggregation of multiple configurations,
     using the <code>oslc_config:Contribution</code> resource. Changes to contributions are made using PUT.
     For change sets, and possibly other use cases, a configuration or contribution can override another configuration contributed to the overall hierarchy.
     An override relationship may be specified at the configuration level (for change sets that apply to a specific base configuration)
@@ -342,8 +362,8 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
     <li>The contributed configurations are examined in the order determined by the <code>oslc_config:contributionOrder</code> property.
       If that property is missing, or does not define a unique order for a contribution, then the search order for that contribution is undefined.</li>
     <li>For each contributed configuration found in step 2, the search recurses starting at step 1.</li>
-    <li><span class='red'>If any contribution has an <code>oslc_config:overrides</code> property, the configuration referenced by that property MUST be ignored if and when it is encountered
-      later in the search - including any contributions to the overriden configuration.</span>
+    <li>If any contribution has an <code>oslc_config:overrides</code> property, the configuration referenced by that property MUST be ignored if and when it is encountered
+      later in the search - including any contributions to the overriden configuration.</li>
   </ol>
 
 </section>
