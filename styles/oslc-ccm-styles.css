@@ -6,3 +6,6 @@
 .indent {
 	margin-left: 2em;
 }
+ul.toc {
+	list-style-type: none;
+}
