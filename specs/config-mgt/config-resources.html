@@ -202,22 +202,12 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
 <section class='red'>
   <h4>Default configuration</h4>
     <p>If a configuration context is not provided or implied, the server MAY provide a default configuration, or the request MAY fail.
-     A provider MAY include a <code>oslc_config:configurationSettings</code> link in the OSLC Service resource,
+     A provider MAY include an <code>oslc_config:configurationSettings</code> link in the OSLC Service resource,
      referencing an <code>oslc:ConfigurationsSettings</code> resource. That resource MAY contain
      an <code>oslc_config:defaultConfiguration</code> property whose value is the URI of the default configuration to be used by that service.
-     An <code>oslc_config:defaultConfiguration</code> property with an rdf:nil value implies there is no default configuration, so requests with no context will fail.
+     An <code>oslc_config:defaultConfiguration</code> property with an rdf:nil value implies there is no default configuration, so requests with no context MUST fail.
      Servers MAY support a PUT on <code>oslc:ConfigurationsSettings</code> resource as a way to set the default configuration.
      Servers MAY provide other ways for users to set the default configuration.</p>
-</section>
-<section class='red'>
-  <h4>Identifying the configuration used by a request</h4>
-  <p>Where the response to a GET is a single versioned resource,
-    the server SHOULD include a <code>Configuration-Context</code> header
-    indicating the precise configuration in which that resource was found.
-    Note this is frequently not the same as the context on the request:
-    the context on the request is likely to be a global configuration,
-    while the context on the response, if present, MUST be the leaf-level provider-specific configuration used to resolve the version.
-    This could be either a direct or indirect contribution to the requested context, or it could be the default configuration.</p>
 </section>
 </section>
 <section id='componentoperations'>
