@@ -243,7 +243,7 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
   <p>A configuration provider MAY support PATCH on a configuration to update the tags and/or the set of contributed configurations.</p>
   <p class='note'><span class='red'>Since providers may support deletion of baselines, clients must not assume that references to baselines can be resolved;
   like any other resource, clients must be prepared to handle 404 errors. Since baselines are normally linked into a provenance chain
-  using the <code>oslc_config:previousBaseline</code> property, servers may elect to leave a stub resource behind instead of truly deleting a baseline.</span></p>
+  using the <code>oslc_config:previousBaseline</code> property, servers may elect to leave a stub resource (one with a minimal set of properties) behind instead of truly deleting a baseline.</span></p>
 </section>
 <section id='citemoperations'>
   <h2>Supported Operations on Versioned Resources in a Configuration Context</h2>
