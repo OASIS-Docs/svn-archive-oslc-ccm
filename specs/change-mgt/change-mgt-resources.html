@@ -79,7 +79,7 @@
     wg:           "OASIS OSLC Lifecycle Integration Change and Configuration Management (OSLC CCM) TC",
 
     // URI of the public WG page
-    wgURI:        "https://www.oasis-open.org/apps/org/workgroup/oslc-ccm/",
+    wgURI:        "https://www.oasis-open.org/committees/oslc-ccm/",
 
     // name (without the @w3c.org) of the public mailing to which comments are due
     wgPublicList: "oslc-ccm",
@@ -186,6 +186,7 @@
 
 <section id="cmVocab">
   <h2>Change Management Vocabulary Terms</h2>
+  <p>This specification defines the ChangeRequest superclass, and a number of specific, commonly occurring subclasses, properties and values. Servers may define additional ChangeRequest subclasses and provide additional properties as needed.</p>
     <div title='RDF Vocabulary for OSLC Change Management Domain'
         data-include='change-mgt-vocab.ttl'
         data-oninclude='vocabToSpec'
@@ -223,6 +224,17 @@
 
 <div title='Shape for oslc_cm:ChangeRequest'
         data-include='change-mgt-shapes.ttl#ChangeRequestShape'
+        data-oninclude='shapeToSpec'
+        data-include-sync='true'
+        data-include-replace='true'
+        data-include-format='html'></div>
+
+</section>
+
+<section id="changeNotice">
+<h3>Resource: ChangeNotice</h3>
+<div title='Shape for oslc_cm:ChangeNotice'
+        data-include='change-mgt-shapes.ttl#ChangeNoticeShape'
         data-oninclude='shapeToSpec'
         data-include-sync='true'
         data-include-replace='true'
