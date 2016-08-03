@@ -27,6 +27,14 @@ oslc_cm:ChangeRequest
   rdfs:label "ChangeRequest" ;
   rdfs:comment "The CM Change Request resource" .
 
+oslc_cm:ChangeNotice
+  a rdfs:Class ;
+  rdfs:subClassOf oslc_cm:ChangeRequest ;
+  rdfs:isDefinedBy oslc_cm: ;
+  rdfs:label "ChangeNotice" ;
+  rdfs:comment "Represents a change request that controls the authorization to address a specific set of related change requests." .
+
+
 oslc_cm:Defect
   a rdfs:Class ;
   rdfs:subClassOf oslc_cm:ChangeRequest ;
@@ -57,6 +65,18 @@ oslc_cm:Task
 
 
 # ******** Properties ********
+
+oslc:authorizor
+  a rdf:Property ;
+  rdfs:isDefinedBy oslc: ;
+  rdfs:label "authorizer" ;
+  rdfs:comment "The URI of a resource describing an agent who is responsible authorizing for and/or has authorized effort to be expended to address a set of change requests." .
+
+oslc:parent
+  a rdf:Property ;
+  rdfs:isDefinedBy oslc: ;
+  rdfs:label "parent" ;
+  rdfs:comment "The related parent change requests of the subject change request." .
 
 oslc_cm:closeDate
   a rdf:Property ;
@@ -332,67 +352,53 @@ oslc_cm:relatedTestScript
   rdfs:comment """Related test script resource. It is likely that the
 target resource will be an oslc_qm:TestScript.""" .
 
-# Individuals for oslc:usage values to designate specific ChangeRequest usages
-
-# These individuals are deprecated, new ChangeRequest types are now defined by
-# rdfs:subClassOf, not using dcterms:type or oslc:usage URIs
+# Individuals for oslc:usage values to designate specific CM ServiceProvider services
 
 oslc_cm:defect
   rdfs:isDefinedBy oslc_cm: ;
   rdfs:label "defect" ;
-  vs:term_status "archaic" ;
   rdfs:comment "Used to report defects in testing." .
 
 oslc_cm:planItem
   rdfs:isDefinedBy oslc_cm: ;
   rdfs:label "planItem" ;
-  vs:term_status "archaic" ;
   rdfs:comment "Used for associating change requests into plans (project, release, sprint, etc)." .
 
 oslc_cm:task
   rdfs:isDefinedBy oslc_cm: ;
   rdfs:label "task" ;
-  vs:term_status "archaic" ;
   rdfs:comment "Used for associating change requests into executable and track-able items." .
 
 oslc_cm:requirementsChangeRequest
   rdfs:isDefinedBy oslc_cm: ;
   rdfs:label "requirementsChangeRequest" ;
-  vs:term_status "archaic" ;
   rdfs:comment "Used for associating a change request for usage in tracking changes to a Requirements resource" .
 
 # Boolean State Predicate properties used to define a standard set of ChangeRequest states
-
-# These were defined in CM 2.0 and are deprecated in CM 3.0 which uses the oslc_cm:State enumeration
-# class to define an extensible, standard set of ChangeRequest states.
+# These values are intended to be read-only and calculated to summarize the state of a ChangeRequest
 
 oslc_cm:closed
   rdfs:isDefinedBy oslc_cm: ;
   rdfs:label "closed" ;
-  vs:term_status "archaic" ;
   rdfs:comment "Whether or not the Change Request is completely done, no further fixes or fix verification is needed." .
 
 oslc_cm:inProgress
   rdfs:isDefinedBy oslc_cm: ;
   rdfs:label "inProgress" ;
-  vs:term_status "archaic" ;
   rdfs:comment "Whether or not the Change Request in a state indicating that active work is occurring." .
 
 oslc_cm:fixed
   rdfs:isDefinedBy oslc_cm: ;
   rdfs:label "fixed" ;
-  vs:term_status "archaic" ;
   rdfs:comment "Whether or not the Change Request has been fixed." .
 
 oslc_cm:approved
   rdfs:isDefinedBy oslc_cm: ;
   rdfs:label "approved" ;
-  vs:term_status "archaic" ;
   rdfs:comment "Whether or not the Change Request has been approved." .
 
 oslc_cm:reviewed
   rdfs:isDefinedBy oslc_cm: ;
   rdfs:label "reviewed" ;
-  vs:term_status "archaic" ;
   rdfs:comment "Whether or not the Change Request has been reviewed." .
 

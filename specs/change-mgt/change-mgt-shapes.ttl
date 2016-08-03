@@ -7,6 +7,7 @@
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 @prefix oslc_rm: <http://open-services.net/ns/rm#> .
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix vs: <http://www.w3.org/2003/06/sw-vocab-status/ns#>.
 
 
 <#ChangeRequestShape> a oslc:ResourceShape ;
@@ -28,12 +29,47 @@
             <#priority>,
             <#relatedChangeRequest>,
             <#shortTitle>,
-#            <#status>,
+            <#status>,
             <#state>,
             <#subject>,
             <#title>,
             <#tracksChangeSet>,
-            <#type>
+            <#implementsRequirement>,
+            <#tracksRequirement>,
+            <#type>,
+            <#authorizor>,
+            <#parent>
+        .
+
+<#ChangeNoticeShape>  a      oslc:ResourceShape ;
+        oslc:describes       oslc_cm:Defect ;
+        dcterms:title        "A notification of a change request that requires authorization to address." ;
+        dcterms:description  "Represents a change request that controls the authorization to address a specific set of child change requests." ;
+        oslc:property
+            <#affectsPlanItem>,
+            <#affectsRequirement>,
+            <#affectedByDefect>,
+            <#closeDate>,
+            <#contributor>,
+            <#created>,
+            <#creator>,
+            <#description>,
+            <#discussedBy>,
+            <#identifier>,
+            <#instanceShape>,
+            <#modified>,
+            <#priority>,
+            <#relatedChangeRequest>,
+            <#severity>,
+            <#shortTitle>,
+            <#status>,
+            <#state>,
+            <#subject>,
+            <#title>,
+            <#tracksChangeSet>,
+            <#type>,
+            <#authorizor>,
+            <#parent>
         .
 
 <#DefectShape>  a                 oslc:ResourceShape ;
@@ -57,12 +93,14 @@
             <#relatedChangeRequest>,
             <#severity>,
             <#shortTitle>,
-#            <#status>,
+            <#status>,
             <#state>,
             <#subject>,
             <#title>,
             <#tracksChangeSet>,
-            <#type>
+            <#type>,
+            <#authorizor>,
+            <#parent>
         .
 
 <#EnhancementShape>  a       oslc:ResourceShape ;
@@ -85,12 +123,14 @@
             <#priority>,
             <#relatedChangeRequest>,
             <#shortTitle>,
-#            <#status>,
+            <#status>,
             <#state>,
             <#subject>,
             <#title>,
             <#tracksChangeSet>,
-            <#type>
+            <#type>,
+            <#authorizor>,
+            <#parent>
         .
 
 <#ReviewTaskShape>  a             oslc:ResourceShape ;
@@ -113,16 +153,18 @@
             <#priority>,
             <#relatedChangeRequest>,
             <#shortTitle>,
-#            <#status>,
+            <#status>,
             <#state>,
             <#subject>,
             <#title>,
             <#tracksChangeSet>,
             <#tracksRequirement>,
-            <#type>
+            <#type>,
+            <#authorizor>,
+            <#parent>
         .
 
-<#TaskShape>  a                   oslc:ResourceShape ;
+<#TaskShape>  a              oslc:ResourceShape ;
         oslc:describes       oslc_cm:Task ;
         dcterms:title        "An executable and trackable activity." ;
         dcterms:description  "Used to track assigned work that to be completed within a certain time." ;
@@ -142,13 +184,44 @@
             <#priority>,
             <#relatedChangeRequest>,
             <#shortTitle>,
-#            <#status>,
+            <#status>,
             <#state>,
             <#subject>,
             <#title>,
             <#tracksChangeSet>,
-            <#type>
+            <#type>,
+            <#authorizor>,
+            <#parent>
         .
+
+<#authorizor>  a                 oslc:Property ;
+        oslc:name                "authorizor" ;
+        oslc:range               foaf:Agent ;
+        oslc:occurs              oslc:Zero-or-many ;
+        oslc:propertyDefinition  oslc_cm:authorizor ;
+        oslc:valueType           oslc:AnyResource ;
+        oslc:representation      oslc:Either ;
+        dcterms:description      "Agents who are responsible authorizing and/or has authorized effort to be expended to address a set of child change requests."^^rdf:XMLLiteral .
+
+<#parent>  a           oslc:Property ;
+        oslc:name                "parent" ;
+        oslc:occurs              oslc:Zero-or-many ;
+        oslc:propertyDefinition  oslc_cm:parent ;
+        oslc:range               oslc_cm:ChangeRequest ;
+        oslc:representation      oslc:Reference ;
+        oslc:valueType           oslc:Either ;
+        dcterms:description      "The related parent change requests of the subject change request. Establishes a parent/child relationship between change requests."^^rdf:XMLLiteral ;
+        dcterms:title            "Parent of Change Request" .
+
+<#affectedByDefect>  a           oslc:Property ;
+        oslc:name                "affectedByDefect" ;
+        oslc:occurs              oslc:Zero-or-many ;
+        oslc:propertyDefinition  oslc_cm:affectedByDefect ;
+        oslc:range               oslc_cm:Defect ;
+        oslc:representation      oslc:Reference ;
+        oslc:valueType           oslc:Resource ;
+        dcterms:description      "Change request is affected by a reported defect. It is likely that the target resource will be an <code>oslc_cm:Defect</code> but that is not necessarily the case."^^rdf:XMLLiteral ;
+        dcterms:title            "Affected by Defect" .
 
 <#affectedByDefect>  a           oslc:Property ;
         oslc:name                "affectedByDefect" ;
@@ -300,12 +373,13 @@
         dcterms:title            "Short title" .
 
 # deprecated, use state
-#<#status>  a                      oslc:Property ;
-#        oslc:name                "status" ;
-#        oslc:occurs              oslc:Zero-or-one ;
-#        oslc:propertyDefinition  oslc_cm:status ;
-#        oslc:valueType           xsd:string ;
-#        dcterms:description      "Used to indicate the status of the change request. This property is often read-only."^^rdf:XMLLiteral .
+<#status>  a                     oslc:Property ;
+        vs:term_status           "archaic" ;
+        oslc:name                "status" ;
+        oslc:occurs              oslc:Zero-or-one ;
+        oslc:propertyDefinition  oslc_cm:status ;
+        oslc:valueType           xsd:string ;
+        dcterms:description      "Used to indicate the status of the change request. This property is often read-only."^^rdf:XMLLiteral .
 
 <#state>  a                      oslc:Property ;
         oslc:name                "state" ;
