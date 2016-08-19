@@ -273,5 +273,5 @@ the object can be a version resource URI, or a concept resource URI (possibly fo
     oslc:valueType           oslc:Resource ;
     dcterms:description      """A resource from which this version was derived.
 This is likely to reference an earlier version of the same concept resource;
-use of <code>prov:wasDerivedFrom</code> is recommended to indicate an earlier version of the same concept resource.
+use of <code>prov:wasDerivedFrom</code> is recommended to indicate an earlier version of a different concept resource.
 The subject of each instance of this property MUST be the concept resource URI; the object is likely to be a version resource URI."""^^rdf:XMLLiteral .
