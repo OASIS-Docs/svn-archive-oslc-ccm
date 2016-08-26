@@ -47,6 +47,7 @@ oslc_config:ChangeSet
     a rdfs:Class ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "ChangeSet" ;
+    rdfs:subClassOf oslc_config:Configuration ;
     rdfs:comment "A change set configuration represents a set of changes (including additions and removals) to some other configuration." .
 
 oslc_config:ChangeSetSelections
@@ -90,6 +91,7 @@ oslc_config:PersonalConfiguration
     a rdfs:Class ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "Contribution" ;
+    rdfs:subClassOf oslc_config:Configuration ;
     rdfs:comment "A configuration intended for use by a single agent, rather than shared." .
 
 oslc_config:Selections
