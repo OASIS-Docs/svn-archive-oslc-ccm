@@ -205,7 +205,7 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
      A provider MAY include an <code>oslc_config:configurationSettings</code> link in the OSLC Service resource,
      referencing an <code>oslc:ConfigurationsSettings</code> resource. That resource MAY contain
      an <code>oslc_config:defaultConfiguration</code> property whose value is the URI of the default configuration to be used by that service.
-     An <code>oslc_config:defaultConfiguration</code> property with an rdf:nil value implies there is no default configuration, so requests with no context MUST fail.
+     An <code>oslc_config:defaultConfiguration</code> property with an <code>rdf:nil</code> value implies there is no default configuration, so requests with no context MUST fail.
      Servers MAY support a PUT on <code>oslc:ConfigurationsSettings</code> resource as a way to set the default configuration.
      Servers MAY provide other ways for users to set the default configuration.</p>
 </section>
