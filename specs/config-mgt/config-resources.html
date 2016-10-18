@@ -199,13 +199,14 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
   <p class="note" title="Implicitly defined configuration contexts">While navigating between resources,
     resources or links of certain types may indicate that a different context is to be used when following links from that resource.
     Any such semantics should be defined by the specifications for such resource and link types; none are defined by this specification.</p>
-<section class='red'>
+<section>
   <h4>Default configuration</h4>
     <p>If a configuration context is not provided or implied, the server MAY provide a default configuration, or the request MAY fail.
      A provider MAY include an <code>oslc_config:configurationSettings</code> link in the OSLC Service resource,
      referencing an <code>oslc:ConfigurationsSettings</code> resource. That resource MAY contain
-     an <code>oslc_config:defaultConfiguration</code> property whose value is the URI of the default configuration to be used by that service.
+     at most one <code>oslc_config:defaultConfiguration</code> property whose value is the URI of the default configuration to be used by that service.
      An <code>oslc_config:defaultConfiguration</code> property with an <code>rdf:nil</code> value implies there is no default configuration, so requests with no context MUST fail.
+     The absence of the <code>oslc_config:defaultConfiguration</code> has no implication as to the presence or absence of a default configuration.
      Servers MAY support a PUT on <code>oslc:ConfigurationsSettings</code> resource as a way to set the default configuration.
      Servers MAY provide other ways for users to set the default configuration.</p>
 </section>
@@ -241,9 +242,11 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
     <li>DELETE a configuration; providers MAY refuse to delete configurations that are part of or referenced by existing baselines.</li>
   </ul>
   <p>A configuration provider MAY support PATCH on a configuration to update the tags and/or the set of contributed configurations.</p>
-  <p class='note'><span class='red'>Since providers may support deletion of baselines, clients must not assume that references to baselines can be resolved;
+  <p class='note'>Since providers may support deletion of baselines, clients must not assume that references to baselines can be resolved;
   like any other resource, clients must be prepared to handle 404 errors. Since baselines are normally linked into a provenance chain
-  using the <code>oslc_config:previousBaseline</code> property, servers may elect to leave a stub resource (one with a minimal set of properties) behind instead of truly deleting a baseline.</span></p>
+  using the <code>oslc_config:previousBaseline</code> property, servers may elect to leave a stub resource (one with a minimal set of properties) behind
+  instead of truly deleting a baseline.
+  Servers SHOULD add the property <code>oslc:archived=TRUE</code> on a reduced form of a partially deleted baseline.</p>
 </section>
 <section id='citemoperations'>
   <h2>Supported Operations on Versioned Resources in a Configuration Context</h2>
