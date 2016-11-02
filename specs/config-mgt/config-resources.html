@@ -457,6 +457,13 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
     Servers MAY use the standard HTTP response 202 Request Accepted to indicate that a request has been accepted, but may not yet be complete.
     The content and location header of this 202 response MUST be that of an <code>oslc_config:Activity</code> resource, indicating the progress
     or result of that activity. Clients SHOULD poll the Activity resource periodically until the state indicates it has finished.</p>
+  <p>Each Activity resource MUST be persisted by a server (including over a restart) for a minimum of 24 hours after completion,
+    or until explicitly deleted by a client.</p>
+  <p>Clients SHOULD delete each Activity created by a long-running operation soon after the client has seen the completion of the activity,
+    or when the client is no longer interested in the result.
+    Servers MAY deny clients access to delete Activity resources including but not limited to activities still in progress,
+    or activities not created by that client,
+    or MAY require clients to have a specific role or permission to delete activities.</p>
   <div title='Resource shape for Activity'
     data-include='./activity-shapes.ttl#Activity'
     data-oninclude='shapeToSpec'
