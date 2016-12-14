@@ -71,7 +71,7 @@ Other types for the concept resource of which this is a version SHOULD use the c
     oslc:name                "accessContext" ;
     oslc:occurs              oslc:Zero-or-one ;
     oslc:propertyDefinition  acc:accessContext ;
-    oslc:representation      oslc:Reference ;
+    oslc:representation      oslc:Either ;
     oslc:valueType           oslc:Resource ;
     dcterms:description      "Indicates that this resource belongs to the specified Access Context. The subject of this property MUST be the version resource URI."^^rdf:XMLLiteral .
 
@@ -155,14 +155,14 @@ SHOULD include only content that is valid and suitable inside an XHTML <code>&lt
     oslc:propertyDefinition  dcterms:identifier ;
     oslc:valueType           xsd:string ;
     oslc:readOnly            true ;
-    dcterms:description      "A unique identifier for this component."^^rdf:XMLLiteral .
+    dcterms:description      "A unique identifier for this resource."^^rdf:XMLLiteral .
 
 <#instanceShape>
     a                        oslc:Property ;
     oslc:name                "instanceShape" ;
     oslc:occurs              oslc:Zero-or-one ;
     oslc:propertyDefinition  oslc:instanceShape ;
-    oslc:representation      oslc:Reference ;
+    oslc:representation      oslc:Either ;
     oslc:valueType           oslc:Resource ;
     oslc:range               oslc:ResourceShape ;
     oslc:readOnly            true ;
