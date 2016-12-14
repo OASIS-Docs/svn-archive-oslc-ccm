@@ -7,6 +7,7 @@
 @prefix rdfs:           <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:            <http://www.w3.org/2001/XMLSchema#> .
 
+
 # ============================ Activity shape ============================
 
 <#Activity>
@@ -16,11 +17,13 @@
     dcterms:description     """An activity is a read-only resource representing a long-running operation, such as recursive baseline or stream creation."""^^rdf:XMLLiteral ;
     oslc:property
         <#acttype> ,
-        <#created> ,
+        <#actcreated> ,
         <#creator> ,
         <#modified> ,
         <#progress> ,
-        <#references> ,
+        <#progressMessage> ,
+        <#actreferences> ,
+        <#error> ,
         <#state> ,
         <#title> ,
         <#verdict> .
@@ -37,7 +40,7 @@
     dcterms:description      """A resource type URI. An Activity MUST have a resource type of <code>oslc_config:Activity</code>,
 and MAY have other types."""^^rdf:XMLLiteral .
 
-<#created>
+<#actcreated>
     a                        oslc:Property ;
     oslc:name                "created" ;
     oslc:propertyDefinition  dcterms:created ;
@@ -77,7 +80,17 @@ The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>
     oslc:valueType           xsd:integer ;
     dcterms:description      "The percentage (0-100) of completion, if known."^^rdf:XMLLiteral .
 
-<#references>
+<#progressMessage>
+    a                        oslc:Property ;
+    oslc:name                "progressMessage" ;
+    oslc:propertyDefinition  oslc_config:progressMessage ; # should really be in the Automation namespace
+    oslc:occurs              oslc:Zero-or-one ;
+    oslc:readOnly            true ;
+    oslc:valueType           rdf:XMLLiteral ;
+    dcterms:description      """Descriptive text about the progress of the activity represented as rich text in XHTML content.
+SHOULD include only content that is valid and suitable inside an XHTML <code>&lt;div&gt;</code> element."""^^rdf:XMLLiteral .
+
+<#actreferences>
     a                        oslc:Property ;
     oslc:name                "references" ;
     oslc:propertyDefinition  dcterms:references ;
@@ -86,11 +99,9 @@ The link target is usually a <code>foaf:Person</code> or <code>foaf:Agent</code>
     oslc:valueType           oslc:AnyResource ;
     oslc:representation      oslc:Either ;
     dcterms:description      """A reference to a resource providing more details about the progress or result of the activity.
-For successful baseline and stream creation, this property MUST be present, providing a link to the configuration that was created.
-For unsuccessful activities, this SHOULD be a reference to a resource providing further information,
-possibly one of type <code>oslc:Error</code>.
-For activities still in progress, this MAY be a reference to a resource providing further information.
-The resource providing further information about in progress or unsuccessful activities MAY be provided inline."""^^rdf:XMLLiteral .
+For successful or partially successful operations, this property MUST be present, providing a link to the primary resource created or affected by the operation.
+For completely unsuccessful activities, this property may be missing.
+For activities still in progress, this MAY be a reference to a resource providing further information; which MAY be provided inline."""^^rdf:XMLLiteral .
 
 <#state>
     a                        oslc:Property ;
@@ -133,3 +144,15 @@ The resource providing further information about in progress or unsuccessful act
         oslc_auto:unavailable ,
         oslc_auto:warning ;
     dcterms:description      "The result of the activity, as defined by OSLC Automation verdicts."^^rdf:XMLLiteral .
+
+<#error>
+    a                        oslc:Property ;
+    oslc:name                "error" ;
+    oslc:propertyDefinition  oslc:error ;
+    oslc:occurs              oslc:Zero-or-many ;
+    oslc:readOnly            true ;
+    oslc:valueType           oslc:AnyResource ;
+    oslc:range               oslc:Error ;
+    oslc:representation      oslc:Either ;
+    dcterms:description      """A warning or error issued by the activity.
+Instances of this property MAY appear at any time during the execution of the activity, or MAY be returned only after the activity is complete."""^^rdf:XMLLiteral .

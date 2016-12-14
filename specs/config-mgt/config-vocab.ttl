@@ -230,6 +230,12 @@ oslc_config:previousBaseline
     rdfs:range oslc_config:Baseline ;
     rdfs:comment "For a stream or a baseline, a link to the most recent baseline of the same stream." .
 
+oslc_config:progressMessage
+    a rdf:Property ;
+    rdfs:isDefinedBy oslc_config: ;
+    rdfs:label "progressMessage" ;
+    rdfs:comment "Text describing the progress of an operation." .
+
 oslc_config:selections
     a rdf:Property ;
     rdfs:isDefinedBy oslc_config: ;
