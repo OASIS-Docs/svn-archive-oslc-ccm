@@ -203,11 +203,11 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
   <h4>Default configuration</h4>
     <p>If a configuration context is not provided or implied, the server MAY provide a default configuration, or the request MAY fail.
      A provider MAY include an <code>oslc_config:configurationSettings</code> link in the OSLC Service resource,
-     referencing an <code>oslc:ConfigurationsSettings</code> resource. That resource MAY contain
+     referencing an <code>oslc_config:ConfigurationsSettings</code> resource. That resource MAY contain
      at most one <code>oslc_config:defaultConfiguration</code> property whose value is the URI of the default configuration to be used by that service.
      An <code>oslc_config:defaultConfiguration</code> property with an <code>rdf:nil</code> value implies there is no default configuration, so requests with no context MUST fail.
      The absence of the <code>oslc_config:defaultConfiguration</code> has no implication as to the presence or absence of a default configuration.
-     Servers MAY support a PUT on <code>oslc:ConfigurationsSettings</code> resource as a way to set the default configuration.
+     Servers MAY support a PUT on <code>oslc_config:ConfigurationsSettings</code> resource as a way to set the default configuration.
      Servers MAY provide other ways for users to set the default configuration.</p>
 </section>
 </section>
