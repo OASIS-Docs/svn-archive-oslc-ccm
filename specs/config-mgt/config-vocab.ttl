@@ -54,7 +54,7 @@ oslc_config:ChangeSetSelections
     a rdfs:Class ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "ChangeSetSelections" ;
-    rdfs:subClassOf oslc:config:ChangeSet ;
+    rdfs:subClassOf oslc_config:ChangeSet ;
     rdfs:comment "A resource listing the version resources selected by a change set configuration." .
 
 oslc_config:Component
@@ -80,6 +80,12 @@ oslc_config:ConfigurationMatch
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "ConfigurationMatch" ;
     rdfs:comment "Details of a single match for a given concept resource contained in the component of a configuration context, or one of the configurations contributed to that context." .
+
+oslc_config:ConfigurationSettings
+    a rdfs:Class ;
+    rdfs:isDefinedBy oslc_config: ;
+    rdfs:label "ConfigurationSettings" ;
+    rdfs:comment "Information about settings and preferences for a Configuration Management service." .
 
 oslc_config:Contribution
     a rdfs:Class ;
@@ -188,8 +194,14 @@ oslc_config:configuration
 oslc_config:configurations
     a rdf:Property ;
     rdfs:isDefinedBy oslc_config: ;
-    rdfs:label "streams" ;
+    rdfs:label "configurations" ;
     rdfs:comment "A Linked Data Platform Container for configurations of a component." .
+
+oslc_config:configurationSettings
+    a rdfs:Property ;
+    rdfs:isDefinedBy oslc_config: ;
+    rdfs:label "configurationSettings" ;
+    rdfs:comment "A reference to information about settings and preferences for a Configuration Management service." .
 
 oslc_config:contribution
     a rdf:Property ;
