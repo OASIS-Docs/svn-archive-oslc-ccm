@@ -352,7 +352,7 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
   <ol>
     <li>The component for the context configuration itself is examined; if that component contains the given resource,
       the reference is resolved using the selections for that configuration.</li>
-    <li>The contributed configurations are examined in the order determined by the <code>oslc_config:contributionOrder</code> property.
+    <li>The contributed configurations are examined in order of increasing lexicographic values of the <code>oslc_config:contributionOrder</code> property.
       If that property is missing, or does not define a unique order for a contribution, then the search order for that contribution is undefined.</li>
     <li>For each contributed configuration found in step 2, the search recurses starting at step 1.</li>
     <li>If any contribution has an <code>oslc_config:overrides</code> property, the configuration referenced by that property MUST be ignored if and when it is encountered
