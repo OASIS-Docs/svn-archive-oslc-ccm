@@ -32,7 +32,7 @@ oslc_cm:ChangeNotice
   rdfs:subClassOf oslc_cm:ChangeRequest ;
   rdfs:isDefinedBy oslc_cm: ;
   rdfs:label "ChangeNotice" ;
-  rdfs:comment "Represents a change request that controls the authorization to address a specific set of related change requests." .
+  rdfs:comment "Represents an assignment notification of a change request. May be used also to bestow authority onto the assigned user to effect the changes." .
 
 
 oslc_cm:Defect
