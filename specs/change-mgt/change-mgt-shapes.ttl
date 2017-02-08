@@ -42,9 +42,9 @@
         .
 
 <#ChangeNoticeShape>  a      oslc:ResourceShape ;
-        oslc:describes       oslc_cm:Defect ;
+        oslc:describes       oslc_cm:ChangeNotice ;
         dcterms:title        "A notification of a change request that requires authorization to address." ;
-        dcterms:description  "Represents a change request that controls the authorization to address a specific set of child change requests." ;
+        dcterms:description  "Represents an assignment notification of a change request. May be used also to bestow authority onto the assigned user to effect the changes." ;
         oslc:property
             <#affectsPlanItem>,
             <#affectsRequirement>,
