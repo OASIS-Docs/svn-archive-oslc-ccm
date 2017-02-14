@@ -565,6 +565,8 @@ but the container referenced by the property is not."""^^rdf:XMLLiteral .
 This property can be absent for streams created as new empty streams.
 Multiple instances of this property imply the stream was initially formed from a merge from one or more baselines.
 The property is undefined for baselines; it MAY be absent, or it MAY have the same value as <code>oslc_config:baselineOfStream</code>.
+<span class='red'>If this property is present on multiple change sets overriding the same base configuration, it implies a partial ordering of those change sets,
+identifying change sets derived from earlier change sets on the same base.</span>
 Providers SHOULD treat this property as read-only after intial creation."""^^rdf:XMLLiteral .
 
 <#spreviousBaseline>
@@ -780,7 +782,7 @@ or the concept resource might not be selected in the corresponding configuration
     a                        oslc:ResourceShape ;
     oslc:describes           oslc_config:ChangeSet ;
     dcterms:title            "The shape of a ChangeSet." ;
-    dcterms:description      """A ChangeSet is a mutable configuration (a type of stream) that replaces, or identifies a set of changes to, the configuration identified by the <code>oslc_config:overrides</code> property.
+    dcterms:description      """A ChangeSet is a mutable configuration (a type of stream) that replaces, or identifies a set of changes from, the configuration identified by the <code>oslc_config:overrides</code> property.
 That overridden configuration may be either a stream or a baseline, but a change set itself may not be a baseline. Servers MAY refuse to construct a baseline of a change set configuration.
 This specification does not define the meaning of one change set overriding another change set; servers MAY treat this as an error.
 For purposes of version resolution, any contributions to the change set completely replace the contributions to the overridden configuration;

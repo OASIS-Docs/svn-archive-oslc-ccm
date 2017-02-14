@@ -358,7 +358,24 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
     <li>If any contribution has an <code>oslc_config:overrides</code> property, the configuration referenced by that property MUST be ignored if and when it is encountered
       later in the search - including any contributions to the overriden configuration.</li>
   </ol>
-
+</section>
+<section id='changesets' class='informative red'>
+  <h2>Change Sets</h2>
+  <p>Some systems use change sets to group related changes, or changes to multiple resources that must be kept together.
+    Change sets may be represented using a configuration of type <code>oslc_config:ChangeSet</code> - a special type of stream.
+    Each <code>oslc_config:ChangeSet</code> resource is related to exactly one base configuration (either a stream or a baseline),
+    using the <code>oslc_config:overrides</code> property.
+    A <code>oslc_config:ChangeSet</code> has either a complete set of replacements for the versions selected by that base configuration, or a set of changes - a delta.
+    The configuration defined by a change set thus identifies both the 'before' state (the base configuration that is modified by this change set),
+    and the 'after' state defined by the change set configuration itself.</p>
+  <p>
+    Systems that allow multiple change sets to be applied to a single base configuration should represent each such internal change set
+    as an <code>oslc_config:ChangeSet</code> resource using the same value of <code>oslc_config:overrides</code>;
+    the property <code>prov:wasDerivedFrom</code> should be used to provide a complete or partial ordering of such change sets.
+    Providers may also synthesize a combined <code>oslc_config:ChangeSet</code> resource representing the overall effect of multiple internal change sets.</p>
+  <p>
+    Systems that allow a single change set to be applied to multiple base configurations must represent that internal change set by multiple <code>oslc_config:ChangeSet</code> resources.
+    These copies may be associated with each other using properties such as <code>http://purl.org/datanode/ns#isCopyOf</code>, <code>dcterms:relation</code>, or similar.</p>
 </section>
 <section id='delegateduis'>
   <h2>Delegated UIs</h2>
@@ -475,7 +492,7 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
 <section id='skew'>
   <h2>Version and Component Skew</h2>
   <p>Version skew occurs when two or more different versions of a single configuration item (same concept resource) are present in a configuration.
-    Not all configuration management systems support version skew.
+      Not all configuration management systems support version skew.</p>
   <p>Component skew occurs when two or more configurations (typically baselines) of the same component are used in or below a parent configuration.
     Component skew can result in version skew, where the two or more different configurations of the same component
     select two or more different versions of the same concept resource in that component.</p>
