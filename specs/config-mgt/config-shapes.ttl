@@ -51,7 +51,8 @@ or through the structures within the configuration items themselves (e.g., versi
     oslc:valueType           oslc:Resource ;
     oslc:range               rdfs:Class ;
     dcterms:description      """A resource type URI. A Component MUST have a resource type of <code>oslc_config:Component</code>.
-A component MAY be a Linked Data Platform Container, containing the concept resources associated with this component.
+A component MAY be a <a href="http://www.w3.org/TR/ldp/#ldpc">Linked Data Platform Container</a>,
+containing the concept resources associated with this component.
 The members of such an <code>oslc_config:Component</code> container MUST NOT be of type <code>oslc_config:Configuration</code>;
 sub-configurations are given in the <code>oslc_config:contributions</code> property.
 No meaning is assigned to a member of type <code>oslc_config:Component</code>;
@@ -63,12 +64,14 @@ Providers MAY treat this property as read-only."""^^rdf:XMLLiteral .
     oslc:name                "configurations" ;
     oslc:propertyDefinition  oslc_config:configurations ;
     oslc:occurs              oslc:Exactly-one ;
+    oslc:readOnly            true ;
     oslc:representation      oslc:Reference ;
     oslc:valueType           oslc:Resource ;
     oslc:range               ldp:Container ;
     dcterms:description      """The <a href="http://www.w3.org/TR/ldp/#ldpc">Linked Data Platform Container</a>
 that contains all the configurations (both streams and baselines) of this component.
-Providers MAY treat this property as read-only."""^^rdf:XMLLiteral .
+This property is read-only; providers MAY also treat the referenced container as read-only.
+If it is not read-only, the container MAY have <code>oslc:resourceShape</code> properties describing the shapes of streams and baselines that may be created."""^^rdf:XMLLiteral .
 
 <#bcontributor>
     a                        oslc:Property ;
@@ -469,7 +472,8 @@ that contains all the streams derived from this baseline.
 A new stream derived from this baseline is created by a POST to this container;
 a <code>previousBaseline</code> property of the new stream MUST be set to refer to this baseline.
 Note that the <code>streams</code> property itself is immutable,
-but the container referenced by the property is not."""^^rdf:XMLLiteral .
+but the container referenced by the property is not.
+The container MAY have <code>oslc:resourceShape</code> properties describing the shapes of baselines that may be created."""^^rdf:XMLLiteral .
 
 
 
@@ -550,7 +554,8 @@ the previous value of <code>previousBaseline</code> on the stream,
 and the <code>previousBaseline</code> value on the stream MUST be updated to refer to the newly created baseline.
 The chain of <code>previousBaseline</code> links thus shows the history of baselines of a stream.
 Note that the <code>baselines</code> property itself is immutable,
-but the container referenced by the property is not."""^^rdf:XMLLiteral .
+but the container referenced by the property is not.
+The container MAY have an <code>oslc:resourceShape</code> property describing additional properties required when creating baselines."""^^rdf:XMLLiteral .
 
 <#wasDerivedFrom>
     a                        oslc:Property ;

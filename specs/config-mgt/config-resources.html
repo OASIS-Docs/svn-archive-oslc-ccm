@@ -101,14 +101,15 @@
     where an <code>oslc:domain</code> property has the value <code>http://open-services.net/ns/config#</code>.
     A global configuration provider service resource, if provided, SHOULD include the property <code>oslc:usage</code>
     with the value <code>http://open-services.net/ns/config#globalConfigurationService</code>.
-    A service with this usage propperty MUST provide all global configuration capabilities described as mandatory in this specification.</p>
+    A service with this usage property MUST provide all global configuration capabilities described as mandatory in this specification.</p>
 </section>
 <section id='componentcontainer'>
   <h2>Component Container</h2>
   <p>Configuration Management providers MUST provide a single <a href="http://www.w3.org/TR/ldp/#ldpc">Linked Data Platform Container (LDPC)</a> for all components in that provider.</p>
   <p>This component container MUST be advertised as an <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Creation_Factories">OSLC 2.0 Creation Factory</a>
     in the <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Resource_Service">Service resource</a> for the configuration server.
-</p>
+    This creation factory SHOULD provide a resource shape describing the shape of components that can be created;
+    if any properties beyond those described in this standard are required to create components, then a resource shape MUST be provided.</p>
 </section>
 <section id='config-resource-shapes' class='shapes'>
   <h2>Component and Configuration Resource Shapes</h2>
@@ -271,11 +272,13 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
     <li>DELETE: Delete the current mutable version resource in a specified stream.</li>
   </ul>
 </section>
-<section id='creation'>
+<section id='creation' class='red'>
   <h2>Creation of Baselines and Streams</h2>
   <p>When a new component is created by POSTing to the Component Container, an empty baseline for that component MUST be created automatically,
     and added to the <code>oslc_config:configurations</code> container for that component.
     The empty baseline has no contributions, no selections, and no branch.</p>
+  <section id='streamcreation' class='red'>
+  <h3>Creation of Streams</h3>
   <p>A new stream is created by POSTing to the <code>oslc_config:streams</code> container for a baseline.
     By default, the new stream inherits (MUST copy) the component, contributions, and selections of the baseline,
     but does not inherit (MUST NOT copy) the branch property.
@@ -292,13 +295,12 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
     <li><code>oslc_config:contribution</code></li>
     <li><code>oslc_config:selections</code></li>
   </ul>
-  <p>* A server MAY adjust the name properties of a configuration to maintain any name uniqueness constraints;
-    a server SHOULD NOT fail creation of a baseline or stream just because the requested name is not unique.</p>
-  <p>The server MAY ignore any additional properties,
-    or MAY return an error if those properties are considered incompatible with the stream creation request.</p>
   <p>The server MUST set the <code>oslc_config:previousBaseline</code> property of the new stream,
     and SHOULD set the <code>prov:wasDerivedFrom</code> property of the new stream,
     to reference the baseline owning the <code>oslc_config:streams</code> container.</p>
+  </section>
+  <section id='baselinecreation' class='red'>
+  <h3>Creation of Baselines</h3>
   <p>A new baseline of a stream is created by POSTing to the <code>oslc_config:baselines</code> container for that stream.
     If the server determines that a suitable baseline already exists, the server MAY return a 303 with a Location header
     referring to that existing baseline; for an existing baseline to be suitable it MUST be for the same component,
@@ -318,19 +320,27 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
     if these properties are supported by the server,
     then the POSTed values for these properties MUST completely replace any default or inherited values:</p>
   <ul>
-    <li><code>dcterms:description</code></li>
     <li><code>dcterms:subject</code></li>
-    <li><code>dcterms:title</code></li>
-    <li><code>oslc:shortTitle</code></li>
+    <li><code>dcterms:title *</code></li>
+    <li><code>dcterms:description</code></li>
+    <li><code>oslc:shortTitle *</code></li>
   </ul>
-  <p>The server MAY ignore any additional properties,
-    or MAY return an error if those properties are considered incompatible with the baseline creation request.</p>
   <p>The server MUST set the <code>oslc_config:baselineOfStream</code> property of the new baseline to reference the stream owning the
     <code>oslc_config:baselines</code> container.</p>
   <p>Since all contributions to a baseline must themselves be baselines,
     creation of a baseline requires that a server MUST first create or obtain baselines for the current state of all stream contributions,
     recursively downward through the contribution graph.
     See <a href="#longoperations">Long Operations</a>.</p>
+  </section>
+  <section id='commoncreation'>
+  <h3>Concerns common to streams and baselines</h3>
+  <p>* A server MAY adjust the name properties of a configuration to maintain any name uniqueness constraints;
+    a server SHOULD NOT fail creation of a baseline or stream just because the requested name is not unique.</p>
+  <p>The server MAY ignore any additional properties,
+    or MAY return an error if those properties are considered incompatible with the creation request.</p>
+  <p>Any properties required on new streams or baselines not defined by this standard MUST be described in
+    resource shapes referenced by <code>oslc:resourceShape</code> properties on the container.</p>
+  </section>
 </section>
 <section id='contributions'>
   <h2>Contributions and Overrides</h2>
