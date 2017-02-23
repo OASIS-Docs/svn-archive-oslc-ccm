@@ -340,6 +340,10 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
     or MAY return an error if those properties are considered incompatible with the creation request.</p>
   <p>Any properties required on new streams or baselines not defined by this standard MUST be described in
     resource shapes referenced by <code>oslc:resourceShape</code> properties on the container.</p>
+  <p>Providers SHOULD support the Prefer header for GET on those LDPCs specifying PreferMinimalContainer:
+    <pre class='example'>Prefer: return=representation; include="http://www.w3.org/ns/ldp#PreferMinimalContainer"</pre>
+    allowing a client to retrieve properties about the LDPC, including its creationShape, without needing to retrieve all membership triples.
+    Providers MAY support OSLC selective properties on a GET, allowing a client to specify exactly which properties of those LDPCs are to be returned.
   </section>
 </section>
 <section id='contributions'>
@@ -383,6 +387,12 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
     as an <code>oslc_config:ChangeSet</code> resource using the same value of <code>oslc_config:overrides</code>;
     the property <code>prov:wasDerivedFrom</code> should be used to provide a complete or partial ordering of such change sets.
     Providers may also synthesize a combined <code>oslc_config:ChangeSet</code> resource representing the overall effect of multiple internal change sets.</p>
+  <p>
+    When a change set is based on a stream (the <code>prov:wasDerivedFrom</code> property on an instance of an <code>oslc_config:ChangeSet</code>
+    refers to a configuration of type <code>oslc_config:Stream</code>), then the 'before' state is mutable, and may not represent the state at the time the change set was created.
+    Providers can avoid this lack of precision by ensuring either that all changes made to a stream are either captured in a change set based off that stream,
+    or that the selections resource of the stream accurately represent the sets of changes delivered to that stream before any of the change sets based on that stream
+    (those change sets probably representing changes still pending for the stream).
   <p>
     Systems that allow a single change set to be applied to multiple base configurations must represent that internal change set by multiple <code>oslc_config:ChangeSet</code> resources.
     These copies may be associated with each other using properties such as <code>http://purl.org/datanode/ns#isCopyOf</code>, <code>dcterms:relation</code>, or similar.</p>
