@@ -665,8 +665,7 @@ This property is read-only for contributions to a baseline, and modifiable for c
     oslc:range               rdfs:Class ;
     dcterms:description      """A resource type URI.
 Clients can infer a resource type of <code>oslc_config:Selections</code>,
-but there is no requirement for servers to materialize this triple in the RDF representation.
-This property is read-only for selections of a baseline, and modifiable for selections of a stream."""^^rdf:XMLLiteral .
+but there is no requirement for servers to materialize this triple in the RDF representation."""^^rdf:XMLLiteral .
 
 
 <#selects>
