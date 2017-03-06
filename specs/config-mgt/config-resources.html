@@ -228,6 +228,9 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
     <li>POST to the configuration LDPC for a component to create a new stream for that component, optionally specifying an initial baseline;
       if an initial baseline is not specified, a real or notional empty baseline is implied as the starting point for the stream</li>
   </ul>
+  <p>Providers SHOULD support the Prefer header for GET on LDPCs, specifying <code>Prefer: return=representation; include="http://www.w3.org/ns/ldp#PreferMinimalContainer"</code>,
+    allowing a client to retrieve properties about the LDPC, including any <code>oslc:creationShape</code> properties, without needing to retrieve all membership triples.
+    Providers MAY support selective properties using <code>oslc.properties</code> on a GET, allowing a client to specify exactly which properties of those LDPCs are to be returned.</p>
 </section>
 <section id='configoperations'>
   <h2>Supported Operations on Configurations</h2>
