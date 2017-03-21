@@ -54,7 +54,7 @@ oslc_config:ChangeSetSelections
     a rdfs:Class ;
     rdfs:isDefinedBy oslc_config: ;
     rdfs:label "ChangeSetSelections" ;
-    rdfs:subClassOf oslc_config:ChangeSet ;
+    rdfs:subClassOf oslc_config:Selections ;
     rdfs:comment "A resource listing the version resources selected by a change set configuration." .
 
 oslc_config:Component

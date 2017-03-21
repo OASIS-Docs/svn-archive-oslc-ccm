@@ -870,9 +870,9 @@ Providers MAY treat this property as read-only."""^^rdf:XMLLiteral .
     oslc:valueType           oslc:Resource ;
     oslc:range               rdfs:Class ;
     dcterms:description      """A resource type URI.
-Clients may infer a resource type of <code>oslc_config:Selections</code>,
-but there is no requirement for servers to materialize this triple in the RDF representation.
-Selections resources may also have one of the explicit types <code>oslc_config:Removals</code> or <code>oslc_config:RemoveAll</code>."""^^rdf:XMLLiteral .
+Clients may infer resource types of <code>oslc_config:Selections</code> and <code>oslc_config:ChangeSetSelections</code>,
+but there is no requirement for servers to materialize either such triple in the RDF representation.
+Change set selections resources may also have one of the explicit types <code>oslc_config:Removals</code> or <code>oslc_config:RemoveAll</code>."""^^rdf:XMLLiteral .
 
 <#cselects>
     a                        oslc:Property ;
