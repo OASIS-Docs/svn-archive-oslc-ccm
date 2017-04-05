@@ -303,12 +303,12 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
     <li>DELETE: Delete the current mutable version resource in a specified stream.</li>
   </ul>
 </section>
-<section id='creation' class='red'>
+<section id='creation'>
   <h2>Creation of Baselines and Streams</h2>
   <p>When a new component is created by POSTing to the Component Container, an empty baseline for that component MUST be created automatically,
     and added to the <code>oslc_config:configurations</code> container for that component.
     The empty baseline has no contributions, no selections, and no branch.</p>
-  <section id='streamcreation' class='red'>
+  <section id='streamcreation'>
   <h3>Creation of Streams</h3>
   <p>A new stream is created by POSTing to the <code>oslc_config:streams</code> container for a baseline.
     By default, the new stream inherits (MUST copy) the component, contributions, and selections of the baseline,
@@ -330,7 +330,7 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
     and SHOULD set the <code>prov:wasDerivedFrom</code> property of the new stream,
     to reference the baseline owning the <code>oslc_config:streams</code> container.</p>
   </section>
-  <section id='baselinecreation' class='red'>
+  <section id='baselinecreation'>
   <h3>Creation of Baselines</h3>
   <p>A new baseline of a stream is created by POSTing to the <code>oslc_config:baselines</code> container for that stream.
     If the server determines that a suitable baseline already exists, the server MAY return a 303 with a Location header
@@ -356,6 +356,10 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
     <li><code>dcterms:description</code></li>
     <li><code>oslc:shortTitle *</code></li>
   </ul>
+  <p>When creating a new baseline from a stream, after copying all previous values of the <code>previousBaseline</code>
+    to the new baseline, the server MUST replace all those <code>previousBaseline</code> properties on the stream
+    by a single reference to the newly created baseline.
+    The chain of <code>previousBaseline</code> links thus shows the history of baselines of a stream.</p>
   <p>The server MUST set the <code>oslc_config:baselineOfStream</code> property of the new baseline to reference the stream owning the
     <code>oslc_config:baselines</code> container.</p>
   <p>Since all contributions to a baseline must themselves be baselines,
@@ -404,7 +408,7 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
       later in the search - including any contributions to the overriden configuration.</li>
   </ol>
 </section>
-<section id='changesets' class='informative red'>
+<section id='changesets' class='informative'>
   <h2>Change Sets</h2>
   <p>Some systems use change sets to group related changes, or changes to multiple resources that must be kept together.
     Change sets may be represented using a configuration of type <code>oslc_config:ChangeSet</code> - a special type of stream.
@@ -440,9 +444,9 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
     UI Providers SHOULD use the types and <code>oslc_config:accepts</code> property values of that resource
     to filter the list of potential contributions shown in the selection dialog.</p>
   <p>Syntax:</p>
-  <pre class="indent">?oslc_config:parentConfiguration=<em>uri_ref_esc</em></pre>
+  <pre class="indent">?oslc_config.parentConfiguration=<em>uri_ref_esc</em></pre>
   <p>Example:</p>
-  <pre class="example">?oslc_config:parentConfiguration=%3Chttp://example.com/configurations/globalConfig12%3E</pre>
+  <pre class="example">?oslc_config.parentConfiguration=%3Chttp://example.com/configurations/globalConfig12%3E</pre>
   <p>Tools providing versioned resources using configuration management systems SHOULD provide delegated user interface dialogs
     for selection of versioned resources in the context of a configuration,
     and MAY provide delegated user interface dialogs for creation of versioned resources in the context of a configuration.</p>

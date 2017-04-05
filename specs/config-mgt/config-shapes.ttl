@@ -549,10 +549,6 @@ that is, it can only be a leaf in a configuration hierarchy."""^^rdf:XMLLiteral 
     dcterms:description      """The <a href="http://www.w3.org/TR/ldp/#ldpc">Linked Data Platform Container</a>
 that contains all the baselines of this stream.
 A new baseline of this stream is created by a POST to this container.
-When creating a new baseline from a stream, the <code>previousBaseline</code> property of the new baseline MUST be copied from
-the previous value of <code>previousBaseline</code> on the stream,
-and the <code>previousBaseline</code> value on the stream MUST be updated to refer to the newly created baseline.
-The chain of <code>previousBaseline</code> links thus shows the history of baselines of a stream.
 Note that the <code>baselines</code> property itself is immutable,
 but the container referenced by the property is not.
 The container MAY have an <code>oslc:resourceShape</code> property describing additional properties required when creating baselines."""^^rdf:XMLLiteral .
@@ -570,8 +566,8 @@ The container MAY have an <code>oslc:resourceShape</code> property describing ad
 This property can be absent for streams created as new empty streams.
 Multiple instances of this property imply the stream was initially formed from a merge from one or more baselines.
 The property is undefined for baselines; it MAY be absent, or it MAY have the same value as <code>oslc_config:baselineOfStream</code>.
-<span class='red'>If this property is present on multiple change sets overriding the same base configuration, it implies a partial ordering of those change sets,
-identifying change sets derived from earlier change sets on the same base.</span>
+If this property is present on multiple change sets overriding the same base configuration, it implies a partial ordering of those change sets,
+identifying change sets derived from earlier change sets on the same base.
 Providers SHOULD treat this property as read-only after intial creation."""^^rdf:XMLLiteral .
 
 <#spreviousBaseline>
@@ -850,8 +846,7 @@ Providers MAY treat this property as read-only."""^^rdf:XMLLiteral .
     oslc:representation      oslc:Reference ;
     oslc:valueType           oslc:Resource ;
     oslc:range               oslc_config:Configuration ;
-    dcterms:description      """A reference to a configuration modified by a change set configuration.
-    """^^rdf:XMLLiteral .
+    dcterms:description      """A reference to a configuration modified by a change set configuration."""^^rdf:XMLLiteral .
 
 <#CSelections>
     a                        oslc:ResourceShape ;
