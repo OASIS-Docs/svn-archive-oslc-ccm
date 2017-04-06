@@ -375,7 +375,8 @@ oslc_cm:requirementsChangeRequest
   rdfs:comment "Used for associating a change request for usage in tracking changes to a Requirements resource" .
 
 # Boolean State Predicate properties used to define a standard set of ChangeRequest states
-# These values are intended to be read-only and calculated to summarize the state of a ChangeRequest
+# These values are usually read-only and calculated to summarize the state of a ChangeRequest
+# But servers may allow them to be changed
 
 oslc_cm:closed
   rdfs:isDefinedBy oslc_cm: ;
