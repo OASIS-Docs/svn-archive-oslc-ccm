@@ -105,14 +105,14 @@
         },
       "OSLCCore3": {
           title:    "OSLC Core 3.0",
-          href:     "https://tools.oasis-open.org/version-control/svn/oslc-core/trunk/specs/oslc-core.html",
+          href:     "http://docs.oasis-open.org/oslc-core/oslc-core/v3.0/oslc-core-v3.0-part1-overview.html",
           authors:  ["Jim Amsden", "S. Speicher"],
           status:   "Draft",
           publisher:  "OASIS",
       },
       "OSLCResourcePreview": {
           title:    "OSLC Core 3.0 Resource Preview",
-          href:     "https://tools.oasis-open.org/version-control/svn/oslc-core/trunk/specs/resource-preview.html",
+          href:     "http://docs.oasis-open.org/oslc-core/oslc-core/v3.0/oslc-core-v3.0-part3-resource-preview.html",
           authors:  ["Jim Amsden", "S. Speicher"],
           status:   "Draft",
           publisher:  "OASIS",
@@ -151,7 +151,7 @@
       },
       "OSLCCoreVocab" : {
           title : "OSLC Core Vocabulary",
-          href : "https://tools.oasis-open.org/version-control/svn/oslc-core/trunk/specs/core-vocab.html",
+          href : "http://docs.oasis-open.org/oslc-core/oslc-core/v3.0/oslc-core-v3.0-part7-core-vocabulary.html",
           authors : [ "Jim Amsden", "S. Padgett", "S. Speicher" ],
           status:   "Working Draft",
           publisher : "OASIS",
@@ -544,8 +544,8 @@ requirements.</p>
 <section id='termsAndConstraints'>
   <h2>Vocabulary Terms and Constraints</h2>
   <p><a href="change-mgt-resources.html">OSLC Change Management Resources 3.0</a>
-    defines the vocabulary terms and constraints for OSLC Change Management resources.
-    These terms and constraints are specified according to <a href="https://tools.oasis-open.org/version-control/svn/oslc-core/trunk/specs/core-vocab.html" target="_blank">OSLC Core Vocabulary 3.0</a>.</p>
+    Defines the vocabulary terms and constraints for OSLC Change Management resources.
+    These terms and constraints are specified according to [[!OSLCCoreVocab]].</p>
 </section>
 
 <section id="capabilities">
@@ -602,9 +602,9 @@ requirements.</p>
 <section id="usageidentifiers">
 <h3>Usage Identifiers</h3>
 
-<p>OSLC CM server can identify the usage of various services with additional property values for the <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Service_Provider_Resources">OSLC Core</a> defined <code>oslc:usage</code> property on <code>oslc:Dialog</code>, <code>CreationFactory</code> and <code>QueryCapability</code>. The <code>oslc:usage</code> property value of <code>http://open-services.net/ns/core#default</code> will be used to designate the default or primary service to be used by clients when multiple entries are found.</p>
+<p>An OSLC CM server can identify or distinguish the usage of various services with additional property values for the <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification#Service_Provider_Resources">OSLC Core</a> defined <code>oslc:usage</code> property on <code>oslc:Dialog</code>, <code>CreationFactory</code> and <code>QueryCapability</code>. The <code>oslc:usage</code> property value of <code>http://open-services.net/ns/core#default</code> will be used to designate the default or primary service to be used by clients when multiple entries are found.</p>
 
-<p>The additional property values for <code>oslc:usage</code> are:</p>
+<p>The additional Change Management property values for <code>oslc:usage</code> are:</p>
 
 <ul>
 <li><code>http://open-services.net/ns/cm#defect</code> - primarily used by QM tools to report defects in testing.</li>
