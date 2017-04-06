@@ -38,7 +38,15 @@
             <#tracksRequirement>,
             <#type>,
             <#authorizor>,
-            <#parent>
+            <#parent>,
+
+            # State predicates
+            <#closed>,
+            <#inProgress>,
+            <#fixed>,
+            <#approved>,
+            <#reviewed>,
+            <#verified>
         .
 
 <#ChangeNoticeShape>  a      oslc:ResourceShape ;
@@ -209,7 +217,7 @@
         oslc:propertyDefinition  oslc_cm:parent ;
         oslc:range               oslc_cm:ChangeRequest ;
         oslc:representation      oslc:Reference ;
-        oslc:valueType           oslc:Either ;
+        oslc:valueType           oslc:AnyResource ;
         dcterms:description      "The related parent change requests of the subject change request. Establishes a parent/child relationship between change requests."^^rdf:XMLLiteral ;
         dcterms:title            "Parent of Change Request" .
 
@@ -374,7 +382,6 @@
 
 # deprecated, use state
 <#status>  a                     oslc:Property ;
-        vs:term_status           "archaic" ;
         oslc:name                "status" ;
         oslc:occurs              oslc:Zero-or-one ;
         oslc:propertyDefinition  oslc_cm:status ;
@@ -429,3 +436,47 @@
         oslc:representation      oslc:Reference ;
         oslc:valueType           oslc:Resource ;
         dcterms:description      "The resource type URIs, at least one of which should be oslc_cm:ChangeRequest."^^rdf:XMLLiteral .
+
+
+<#closed>   a                     oslc:Property ;
+        oslc:name                "closed" ;
+        oslc:occurs              oslc:Zero-or-one ;
+        oslc:propertyDefinition  oslc_cm:closed ;
+        oslc:valueType           xsd:boolean ;
+        dcterms:description      "Whether or not the Change Request is completely done, no further fixes or fix verification is needed."^^rdf:XMLLiteral .
+
+<#inProgress>   a                oslc:Property ;
+        oslc:name                "inProgress" ;
+        oslc:occurs              oslc:Zero-or-one ;
+        oslc:propertyDefinition  oslc_cm:inProgress ;
+        oslc:valueType           xsd:boolean ;
+        dcterms:description      "Whether or not the Change Request in a state indicating that active work is occurring. If oslc_cm:inProgress is true, then oslc_cm:fixed and oslc_cm:closed must also be false."^^rdf:XMLLiteral .
+
+<#fixed>   a                     oslc:Property ;
+        oslc:name                "fixed" ;
+        oslc:occurs              oslc:Zero-or-one ;
+        oslc:propertyDefinition  oslc_cm:fixed ;
+        oslc:valueType           xsd:boolean ;
+        dcterms:description      "Whether or not the Change Request has been fixed."^^rdf:XMLLiteral .
+
+<#approved>   a                  oslc:Property ;
+        oslc:name                "approved" ;
+        oslc:occurs              oslc:Zero-or-one ;
+        oslc:propertyDefinition  oslc_cm:approved ;
+        oslc:valueType           xsd:boolean ;
+        dcterms:description      "Whether or not the Change Request has been approved."^^rdf:XMLLiteral .
+
+<#reviewed>   a                  oslc:Property ;
+        oslc:name                "reviewed" ;
+        oslc:occurs              oslc:Zero-or-one ;
+        oslc:propertyDefinition  oslc_cm:reviewed ;
+        oslc:valueType           xsd:boolean ;
+        dcterms:description      "Whether or not the Change Request has been reviewed."^^rdf:XMLLiteral .
+
+<#verified>   a                  oslc:Property ;
+        oslc:name                "verified" ;
+        oslc:occurs              oslc:Zero-or-one ;
+        oslc:propertyDefinition  oslc_cm:verified ;
+        oslc:valueType           xsd:boolean ;
+        dcterms:description      "Whether or not the resolution or fix of the Change Request has been verified."^^rdf:XMLLiteral .
+
