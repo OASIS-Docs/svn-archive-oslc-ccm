@@ -11,10 +11,13 @@
   var respecConfig = {
     // specification status (WD, CSD, CSPRD, CS, COS, OS, Errata, CND, CNPRD, CN). If in doubt use WD.
     // See http://docs.oasis-open.org/specGuidelines/ndr/namingDirectives.html#stage
-    specStatus: "ED",
+    specStatus: "CSPRD",
     edDraftURI: "https://tools.oasis-open.org/version-control/svn/oslc-ccm/trunk/specs/change-mgt/change-mgt.html",
-    previousURI: "http://open-services.net/wiki/change-management/Specification-3.0/",
+    thisVersion: "http://open-services.net/wiki/change-management/Specification-3.0/",
+    latestVersion: "http://open-services.net/wiki/change-management/Specification-3.0/",
     prevED: "http://open-services.net/bin/view/Main/CmSpecificationV2",
+
+
 
     // the specification's short name, as in http://www.w3.org/TR/short-name/
     shortName:  "OSLC Change Management Specification",
@@ -107,7 +110,7 @@
           title:    "OSLC Core 3.0",
           href:     "http://docs.oasis-open.org/oslc-core/oslc-core/v3.0/oslc-core-v3.0-part1-overview.html",
           authors:  ["Jim Amsden", "S. Speicher"],
-          status:   "Draft",
+          status:   "Committee Specification",
           publisher:  "OASIS",
       },
       "OSLCResourcePreview": {
@@ -122,6 +125,13 @@
           href:     "http://open-services.net/bin/view/Main/CmSpecificationV2",
           authors:  ["S. Speicher"],
           status:   "Finalized",
+          publisher:  "http://open-services.net"
+      },
+      "OSLCActions" : {
+          title:    "Open Services for Lifecycle Collaboration Actions Specification Version 2.0",
+          href:     "http://open-services.net/wiki/core/Actions-2.0/",
+          authors:  ["Martin Pain", "Steve Speicher"],
+          status:   "Finalization",
           publisher:  "http://open-services.net"
       },
       "OSLCRM": {
@@ -196,8 +206,7 @@ dd {
 <section id="abstract">
 <p>This specification defines the OSLC Change Management domain, a RESTful web
 services interface for the management of product change requests, activities,
-tasks and relationships between those and related resources such as project,
-category, release and plan. To support these scenarios, this specification
+tasks and relationships between those and related resources such as requirements, test cases, or architectural resources. To support these scenarios, this specification
 defines a set of HTTP-based RESTful interfaces in terms of HTTP methods: GET,
 POST, PUT and DELETE, HTTP response codes, content type handling and resource
 formats.</p>
@@ -231,21 +240,19 @@ application logic.</p>
 
 <section id="terminology">
 <h2>Terminology</h2>
+  <p>Terminology uses and extends the terminology and capabilities of [[!OSLCCore3]].</p>
 
-<p><strong>Change Request Resource</strong> - A request for change to an
-application or product. Typically a product request for enhancement, a report
-for a resolution of a product defect or simply a bug report.</p>
+  <dl class="glossary">
+    <dt>Change Request Resource</dt>
+    <dd>A request for change to an
+        application or product. Typically a product request for enhancement, a report for a resolution of a product defect or simply a bug report.</dd>
 
-<p><strong>Client</strong> - an implementation of the OSLC Change Management
-specifications as a client. OSLC CM Clients consume services provided by
-servers.</p>
+    <dt>Client</dt>
+    <dd>An implementation of the OSLC Change Management specifications as a client. OSLC CM Clients consume services provided by servers.</dd>
 
-<p><strong>Server</strong> - an implementation of the OSLC Change Management
-specifications as a server. OSLC CM clients consume services provided by
-Servers. The use of the terms Client and Server are intended to distinguish
-typical consumers and providers of OSLC resources in a distributed environment
-based on REST. A particular application component could be a client for some
-OSLC domain services and a server for the same or another domain.</p>
+    <dt>Server</dt>
+    <dd>An implementation of the OSLC Change Management specifications as a server. OSLC CM clients consume services provided by Servers. The use of the terms Client and Server are intended to distinguish typical consumers and providers of OSLC resources in a distributed environment based on REST. A particular application component could be a client for some OSLC domain services and a server for the same or another domain.</dd>
+  </dl>
 </section>
   <section id='references'><h3>References</h3></section>
   <section id="conventions"></section>
@@ -264,8 +271,7 @@ these specifications.</p>
 <p>The following table summarizes the requirements from OSLC Core Specification
 as well as some additional requirements specific to the CM domain. Note that
 this specification further restricts some of the requirements for OSLC Core
-Specification and makes reference to OSLC capabilities that are not yet
-defined in OSLC Core 3.0. See subsequent sections in this specification or the
+Specification. See subsequent sections in this specification or the
 OSLC Core Specification to get further details on each of these
 requirements.</p>
 
@@ -281,7 +287,7 @@ requirements.</p>
 <tr>
   <td>Unknown properties and content</td>
   <td>MAY / MUST</td>
-  <td>OSLC services MAY ignore unknown content and OSLC clients MUST preserve unknown content</td>
+  <td>OSLC servers MAY ignore unknown content and OSLC clients MUST preserve unknown content</td>
 </tr>
 <tr>
   <td>Resource Operations</td>
@@ -291,22 +297,23 @@ requirements.</p>
 <tr>
   <td>Resource Paging</td>
   <td>MAY</td>
-  <td>OSLC services MAY provide paging for resources but only when specifically requested by client</td>
+  <td>OSLC servers MAY provide paging for resources but only when specifically requested by client</td>
 </tr>
 <tr>
   <td>Partial Resource Representations</td>
   <td>MAY / MUST</td>
-  <td>OSLC services MUST support request for a subset of a resource’s properties via the oslc.properties URL parameter retrieval via HTTP GET</td>
+  <td>OSLC servers MUST support request for a subset of a resource’s properties via the oslc.properties URL parameter retrieval via HTTP GET</td>
 </tr>
 <tr>
   <td>Partial Update</td>
   <td>MAY</td>
-  <td>OSLC services MAY support partial update of resources using patch semantics and MAY support via HTTP PUT</td>
+  <td>OSLC servers MAY support partial update of resources using [[LDPPatch]], or via HTTP PUT.</td>
 </tr>
 <tr>
   <td>Discovery</td>
   <td>MUST / MAY / SHOULD</td>
-  <td>OSLC servers MUST support OSLC Core 3.0 Discovery, MAY provide a ServiceProviderCatalog and SHOULD provide a ServiceProvider resource for Core v2 compatibility.</td>
+  <td>OSLC servers SHOULD provide a ServiceProvider resource for Core v2 compatibility,
+MAY provide a ServiceProviderCatalog, and MAY provide other forms of discovery described in Core 3.0 Discovery.</td>
 </tr>
 <tr>
   <td>Creation Factories</td>
@@ -334,14 +341,9 @@ requirements.</p>
   <td>OSLC Services SHOULD offer UI previews for resources that may be referenced by other resources specified via OSLC Core 3.0 Preview and SHOULD include discovery through a server resource for OSLC v2 compatibility</td>
 </tr>
 <tr>
-  <td>HTTP Basic Authentication</td>
+  <td>Authentication</td>
   <td>MAY</td>
-  <td>OSLC Services MAY support Basic Auth and should do so only over HTTPS</td>
-</tr>
-<tr>
-  <td>OAuth Authentication</td>
-  <td>SHOULD</td>
-  <td>OSLC Services SHOULD support OAuth and can indicate the required OAuth URLs via the ServiceProviderCatalog or ServiceProvider resources</td>
+  <td>OSLC Services SHOULD follow the recommendations for Authentication specified in [[!OSLCCore3]]</td>
 </tr>
 <tr>
   <td>Error Responses</td>
@@ -351,27 +353,27 @@ requirements.</p>
 <tr>
   <td>Turtle Representations</td>
   <td>MUST</td>
-  <td>OSLC services MUST provide a Turtle representation for HTTP GET requests and SHOULD support Turtle representations on POST and PUT requests.</td>
+  <td>OSLC servers MUST provide a Turtle representation for HTTP GET requests and SHOULD support Turtle representations on POST and PUT requests.</td>
 </tr>
 <tr>
   <td>RDF/XML Representations</td>
   <td>SHOULD</td>
-  <td>OSLC services SHOULD provide an RDF/XML representation for HTTP GET requests and SHOULD support RDF/XML representations on POST and PUT requests</td>
+  <td>OSLC servers SHOULD provide an RDF/XML representation for HTTP GET requests and SHOULD support RDF/XML representations on POST and PUT requests for compatibility with Change Management 2.0.</td>
 </tr>
 <tr>
   <td>XML Representations</td>
   <td>SHOULD</td>
-  <td>OSLC services SHOULD provide a XML representation for HTTP GET, POST and PUT requests that conform to the Core 2.0 Guidelines for XML.</td>
+  <td>OSLC servers SHOULD provide a XML representation for HTTP GET, POST and PUT requests that conform to the Core 2.0 Guidelines for XML.</td>
 </tr>
 <tr>
   <td>JSON Representations</td>
   <td>MUST</td>
-  <td>OSLC services MUST provide JSON-LD representations for HTTP GET, POST and PUT requests that conform to the Core Guidelines for JSON-LD</td>
+  <td>OSLC servers MUST provide JSON-LD representations for HTTP GET, POST and PUT requests that conform to the Core Guidelines for JSON-LD</td>
 </tr>
 <tr>
   <td>HTML Representations</td>
   <td>SHOULD</td>
-  <td>OSLC services SHOULD provide HTML representations for HTTP GET requests</td>
+  <td>OSLC servers SHOULD provide HTML representations for HTTP GET requests</td>
 </tr>
 </tbody>
 </table>
@@ -450,7 +452,7 @@ requirements.</p>
 <section id="authentication">
 <h2>Authentication</h2>
 
-<p>[[!OSLCCore3]] specifies the recommended OSLC authentication mechanisms. In addition to the OSLC Core authentication requirements, OSLC CM services providers SHOULD support [[!OpenIDConnect]].</p>
+<p>[[!OSLCCore3]] specifies the recommended OSLC authentication mechanisms. In addition to the OSLC Core authentication requirements, OSLC CM servers SHOULD support [[!OpenIDConnect]].</p>
 </section>
 
 <section id="errors">
@@ -487,8 +489,19 @@ requirements.</p>
 <section id="updatingMultiValueProps">
 <h4>Updating Multi-Valued Properties</h4>
 
-<p>For multi-valued properties that contain a large number of values, it may be difficult and inefficient to add or remove property values. OSLC CM servers SHOULD provide support for a partial update of the multi-valued properties as defined by <a href="http://open-services.net/bin/view/Main/OslcCorePartialUpdate">OSLC Core Partial Update</a>.</p>
+<p>For multi-valued properties that contain a large number of values, it may be difficult and inefficient to add or remove property values. OSLC CM servers MAY provide support for a partial update of the multi-valued properties as defined by draft specification [[LDPPatch]]. CM servers MAY also support partial updates through HTTP PUT where only the updated properties are included in the entity request body.</p>
 </section>
+</section>
+
+<section id="statePredicates">
+<h3>Status, State and State Predicates</h3>
+<p>Probably the most important property of a Change Request is the status property. "Status" specifies the location of a Change Request in a workflow. The <code>oslc_cm:status</code> property is a typically read-only string that servers can set to describe the status of a ChangeRequest. In queries the oslc_cm:status property can be used to filter change request (e.g. all change requests that are "fixed") and may be used to perform state transitions (not part of this specification) on a change request, e.g. closing a change request as "fixed".</p>
+
+<p>The problem is that different CM servers may use different properties (or even a set of properties) and different values to represent the change request's state. Even providing access to meta data does not help because knowing all possible state values does not reveal the semantics of a state.</p>
+
+<p>[[OSLCCM20]] introduced State Predicates to define single-value often read-only Boolean properties on a Change Request resource that allow servers to translate their specific status string values into a standard boolean state predicate value. An attempt to update read-only predicates SHOULD be answered with a 409 Conflict HTTP status code. Their presence in a resource representation used for an update via PUT MUST NOT prevent the resource from being updated. Predicates MUST be queryable. The Change Request resource definition sections defines the complete set of predicates.</p>
+
+<p>OSLC CM 3.0 provides a similar means of defining a set of standard states that is also extensible. The <code>oslc_cm:state</code> property can have a value of type <code>oslc_cm:State</code> which represents an enumeration of individuals representing a standard set of ChangeRequest states. Servers MAY define additional individuals to extend the states of different ChangeRequest types and lifecycles.</p>
 </section>
 
 <section id="labels" class='informative'>
@@ -564,6 +577,8 @@ requirements.</p>
 
 <p>OSLC CM servers MUST supply a value of <code>http://open-services.net/ns/cm#</code> for the property <code>oslc:domain</code> on either <code>oslc:Service</code> or <code>oslc:ServiceProviderCatalog</code> resources.</p>
 </section>
+
+<p>OSLC CM servers MAY allow ChangeRequest state change through [[OSLCActions]].</p>
 
 <section id="creationfactories">
 <h3>Creation Factories</h3>
@@ -751,9 +766,24 @@ Brian Steele, IBM<br></p>
 
 <section class="appendix informative" id="history">
 <h2>Change History</h2>
-<p>Below is a summary of some of the changes since Committee Specification Draft:</p>
-<ul>
-</ul>
+<table border=1 cellspacing=0 cellpadding=0>
+ <tr>
+  <td width=103 valign=top style='width:77.4pt;border:solid windowtext 1.0pt;
+  padding:0in 5.4pt 0in 5.4pt'><b>Revision</b></td>
+  <td width=96 valign=top style='width:1.0in;border:solid windowtext 1.0pt;
+  border-left:none;padding:0in 5.4pt 0in 5.4pt'><b>Date</b></td>
+  <td width=144 valign=top style='width:1.5in;border:solid windowtext 1.0pt;
+  border-left:none;padding:0in 5.4pt 0in 5.4pt'><b>Editor</b></td>
+  <td width=295 valign=top style='width:221.4pt;border:solid windowtext 1.0pt;
+  border-left:none;padding:0in 5.4pt 0in 5.4pt'><b>Changes Made</b></td>
+ </tr>
+ <tr>
+  <td>01</td>
+  <td>07/06/2016</td>
+  <td>Jim Amsden</td>
+  <td>Initial CSPRD01</td>
+ </tr>
+</table>
 </section>
 </body>
 </html>

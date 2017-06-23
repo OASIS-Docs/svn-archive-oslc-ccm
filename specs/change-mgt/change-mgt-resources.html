@@ -10,14 +10,20 @@
 <script class='remove'>
   var respecConfig = {
     // specification status (e.g. WD, LCWD, WG-NOTE, etc.). If in doubt use ED.
-    specStatus: "ED",
-    edDraftURI: "http://tools.oasis-open.org/version-control/browse/wsvn/oslc-ccm/trunk/specs/change-mgt-resources.html",
+    specStatus: "CSPRD",
+    edDraftURI: "https://tools.oasis-open.org/version-control/svn/oslc-ccm/trunk/specs/change-mgt/change-mgt-resources.html",
+    thisVersion : "https://tools.oasis-open.org/version-control/svn/oslc-ccm/trunk/specs/change-mgt/change-mgt-resources.html",
+    latestVersion : "https://tools.oasis-open.org/version-control/svn/oslc-ccm/trunk/specs/change-mgt/change-mgt-resources.html",
+    prevED : "https://tools.oasis-open.org/version-control/svn/oslc-ccm/trunk/specs/change-mgt/change-mgt-resources.html",
 
     // the specification's short name, as in http://www.w3.org/TR/short-name/
     shortName: "OSLC Change Management Resources 3.0",
 
     // The revision level of the document within its stage
     revision: "01",
+
+    // the document's citation label
+    citationLabel: "OSLC-CM-3.0",
 
     // if your specification has a subtitle that goes below the main
     // formal title, define it here
@@ -92,6 +98,11 @@
     wgPatentURI:  "",
     // !!!! IMPORTANT !!!! MAKE THE ABOVE BLINK IN YOUR HEAD
 
+    namespaces : [ {
+            href : "http://open-services.net/ns/cm#",
+            prefix : "oslc"
+    } ],
+
     // Other parts of multi-part spec
     additionalArtifacts : [
       { title: "OSLC Change Management Version 3.0. Part 1: Specification", href: "change-mgt.html" },
@@ -99,6 +110,13 @@
     ],
 
     localBiblio:  {
+      "OSLCActions" : {
+          title:    "Open Services for Lifecycle Collaboration Actions Specification Version 2.0",
+          href:     "http://open-services.net/bin/view/Main/CmSpecificationV2",
+          authors:  ["Martin Pain", "Steve Speicher"],
+          status:   "Finalization",
+          publisher:  "http://open-services.net"
+      },
       "OSLCRM": {
           title:    "Open Services for Lifecycle Collaboration Requirements Management Specification Version 2.0",
           href:     "http://open-services.net/bin/view/Main/RmSpecificationV2",
@@ -115,8 +133,9 @@
       },
         "OSLCCore3": {
             title:    "OSLC Core Overview v3.0",
-            href:     "http://tools.oasis-open.org/version-control/browse/wsvn/oslc-core/specs/oslc-core-overview-v3.html",
-            authors:  [    "Steve Speicher"],
+            href:     "http://docs.oasis-open.org/oslc-core/oslc-core/v3.0/oslc-core-v3.0-part1-overview.html",
+            status:   "Committee Specification",
+            authors:  ["Steve Speicher", "Jim Amsden"],
             publisher:  "OASIS",
         }
     }
@@ -456,9 +475,24 @@
 
 <section class="appendix informative" id="history">
 <h2>Change History</h2>
-<p>Below is a summary of some of the changes since Committee Specification Draft:</p>
-<ul>
-</ul>
+<table border=1 cellspacing=0 cellpadding=0>
+ <tr>
+  <td width=103 valign=top style='width:77.4pt;border:solid windowtext 1.0pt;
+  padding:0in 5.4pt 0in 5.4pt'><b>Revision</b></td>
+  <td width=96 valign=top style='width:1.0in;border:solid windowtext 1.0pt;
+  border-left:none;padding:0in 5.4pt 0in 5.4pt'><b>Date</b></td>
+  <td width=144 valign=top style='width:1.5in;border:solid windowtext 1.0pt;
+  border-left:none;padding:0in 5.4pt 0in 5.4pt'><b>Editor</b></td>
+  <td width=295 valign=top style='width:221.4pt;border:solid windowtext 1.0pt;
+  border-left:none;padding:0in 5.4pt 0in 5.4pt'><b>Changes Made</b></td>
+ </tr>
+ <tr>
+  <td>01</td>
+  <td>07/06/2016</td>
+  <td>Jim Amsden</td>
+  <td>Initial CSPRD01</td>
+ </tr>
+</table>
 </section>
 </body>
 </html>

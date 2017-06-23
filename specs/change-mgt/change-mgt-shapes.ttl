@@ -24,6 +24,7 @@
             <#description>,
             <#discussedBy>,
             <#identifier>,
+            <#serviceProvider>,
             <#instanceShape>,
             <#modified>,
             <#priority>,
@@ -64,6 +65,7 @@
             <#description>,
             <#discussedBy>,
             <#identifier>,
+            <#serviceProvider>,
             <#instanceShape>,
             <#modified>,
             <#priority>,
@@ -77,7 +79,15 @@
             <#tracksChangeSet>,
             <#type>,
             <#authorizor>,
-            <#parent>
+            <#parent>,
+
+            # State predicates
+            <#closed>,
+            <#inProgress>,
+            <#fixed>,
+            <#approved>,
+            <#reviewed>,
+            <#verified>
         .
 
 <#DefectShape>  a                 oslc:ResourceShape ;
@@ -95,6 +105,7 @@
             <#description>,
             <#discussedBy>,
             <#identifier>,
+            <#serviceProvider>,
             <#instanceShape>,
             <#modified>,
             <#priority>,
@@ -108,7 +119,15 @@
             <#tracksChangeSet>,
             <#type>,
             <#authorizor>,
-            <#parent>
+            <#parent>,
+
+            # State predicates
+            <#closed>,
+            <#inProgress>,
+            <#fixed>,
+            <#approved>,
+            <#reviewed>,
+            <#verified>
         .
 
 <#EnhancementShape>  a       oslc:ResourceShape ;
@@ -126,6 +145,7 @@
             <#discussedBy>,
             <#identifier>,
             <#implementsRequirement>,
+            <#serviceProvider>,
             <#instanceShape>,
             <#modified>,
             <#priority>,
@@ -138,7 +158,15 @@
             <#tracksChangeSet>,
             <#type>,
             <#authorizor>,
-            <#parent>
+            <#parent>,
+
+            # State predicates
+            <#closed>,
+            <#inProgress>,
+            <#fixed>,
+            <#approved>,
+            <#reviewed>,
+            <#verified>
         .
 
 <#ReviewTaskShape>  a             oslc:ResourceShape ;
@@ -156,6 +184,7 @@
             <#description>,
             <#discussedBy>,
             <#identifier>,
+            <#serviceProvider>,
             <#instanceShape>,
             <#modified>,
             <#priority>,
@@ -169,7 +198,15 @@
             <#tracksRequirement>,
             <#type>,
             <#authorizor>,
-            <#parent>
+            <#parent>,
+
+            # State predicates
+            <#closed>,
+            <#inProgress>,
+            <#fixed>,
+            <#approved>,
+            <#reviewed>,
+            <#verified>
         .
 
 <#TaskShape>  a              oslc:ResourceShape ;
@@ -187,6 +224,7 @@
             <#description>,
             <#discussedBy>,
             <#identifier>,
+            <#serviceProvider>,
             <#instanceShape>,
             <#modified>,
             <#priority>,
@@ -199,7 +237,14 @@
             <#tracksChangeSet>,
             <#type>,
             <#authorizor>,
-            <#parent>
+            <#parent>,
+
+            # State predicates
+            <#closed>,
+            <#inProgress>,
+            <#fixed>,
+            <#approved>,
+            <#reviewed>
         .
 
 <#authorizor>  a                 oslc:Property ;
@@ -216,7 +261,7 @@
         oslc:occurs              oslc:Zero-or-many ;
         oslc:propertyDefinition  oslc_cm:parent ;
         oslc:range               oslc_cm:ChangeRequest ;
-        oslc:representation      oslc:Reference ;
+        oslc:representation      oslc:Either ;
         oslc:valueType           oslc:AnyResource ;
         dcterms:description      "The related parent change requests of the subject change request. Establishes a parent/child relationship between change requests."^^rdf:XMLLiteral ;
         dcterms:title            "Parent of Change Request" .
@@ -328,6 +373,17 @@
         dcterms:description      "Implements associated Requirement. It is likely that the target resource will be an <code>oslc_rm:Requirement</code> but that is not necessarily the case."^^rdf:XMLLiteral ;
         dcterms:title            "Implements Requirement" .
 
+<#serviceProvider> a oslc:Property ;
+    oslc:name "serviceProvider" ;
+    oslc:propertyDefinition oslc:serviceProvider  ;
+    oslc:range oslc:ServiceProvider ;
+    oslc:occurs oslc:Zero-or-many;
+    dcterms:description """A link to the resource's OSLC Service Provider. There may be cases when the 
+subject resource is available from a service provider that implements multiple domain 
+specifications, which could result in multiple values for this property."""^^rdf:XMLLiteral ;
+    oslc:valueType oslc:Resource ;
+    oslc:representation oslc:Reference .
+
 <#instanceShape>  a              oslc:Property ;
         oslc:name                "instanceShape" ;
         oslc:occurs              oslc:Zero-or-many ;
@@ -393,7 +449,7 @@
         oslc:occurs              oslc:Zero-or-one ;
         oslc:propertyDefinition  oslc_cm:state ;
         oslc:range               oslc_cm:State ;
-        dcterms:description      "Used to indicate the state of the change request. This property is read-only, but could be changed using OSLC Actions."^^rdf:XMLLiteral .
+        dcterms:description      "Used to indicate the state of the change request. This property is often read-only, but could be changed using OSLC Actions."^^rdf:XMLLiteral .
 
 <#subject>  a                    oslc:Property ;
         oslc:name                "subject" ;
