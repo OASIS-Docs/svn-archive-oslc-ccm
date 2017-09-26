@@ -227,6 +227,9 @@ Configuration-Context: http://example.com/configurations/myConfiguration1</pre>
   <p class="note" title="Implicitly defined configuration contexts">While navigating between resources,
     resources or links of certain types may indicate that a different context is to be used when following links from that resource.
     Any such semantics should be defined by the specifications for such resource and link types; none are defined by this specification.</p>
+  <p class='red'>If a configuration context is passed on a request for a non-versioned resource,
+    the server MUST NOT treat that as an error,
+    and MAY use that context to resolve references to embedded or related resources.</p>
 <section>
   <h4>Default configuration</h4>
     <p>If a configuration context is not provided or implied, the server MAY provide a default configuration, or the request MAY fail.
