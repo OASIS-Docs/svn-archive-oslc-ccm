@@ -1,5 +1,5 @@
 #
 # WARNING: This file is obsolete!
-# The Change Management specification has moved to the Domains TC.
-# See https://github.com/oasis-tcs/oslc-domains/tree/master/cm
+# The Change Management specification has moved to the OSLC Open Project.
+# See https://github.com/oslc-op/oslc-specs
 #

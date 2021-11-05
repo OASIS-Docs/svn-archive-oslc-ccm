@@ -1,5 +1,5 @@
 #
 # WARNING: This file is obsolete!
-# The Configuration Management specification has moved to the Core TC.
-# See https://tools.oasis-open.org/version-control/browse/wsvn/oslc-core/trunk/specs/config/
+# The Configuration Management specification has moved to the OSLC Open Project.
+# See https://github.com/oslc-op/oslc-specs
 #
